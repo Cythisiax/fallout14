@@ -169,7 +169,8 @@ public abstract partial class SharedGunSystem
         // TODO: rework
         if (!Timing.IsFirstTimePredicted)
         {
-            int slots = CanInstantFill(args.User) ? recieverComp.Capacity - recieverComp.AmmoCount : 1;
+            // #Misfits Change - ask whether the item being used is a loader, not whether the player is
+            int slots = CanInstantFill(args.Used) ? recieverComp.Capacity - recieverComp.AmmoCount : recieverComp.FillTransferAmount;
             TryAmmoInsert(slots, args.Used, recieverComp, recieverUid, args.User);
             return;
         }
@@ -183,7 +184,7 @@ public abstract partial class SharedGunSystem
         }
 
         // ent has whitelist but doesnt pass method to instantly insert more than 1 ammo
-        if (!CanInstantFill(args.User)) emptySlots = 1;
+        if (!CanInstantFill(args.Used)) emptySlots = recieverComp.FillTransferAmount;
 
         if (!TryAmmoInsert(emptySlots, args.Used, recieverComp, recieverUid, args.User))
         {
@@ -243,12 +244,19 @@ public abstract partial class SharedGunSystem
     private void OnBallisticAmmoFillDoAfter(EntityUid giverUID, BallisticAmmoProviderComponent giverComp, AmmoFillDoAfterEvent args)
     {
 
+        if (Deleted(args.Target) ||
+            !TryComp<BallisticAmmoProviderComponent>(args.Target, out var recieverComp))
+        {
+            args.Repeat = false;
+            return;
+        }
+
         args.Repeat = Timing.IsFirstTimePredicted && !args.Cancelled &&
-                      !Deleted(args.Target) && TryComp<BallisticAmmoProviderComponent>(args.Target.Value, out var recieverComp) &&
                       !PopupCancels(recieverComp, args.Target.Value, giverComp, giverUID, args.User) &&
                       TryAmmoInsert(5, giverUID, recieverComp, args.Target.Value, args.User);
 
-        Audio.PlayPredicted(giverComp.SoundInsert, giverUID, args.User, args.Repeat ? _audioParam : _noAmmoAudio);
+        // #Misfits Change - the receiver voices the fill, so a full or partial fill is heard from the gun/drum taking the shell
+        Audio.PlayPredicted(recieverComp.SoundInsert, args.Target.Value, args.User, args.Repeat ? _audioParam : _noAmmoAudio);
     }
     private static AudioParams _audioParam = AudioParams.Default;
     //default sound execpt for pitch

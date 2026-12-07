@@ -196,7 +196,7 @@ public sealed partial class GunSystem : SharedGunSystem
 
                     // #Misfits Add - shotgun hitscans fire one full ray per pellet across a spread
                     foreach (var rayDirection in GetHitscanDirections(gunUid, mapDirection))
-                        FireHitscanRay(fromMap, rayDirection, hitscan, gunUid, gun, user, userSession);
+                        FireHitscanRay(fromMap, rayDirection, hitscan, gunUid, gun, ent, user, userSession); // #Misfits Change - pass the round so its AP can stack with the gun's
 
                     Audio.PlayPredicted(gun.SoundGunshotModified, gunUid, user);
                     break;
@@ -272,11 +272,14 @@ public sealed partial class GunSystem : SharedGunSystem
         HitscanPrototype hitscan,
         EntityUid gunUid,
         GunComponent gun,
+        EntityUid? ammoUid,
         EntityUid? user,
         ICommonSession? userSession)
     {
-        // #Misfits Add - fraction of worn armor this gun's shots ignore
-        var armorPiercing = TryComp<ArmorPiercingComponent>(gunUid, out var piercingComp) ? piercingComp.Piercing : 0f;
+        // #Misfits Add - the round's armor piercing and the gun's stack, then clamp into the split range
+        var roundPiercing = TryComp<ArmorPiercingComponent>(ammoUid, out var roundPiercingComp) ? roundPiercingComp.Piercing : 0f;
+        var gunPiercing = TryComp<ArmorPiercingComponent>(gunUid, out var piercingComp) ? piercingComp.Piercing : 0f;
+        var armorPiercing = ArmorPiercingHelpers.Combine(roundPiercing, gunPiercing);
 
         EntityUid lastHit = EntityUid.Invalid;
 

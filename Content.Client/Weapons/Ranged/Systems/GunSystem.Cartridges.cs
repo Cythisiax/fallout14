@@ -42,6 +42,7 @@ public sealed partial class GunSystem
     private static readonly RSI CRSI = new(SPRITE_SIZE, RSI_FAIL);
     private static readonly StateId BaseSpentID = new("base-spent");
     private static readonly StateId SpentID = new("spent");
+    private static readonly StateId BaseID = new("base");
     private static readonly SoundCollectionSpecifier SoundDefault = new("CasingEject");
     public enum CartridgeSettings
     {
@@ -109,8 +110,10 @@ public sealed partial class GunSystem
     private EntityUid SpawnClientCart(SpentCartEvent ev)
     {
         var (rsi, sound) = GetRSIFromCartProto(ev.Proto);
-        // on invalid carts we default to BaseSpentID anyway so we just need to check for SpentID
-        var stateId = rsi.TryGetState(SpentID, out var _) ? SpentID : BaseSpentID;
+        // #Misfits Change - casings without a spent state fall back to their own base state rather than the failure RSI
+        var stateId = rsi.TryGetState(SpentID, out _) ? SpentID
+            : rsi.TryGetState(BaseSpentID, out _) ? BaseSpentID
+            : BaseID;
 
         var spentCartVisual = CVAR_CartridgeVisuals == OLD_SCHOOL
         ? SpawnCartOldSchool(ev.Coords, stateId, rsi) :

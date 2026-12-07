@@ -94,4 +94,16 @@
     - N14BPRangerArmorMaskRangerElite
 #    - N14BPRangerArmorMaskRangerModif # #Cythisiax Removed - DAGGER exclusive: modified ranger gas mask is DAGGER-only
     - N14BPRangerArmorMaskRiot
-    # - N14BPRangerArmorCaliforniaGirl
+    #    - N14BPRangerArmorCaliforniaGirl
+
+# #Misfits Add - hunting shotgun plans, carried in the Ranger crate fill alongside the three kits.
+- type: entity
+  parent: N14BlueprintBase
+  id: N14BlueprintRangerHuntingShotgun
+  name: Ranger Field Kit - Hunting Shotgun Plans
+  description: Schematics for the Rangers' long-barrelled hunting shotgun, in twelve and twenty gauge.
+  components:
+  - type: Blueprint
+    recipes:
+    - N14BPRangerWeaponHuntingShotgun
+    - N14BPRangerWeaponHuntingShotgun20

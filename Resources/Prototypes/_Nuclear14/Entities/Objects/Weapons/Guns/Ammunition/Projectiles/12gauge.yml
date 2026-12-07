@@ -26,3 +26,25 @@
     proto: PelletShotgun12
     count: 6
     spread: 15
+
+# #Misfits Add - 12 gauge slug. One heavy projectile that keeps its punch far past buckshot's reach,
+# and carries its own armor piercing so it sits clearly above the shot spread.
+- type: entity
+  id: SlugShotgun12
+  name: slug (12 gauge)
+  categories: [ HideSpawnMenu ]
+  parent: BaseBullet
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    state: slug
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 42
+  - type: ArmorPiercing
+    piercing: 0.5
+  - type: BallisticDamageFalloff
+    falloffStartTiles: 8.0
+    maxFalloffTiles: 20.0
+    minDamageMultiplier: 0.55

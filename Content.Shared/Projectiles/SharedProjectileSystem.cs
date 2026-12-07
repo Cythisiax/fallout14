@@ -114,8 +114,10 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         var otherName = ToPrettyString(target);
         var direction = ourBody.LinearVelocity.Normalized();
 
-        // #Misfits Add - let the firing weapon pierce part of the target's worn armor
-        var armorPiercing = TryComp<ArmorPiercingComponent>(component.Weapon, out var piercingComp) ? piercingComp.Piercing : 0f;
+        // #Misfits Add - let the round's own piercing and the firing weapon's stack, clamped into the split range
+        var roundPiercing = TryComp<ArmorPiercingComponent>(uid, out var roundPiercingComp) ? roundPiercingComp.Piercing : 0f;
+        var weaponPiercing = TryComp<ArmorPiercingComponent>(component.Weapon, out var piercingComp) ? piercingComp.Piercing : 0f;
+        var armorPiercing = ArmorPiercingHelpers.Combine(roundPiercing, weaponPiercing);
 
         // nullable for some reason and why dont we want client to do trychange? need to check later
         var modifiedDamage = (_netManager.IsServer
