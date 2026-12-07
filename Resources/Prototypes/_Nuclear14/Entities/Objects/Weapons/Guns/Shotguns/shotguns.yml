@@ -63,6 +63,7 @@
     size: Large
     sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/pump.rsi
   - type: BallisticAmmoProvider
+    fillTransferAmount: 1
     whitelist:
       tags:
       - N14ShellShotgun12
@@ -99,6 +100,7 @@
     soundGunshot:
       collection: N14DoubleBarrelShotgunGunshot
   - type: BallisticAmmoProvider
+    fillTransferAmount: 1
     whitelist:
       tags:
       - N14ShellShotgun12
@@ -133,6 +135,7 @@
     soundGunshot:
       collection: N14DoubleBarrelShotgunGunshot
   - type: BallisticAmmoProvider
+    fillTransferAmount: 1
     whitelist:
       tags:
       - N14ShellShotgun12
@@ -243,6 +246,7 @@
       collection: N14CaravanShotgunGunshot
   - type: GunRequiresWield
   - type: BallisticAmmoProvider
+    fillTransferAmount: 1
     whitelist:
       tags:
       - N14ShellShotgun20
@@ -272,6 +276,7 @@
     size: Normal # Forge-Change
     sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/lever_shotgun.rsi
   - type: BallisticAmmoProvider
+    fillTransferAmount: 1
     whitelist:
       tags:
       - N14ShellShotgun20
@@ -380,6 +385,7 @@
     size: Normal # Forge-Change
     sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/shortpump.rsi
   - type: BallisticAmmoProvider
+    fillTransferAmount: 1
     whitelist:
       tags:
       - N14ShellShotgun12
@@ -416,6 +422,7 @@
     size: Large
     sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/blowback.rsi
   - type: BallisticAmmoProvider
+    fillTransferAmount: 1
     whitelist:
       tags:
       - N14ShellShotgun12
@@ -449,6 +456,7 @@
     size: Large
     sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/chinese_shotgun.rsi
   - type: BallisticAmmoProvider
+    fillTransferAmount: 1
     whitelist:
       tags:
       - N14ShellShotgun12
@@ -482,6 +490,7 @@
     size: Large
     sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/canadian_shotgun.rsi
   - type: BallisticAmmoProvider
+    fillTransferAmount: 1
     whitelist:
       tags:
       - N14ShellShotgun12
@@ -515,6 +524,7 @@
     size: Large
     sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/tribal_shotgun.rsi
   - type: BallisticAmmoProvider
+    fillTransferAmount: 1
     whitelist:
       tags:
       - N14ShellShotgun12
@@ -548,6 +558,7 @@
     soundGunshot:
       collection: N14DoubleBarrelShotgunGunshot
   - type: BallisticAmmoProvider
+    fillTransferAmount: 1
     whitelist:
       tags:
       - N14ShellShotgun12
@@ -605,6 +616,7 @@
     soundGunshot:
       collection: N14DoubleBarrelShotgunGunshot
   - type: BallisticAmmoProvider
+    fillTransferAmount: 1
     whitelist:
       tags:
       - N14ShellShotgun12
@@ -667,6 +679,7 @@
     soundGunshot:
       collection: N14DoubleBarrelShotgunGunshot
   - type: BallisticAmmoProvider
+    fillTransferAmount: 1
     whitelist:
       tags:
       - N14ShellShotgun12
@@ -711,6 +724,7 @@
     soundGunshot:
       collection: N14ShotgunGunshot
   - type: BallisticAmmoProvider
+    fillTransferAmount: 1
     whitelist:
       tags:
       - N14ShellShotgun12
@@ -753,6 +767,7 @@
     soundGunshot:
       collection: N14AutoShotgunGunshot
   - type: BallisticAmmoProvider
+    fillTransferAmount: 1
     whitelist:
       tags:
       - N14ShellShotgun12
@@ -780,64 +795,41 @@
   - type: Sprite
     sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/neostead_brotherhood.rsi
 
-# #Misfits Add — Hunting shotgun in 12 and 20 gauge, built around single heavy slugs rather than buckshot.
-# Names and descriptions live in Resources/Locale/en-US/_Nuclear14/entities/objects/weapons/guns/shotguns/shotguns.ftl
 - type: entity
-  parent: N14WeaponShotgunBase
+  name: Hunting Shotgun
+  parent: [N14WeaponShotgunBase, BaseGunWieldable]
   id: N14WeaponShotgunHunting
+  description: A bottom-loading pump-action shotgun built for greater range and power over similar shotguns. Faster flying shells mean more effective against armor. Uses 12 gauge shells.
   components:
-  - type: Clothing
-    sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/pump.rsi
-    quickEquip: false
-    slots:
-    - Back
-    - suitStorage
-  - type: Sprite
-    sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/pump.rsi
   - type: Item
-    size: Large
-    sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/pump.rsi
-  - type: GunWieldBonus
-    minAngle: -14
-    maxAngle: -36
-  - type: GunRequiresWield
+    size: Normal
+    shape:
+    - 0,0,4,0
+    sprite: _Misfits/Objects/Weapons/Guns/Shotguns/Hunting_Shotgun.rsi
+  - type: Sprite
+    sprite: _Misfits/Objects/Weapons/Guns/Shotguns/Hunting_Shotgun_icon.rsi
+  - type: Clothing
+    sprite: _Misfits/Objects/Weapons/Guns/Shotguns/Hunting_Shotgun.rsi
+  - type: GunRequiresWield #remove when inaccuracy on spreads is fixed
+  # #Misfits Add - rapid fire blooms badly: +5 deg per shot up to a 15 deg cone, settling at 1 deg/s.
   - type: Gun
-    minAngle: 16
-    maxAngle: 54
-    angleIncrease: 4
-    angleDecay: 14
-    fireRate: 1
+    maxAngle: 45
+    angleIncrease: 5
+    angleDecay: 1
     soundGunshot:
-      collection: N14ShotgunGunshot
+      path: /Audio/_Nuclear14/Weapons/Guns/Shotguns/N14WeaponShotgunHunting/gunshot.ogg
   - type: BallisticAmmoProvider
+    fillTransferAmount: 1
     whitelist:
       tags:
       - N14ShellShotgun12
-    capacity: 5
+    capacity: 8
     proto: N14ShellShotgun12
-    transferAmount: 1
     soundInsert:
-      path: /Audio/_Nuclear14/Weapons/Effects/Reload/Shotguns/shotgun_insert.ogg
-  - type: StaticPrice
-    price: 85
-
-- type: entity
-  parent: N14WeaponShotgunHunting
-  id: N14WeaponShotgunHunting20
-  components:
-  - type: Clothing
-    sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/caravan_shotgun.rsi
-  - type: Sprite
-    sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/caravan_shotgun.rsi
-  - type: Item
-    size: Large
-    sprite: _Nuclear14/Objects/Weapons/Guns/Shotguns/caravan_shotgun.rsi
-  - type: BallisticAmmoProvider
-    whitelist:
-      tags:
-      - N14ShellShotgun20
-    capacity: 6
-    proto: N14ShellShotgun20
-    transferAmount: 1
-  - type: StaticPrice
-    price: 60
+      path: /Audio/_Nuclear14/Weapons/Effects/Reload/Shotguns/hunting_shotgun_insert.ogg
+  - type: Tag
+    tags:
+    - WeaponShotgunHunting
+  - type: Wieldable
+  - type: ArmorPiercing
+    piercing: 0.2

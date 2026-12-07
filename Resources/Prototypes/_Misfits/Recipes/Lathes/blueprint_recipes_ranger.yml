@@ -173,37 +173,6 @@
 
     Scrap: 1000
 
-# #Misfits Add - hunting shotgun in both gauges, the tube-fed field gun built around slug ammunition.
-- type: latheRecipe
-  id: N14BPRangerWeaponHuntingShotgun
-  result: N14WeaponShotgunHunting
-  category: N14BlueprintRangerWeapons
-  completetime: 8
-  requiresBlueprint: true
-  availableFaction:
-  - Rangers
-  materials:
-    Steel: 3000
-
-    N14Iron: 500
-
-    N14Brass: 200
-
-- type: latheRecipe
-  id: N14BPRangerWeaponHuntingShotgun20
-  result: N14WeaponShotgunHunting20
-  category: N14BlueprintRangerWeapons
-  completetime: 6
-  requiresBlueprint: true
-  availableFaction:
-  - Rangers
-  materials:
-    Steel: 2000
-
-    N14Iron: 300
-
-    N14Brass: 150
-
 - type: latheRecipe
   id: N14BPRangerWeapon308LeverRifle
   result: N14WeaponSniper308LeverRifle

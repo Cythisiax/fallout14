@@ -196,7 +196,7 @@ public sealed partial class GunSystem : SharedGunSystem
 
                     // #Misfits Add - shotgun hitscans fire one full ray per pellet across a spread
                     foreach (var rayDirection in GetHitscanDirections(gunUid, mapDirection))
-                        FireHitscanRay(fromMap, rayDirection, hitscan, gunUid, gun, ent, user, userSession); // #Misfits Change - pass the round so its AP can stack with the gun's
+                        FireHitscanRay(fromMap, rayDirection, hitscan, gunUid, gun, user, userSession);
 
                     Audio.PlayPredicted(gun.SoundGunshotModified, gunUid, user);
                     break;
@@ -272,14 +272,13 @@ public sealed partial class GunSystem : SharedGunSystem
         HitscanPrototype hitscan,
         EntityUid gunUid,
         GunComponent gun,
-        EntityUid? ammoUid,
         EntityUid? user,
         ICommonSession? userSession)
     {
-        // #Misfits Add - the round's armor piercing and the gun's stack, then clamp into the split range
-        var roundPiercing = TryComp<ArmorPiercingComponent>(ammoUid, out var roundPiercingComp) ? roundPiercingComp.Piercing : 0f;
-        var gunPiercing = TryComp<ArmorPiercingComponent>(gunUid, out var piercingComp) ? piercingComp.Piercing : 0f;
-        var armorPiercing = ArmorPiercingHelpers.Combine(roundPiercing, gunPiercing);
+        // #Misfits Add - fraction of the shot's total damage that goes through armor
+        var armorPiercing = TryComp<ArmorPiercingComponent>(gunUid, out var piercingComp)
+            ? Math.Clamp(piercingComp.Piercing, 0f, 1f)
+            : 0f;
 
         EntityUid lastHit = EntityUid.Invalid;
 
@@ -358,8 +357,17 @@ public sealed partial class GunSystem : SharedGunSystem
             }
 
             var hitName = ToPrettyString(hitEntity);
-            if (dmg != null)
-                dmg = Damageable.TryChangeDamage(hitEntity, dmg, origin: user, armorPiercing: armorPiercing); // #Misfits Add
+            if (dmg != null && armorPiercing > 0f) // #Misfits Add - partial AP split
+            {
+                // The through-armor part ignores every resistance, the rest takes armor normally.
+                var pierced = Damageable.TryChangeDamage(hitEntity, dmg * armorPiercing, ignoreResistances: true, origin: user);
+                dmg = Damageable.TryChangeDamage(hitEntity, dmg * (1f - armorPiercing), origin: user);
+
+                if (pierced != null)
+                    dmg = dmg == null ? pierced : dmg + pierced;
+            }
+            else if (dmg != null)
+                dmg = Damageable.TryChangeDamage(hitEntity, dmg, origin: user);
 
             // check null again, as TryChangeDamage returns modified damage values
             if (dmg != null)

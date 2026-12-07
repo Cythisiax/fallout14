@@ -96,18 +96,14 @@ public sealed partial class BallisticAmmoProviderComponent : Component
     [DataField]
     public TimeSpan FillDelay = TimeSpan.FromSeconds(0.5);
 
-    /// <summary>
-    /// How many rounds one fill interaction moves out of this provider.
-    /// 1 inserts a single cartridge per click, which is what tube-fed shotguns want;
-    /// larger values behave like a speed loader and move that many at once.
-    /// </summary>
-    [ViewVariables(VVAccess.ReadWrite), DataField("transferAmount")]
-    public int FillTransferAmount = 1;
-
     [ViewVariables(VVAccess.ReadWrite), DataField]
     public SoundSpecifier? SoundRack = new SoundPathSpecifier("/Audio/Weapons/Guns/Cock/smg_cock.ogg");
 
     [ViewVariables(VVAccess.ReadWrite), DataField]
     public SoundSpecifier? SoundInsert = new SoundPathSpecifier("/Audio/Weapons/Guns/MagIn/bullet_insert.ogg");
+
+    /// <summary>Rounds moved per fill do-after when poured into from a box or drum.</summary>
+    [DataField]
+    public int FillTransferAmount = 5;
 
 }

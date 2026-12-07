@@ -1,4 +1,3 @@
-using System;
 using Content.Shared.Damage;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -56,27 +55,16 @@ public sealed partial class HitscanSpreadComponent : Component
     public int Count = 3;
 }
 
-/// #Misfits Add - Lets a round cut through part of the armour it hits, or lose ground to it.
-/// Piercing is an explicit split of the incoming damage: the pierced fraction lands at full damage and
-/// the rest is reduced by the armour's coefficient, instead of the whole hit being nudged by a shift.
+/// #Misfits Add - Lets a weapon cut through part of the armour its shots hit, or lose ground to it.
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class ArmorPiercingComponent : Component
 {
-    /// Damage split from -1 to 1. Positive values let that fraction of the hit ignore armour,
-    /// negative values hand it back to the armour instead. Defaults to no piercing at all.
-    [DataField, AutoNetworkedField]
-    public float Piercing = 0f;
-}
-
-/// #Misfits Add - How ammo and gun armor piercing combine into the -1 to 1 range the damage split expects.
-public static class ArmorPiercingHelpers
-{
     /// <summary>
-    /// Stacks every piercing source on a shot and clamps the result. Sources that are absent
-    /// contribute nothing, so a gun with piercing is not cancelled out by plain ammunition.
+    ///     Fraction of a hit's total damage, from 0 to 1, that is dealt through armour. That part is
+    ///     applied with every resistance ignored, so armour coefficients, damage modifier sets and
+    ///     power armour integrity absorption cannot reduce it. 0.5 means half of the damage punches
+    ///     straight through: 40 total damage becomes 20 through the armour and 20 stopped by it.
     /// </summary>
-    public static float Combine(float roundPiercing, float weaponPiercing)
-    {
-        return Math.Clamp(roundPiercing + weaponPiercing, -1f, 1f);
-    }
+    [DataField, AutoNetworkedField]
+    public float Piercing;
 }

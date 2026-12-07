@@ -124,7 +124,7 @@ namespace Content.Shared.Damage
         ///     Only applies resistance to a damage type if it is dealing damage, not healing.
         ///     This will never convert damage into healing.
         /// </remarks>
-        /// <param name="armorPiercing">Fraction of the hit that ignores the set's protection, 0.5 lets half of it through untouched. Negative values hand that fraction back to the armour instead, -0.5 protects against an extra half.</param>
+        /// <param name="armorPiercing">Fraction of the set's protection to ignore, 0.5 ignores half of it. Negative values add protection instead, -0.5 adds half of it.</param>
         public static DamageSpecifier ApplyModifierSet(DamageSpecifier damageSpec, DamageModifierSet modifierSet, float armorPiercing = 0f)
         {
             // Make a copy of the given data. Don't modify the one passed to this function. I did this before, and weapons became
@@ -151,13 +151,11 @@ namespace Content.Shared.Damage
 
                 if (modifierSet.Coefficients.TryGetValue(key, out var coefficient))
                 {
-                    // #Misfits Add - piercing splits the hit instead of nudging the armour coefficient:
-                    // the pierced fraction lands at full damage (coefficient 1), the rest keeps the armour's
-                    // coefficient. A negative split hands that fraction back instead, growing the protection.
+                    // #Misfits Add - piercing moves protection toward 1, a negative value scales the protection up instead
                     if (coefficient < 1f && armorPiercing != 0f)
                     {
-                        var split = Math.Clamp(armorPiercing, -1f, 1f);
-                        coefficient = Math.Clamp(split + (1f - split) * coefficient, 0f, 1f);
+                        var pierced = 1f - (1f - coefficient) * (1f - Math.Clamp(armorPiercing, -1f, 1f));
+                        coefficient = Math.Clamp(pierced, 0f, 1f); // stops at full negation, never heals
                     }
 
                     newValue *= coefficient; // coefficients can heal you, e.g. cauterizing bleeding

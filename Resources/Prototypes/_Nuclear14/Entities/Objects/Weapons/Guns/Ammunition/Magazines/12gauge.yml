@@ -45,18 +45,3 @@
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-
-# #Misfits Add - 12 gauge slug drum, issued pre-filled with slugs for slug-fed shotguns.
-- type: entity
-  id: N14MagazineShotgun12Slug
-  name: ammo drum (12 gauge slugs)
-  parent: N14BaseMagazineShotgun12
-  components:
-  - type: BallisticAmmoProvider
-    proto: N14ShellShotgun12Slug
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-    - state: mag-1
-      map: ["enum.GunVisualLayers.Mag"]
