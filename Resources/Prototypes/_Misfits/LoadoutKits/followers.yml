@@ -1,0 +1,63 @@
+# #F14 Add - Followers loadout kit, the gear they pick on the lobby Loadout sheet.
+# Same shape as the other faction kits. Slots come from Default, so the sheet shows the
+# shared layout, and a slot left empty keeps the job starting gear. Only a pick replaces
+# what they spawn with, so a follower who never opens the sheet spawns like before.
+# Shared gear is open to every follower job. Role gear is locked with jobs, so a
+# Volunteer can't see the Director, Head or Doctor picks.
+
+- type: loadoutKit
+  id: FollowersOfTheApocalypse
+  jobTiers:
+    FollowerDirector: 3
+    FollowerHead: 3
+    FollowerDoctor: 2
+    FollowerGuard: 1
+    FollowerVolunteer: 1
+  parent: Default # #F14 Add - slots come from the Default kit
+  sections:
+  - name: Follower stores
+    entries:
+    # #F14 Add - faction wide picks, every follower job can take these
+    - { id: N14WeaponShotgun, slot: Primary, tier: 1 }
+    - { id: MisfitsMagazineBox12GaugeBeanbag, slot: Misc, tier: 1 }
+    - { id: N14WeaponLaserPistolRecharger, slot: Secondary, tier: 1 }
+    - { id: N14ClothingBeltMedicalFilled, slot: Belt, tier: 1 }
+    - { id: FollowersCasualtyTracker, slot: Misc, tier: 1 }
+    - { id: N14HandheldHealthAnalyzer, slot: Misc, tier: 1 }
+    - { id: Brutepack, slot: Misc, tier: 1 }
+
+  - name: Follower leadership
+    jobs: [FollowerDirector, FollowerHead]
+    entries:
+    # #F14 Add - only the top two ranks wear the beret
+    - { id: ClothingHeadHatBeretMedic, slot: Helmet, tier: 1 }
+
+  - name: Follower medical
+    jobs: [FollowerDirector, FollowerHead, FollowerDoctor]
+    entries:
+    # #F14 Add - the lab coat and surgery kit, Doctor and up only
+    - { id: N14ClothingOuterCoatFollowerLab, slot: Armor, tier: 1 }
+    - { id: ClothingBackpackDuffelSurgeryFilled, slot: Backpack, tier: 1 }
+    - { id: ClothingNeckStethoscope, slot: Neck, tier: 1 }
+    - { id: SurgicalSterilanSpray, slot: Misc, tier: 1 }
+
+  - name: Follower guard
+    jobs: [FollowerGuard]
+    entries:
+    # #F14 Add - guard gear, and the MK2 combat armor as an extra pick
+    - { id: N14ClothingOuterCoatFollowersArmored, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterCombatArmorMK2, slot: Armor, tier: 1 }
+    - { id: N14ClothingBackpackSatchelMilitary, slot: Backpack, tier: 1 }
+    - { id: N14ClothingBootsLeatherFilled, slot: Boots, tier: 1 }
+    - { id: Handcuffs, slot: Misc, tier: 1 }
+    - { id: N14PoliceBaton, slot: Misc, tier: 1 }
+    - { id: N14CombatKnife, slot: Misc, tier: 1 }
+    - { id: MagazineBox10mm, slot: Misc, tier: 1 }
+    - { id: N14BoxPlasticFilledWastelander, slot: Misc, tier: 1 }
+
+  - name: Follower volunteer
+    jobs: [FollowerVolunteer]
+    entries:
+    # #F14 Add - the volunteer keeps the medical satchel and the stethoscope
+    - { id: ClothingBackpackSatchelMedical, slot: Backpack, tier: 1 }
+    - { id: ClothingNeckStethoscope, slot: Neck, tier: 1 }
