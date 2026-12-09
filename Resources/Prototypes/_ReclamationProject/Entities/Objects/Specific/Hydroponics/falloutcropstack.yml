@@ -1,0 +1,1058 @@
+#MARK: Fallout Crop Stacks
+#MARK: Model
+#- type: stack
+#  id: stackxxx
+#  name: xxx
+#  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: xxxstack }
+#  spawn: RP14FloraProducexxx
+#  maxCount: 5
+
+# Future Individual Balance to Stacks As Needed Based on Crop for Now All Standard Max Count 5
+
+#MARK: Surface Wild
+
+- type: stack
+  id: stackapple
+  name: Apple
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: applestack }
+  spawn: RP14FloraProduceapple
+  maxCount: 5
+
+- type: stack
+  id: stackashblossom
+  name: Ash Blossom
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: ashblossomstack }
+  spawn: RP14FloraProduceashblossom
+  maxCount: 5
+
+- type: stack
+  id: stackashrose
+  name: Ash Rose Blossom
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: ashrosestack }
+  spawn: RP14FloraProduceashrose
+  maxCount: 5
+
+- type: stack
+  id: stackaster
+  name: Aster
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: asterstack }
+  spawn: RP14FloraProduceaster
+  maxCount: 5
+
+- type: stack
+  id: stackbanana
+  name: Banana
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: bananastack }
+  spawn: RP14FloraProducebanana
+  maxCount: 5
+
+- type: stack
+  id: stackbananayuccafruit
+  name: Banana Yucca Fruit
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: bananayuccafruitstack }
+  spawn: RP14FloraProducebananayuccafruit
+  maxCount: 5
+
+- type: stack
+  id: stackbarrelcactusfruit
+  name: Barrel Cactus Fruit
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: barrelcactusfruitstack }
+  spawn: RP14FloraProducebarrelcactusfruit
+  maxCount: 5
+
+- type: stack
+  id: stackblackberry
+  name: Blackberry
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: blackberrystack }
+  spawn: RP14FloraProduceblackberry
+  maxCount: 5
+
+- type: stack
+  id: stackbleachdogwoodbark
+  name: Bleach Dogwood Bark
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: bleachdogwoodbarkstack }
+  spawn: RP14FloraProducebleachdogwoodbark
+  maxCount: 5
+
+- type: stack
+  id: stackblight
+  name: Blight
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: blightstack }
+  spawn: RP14FloraProduceblight
+  maxCount: 5
+
+- type: stack
+  id: stackbranch
+  name: Branch
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: branchstack }
+  spawn: RP14FloraProducebranch
+  maxCount: 5
+
+- type: stack
+  id: stackbrocflower
+  name: Broc Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: brocflowerstack }
+  spawn: RP14FloraProducebrocflower
+  maxCount: 5
+
+- type: stack
+  id: stackbuffalogourd
+  name: Buffalo Gourd
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: buffalogourdstack }
+  spawn: RP14FloraProducebuffalogourd
+  maxCount: 5
+
+- type: stack
+  id: stackcabbage
+  name: Cabbage
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: cabbagestack }
+  spawn: RP14FloraProducecabbage
+  maxCount: 5
+
+- type: stack
+  id: stackcarrot
+  name: Carrot
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: carrotstack }
+  spawn: RP14FloraProducecarrot
+  maxCount: 5
+
+- type: stack
+  id: stackcarrotflower
+  name: Carrot Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: carrotflowerstack }
+  spawn: RP14FloraProducecarrotflower
+  maxCount: 5
+
+- type: stack
+  id: stackcorn
+  name: Corn
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: cornstack }
+  spawn: RP14FloraProducecorn
+  maxCount: 5
+
+- type: stack
+  id: stackcoyotetobaccoleaves
+  name: Coyote Tobacco Leaves
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: coyotetobaccoleavesstack }
+  spawn: RP14FloraProducecoyotetobaccoleaves
+  maxCount: 5
+
+- type: stack
+  id: stackcranberries
+  name: Cranberries
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: cranberriesstack }
+  spawn: RP14FloraProducecranberries
+  maxCount: 5
+
+- type: stack
+  id: stackdatefruit
+  name: Date Fruit
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: datefruitstack }
+  spawn: RP14FloraProducedatefruit
+  maxCount: 5
+
+- type: stack
+  id: stackdaturaflower
+  name: Datura Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: daturaflowerstack }
+  spawn: RP14FloraProducedaturaflower
+  maxCount: 5
+
+- type: stack
+  id: stackdaturana
+  name: Daturana
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: daturanastack }
+  spawn: RP14FloraProducedaturana
+  maxCount: 5
+
+- type: stack
+  id: stackfernflower
+  name: Fern Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: fernflowerstack }
+  spawn: RP14FloraProducefernflower
+  maxCount: 5
+
+- type: stack
+  id: stackfirecap
+  name: Firecap
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: firecapstack }
+  spawn: RP14FloraProducefirecap
+  maxCount: 5
+
+- type: stack
+  id: stackginsengroot
+  name: Ginseng Root
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: ginsengrootstack }
+  spawn: RP14FloraProduceginsengroot
+  maxCount: 5
+
+- type: stack
+  id: stackgourd
+  name: Gourd
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: gourdstack }
+  spawn: RP14FloraProducegourd
+  maxCount: 5
+
+- type: stack
+  id: stackgourdblossom
+  name: Gourd Blossom
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: gourdblossomstack }
+  spawn: RP14FloraProducegourdblossom
+  maxCount: 5
+
+- type: stack
+  id: stackhempfiber
+  name: Hemp Fiber
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: hempfiberstack }
+  spawn: RP14FloraProducehempfiber
+  maxCount: 5
+
+- type: stack
+  id: stackhoneymesquitepod
+  name: Honey Mesquite Pod
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: honeymesquitepodstack }
+  spawn: RP14FloraProducehoneymesquitepod
+  maxCount: 5
+
+- type: stack
+  id: stackhubflower
+  name: Hubflower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: hubflowerstack }
+  spawn: RP14FloraProducehubflower
+  maxCount: 5
+
+- type: stack
+  id: stackjalapenopepper
+  name: Jalapeno Pepper
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: jalapenopepperstack }
+  spawn: RP14FloraProducejalapenopepper
+  maxCount: 5
+
+- type: stack
+  id: stackjuniperberries
+  name: Juniper Berries
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: juniperberriesstack }
+  spawn: RP14FloraProducejuniperberries
+  maxCount: 5
+
+- type: stack
+  id: stackmaize
+  name: Maize
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: maizestack }
+  spawn: RP14FloraProducemaize
+  maxCount: 5
+
+- type: stack
+  id: stackmarijuanaleaf
+  name: Marijuana Leaf
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: marijuanaleafstack }
+  spawn: RP14FloraProducemarijuanaleaf
+  maxCount: 5
+
+- type: stack
+  id: stackmegaslothmushroom
+  name: Megasloth Mushroom
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: megaslothmushroomstack }
+  spawn: RP14FloraProducemegaslothmushroom
+  maxCount: 5
+
+- type: stack
+  id: stackmelon
+  name: Melon
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: melonstack }
+  spawn: RP14FloraProducemelon
+  maxCount: 5
+
+- type: stack
+  id: stackmelonblossom
+  name: Melon Blossom
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: melonblossomstack }
+  spawn: RP14FloraProducemelonblossom
+  maxCount: 5
+
+- type: stack
+  id: stackmutfruit
+  name: Mutfruit
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: mutfruitstack }
+  spawn: RP14FloraProducemutfruit
+  maxCount: 5
+
+- type: stack
+  id: stacknevadaagavefruit
+  name: Nevada Agave Fruit
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: nevadaagavefruitstack }
+  spawn: RP14FloraProducenevadaagavefruit
+  maxCount: 5
+
+- type: stack
+  id: stackonion
+  name: Onion
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: onionstack }
+  spawn: RP14FloraProduceonion
+  maxCount: 5
+
+- type: stack
+  id: stackpear
+  name: Pear
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: pearstack }
+  spawn: RP14FloraProducepear
+  maxCount: 5
+
+- type: stack
+  id: stackpinecone
+  name: Pinecone
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: pineconestack }
+  spawn: RP14FloraProducepinecone
+  maxCount: 5
+
+- type: stack
+  id: stackpintobeanpod
+  name: Pinto Bean Pod
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: pintobeanpodstack }
+  spawn: RP14FloraProducepintobeanpod
+  maxCount: 5
+
+- type: stack
+  id: stackpinyonnuts
+  name: Pinyon Nuts
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: pinyonnutsstack }
+  spawn: RP14FloraProducepinyonnuts
+  maxCount: 5
+
+- type: stack
+  id: stackpotato
+  name: Potato
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: potatostack }
+  spawn: RP14FloraProducepotato
+  maxCount: 5
+
+- type: stack
+  id: stackprickeye
+  name: Prickeye
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: prickeyestack }
+  spawn: RP14FloraProduceprickeye
+  maxCount: 5
+
+- type: stack
+  id: stackpricklypearfruit
+  name: Pricklypear Fruit
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: pricklypearfruitstack }
+  spawn: RP14FloraProducepricklypearfruit
+  maxCount: 5
+
+- type: stack
+  id: stackpumpkin
+  name: Pumpkin
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: pumpkinstack }
+  spawn: RP14FloraProducepumpkin
+  maxCount: 5
+
+- type: stack
+  id: stackpungafruit
+  name: Punga Fruit
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: pungafruitstack }
+  spawn: RP14FloraProducepungafruit
+  maxCount: 5
+
+- type: stack
+  id: stackrazorgrain
+  name: Razorgrain Stem
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: razorgrainstack }
+  spawn: RP14FloraProducerazorgrain
+  maxCount: 5
+
+- type: stack
+  id: stackrhododendronflower
+  name: Rhododendron Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: rhododendronflowerstack }
+  spawn: RP14FloraProducerhododendronflower
+  maxCount: 5
+
+- type: stack
+  id: stackrice
+  name: Rice
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: ricestack }
+  spawn: RP14FloraProducerice
+  maxCount: 5
+
+- type: stack
+  id: stacksiltbeans
+  name: Silt Beans
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: siltbeansstack }
+  spawn: RP14FloraProducesiltbeans
+  maxCount: 5
+
+- type: stack
+  id: stacksootflower
+  name: Soot Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: sootflowerstack }
+  spawn: RP14FloraProducesootflower
+  maxCount: 5
+
+- type: stack
+  id: stacktato
+  name: Tato
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: tatostack }
+  spawn: RP14FloraProducetato
+  maxCount: 5
+
+- type: stack
+  id: stacktatoflower
+  name: Tato Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: tatoflowerstack }
+  spawn: RP14FloraProducetatoflower
+  maxCount: 5
+
+- type: stack
+  id: stackthistle
+  name: Thistle Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: thistlestack }
+  spawn: RP14FloraProducethistle
+  maxCount: 5
+
+- type: stack
+  id: stacktomato
+  name: Tomato
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: tomatostack }
+  spawn: RP14FloraProducetomato
+  maxCount: 5
+
+- type: stack
+  id: stackwhitehorsenettleberries
+  name: White Horsenettle Berries
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: whitehorsenettleberriesstack }
+  spawn: RP14FloraProducewhitehorsenettleberries
+  maxCount: 5
+
+- type: stack
+  id: stackxanderroot
+  name: Xander Root
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: xanderrootstack }
+  spawn: RP14FloraProducexanderroot
+  maxCount: 5
+
+#MARK: Surface Wild Irradiated
+
+- type: stack
+  id: stackaftershockcorn
+  name: Aftershock Corn
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: aftershockcornstack }
+  spawn: RP14FloraProduceaftershockcorn
+  maxCount: 5
+
+- type: stack
+  id: stackafterwindvine
+  name: Afterwind Vine Blossom
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: afterwindvinestack }
+  spawn: RP14FloraProduceafterwindvine
+  maxCount: 5
+
+- type: stack
+  id: stackblastberry
+  name: Blast Berry
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: blastberrystack }
+  spawn: RP14FloraProduceblastberry
+  maxCount: 5
+
+- type: stack
+  id: stackblastcap
+  name: Blastcap
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: blastcapstack }
+  spawn: RP14FloraProduceblastcap
+  maxCount: 5
+
+- type: stack
+  id: stackboombloom
+  name: Boom Bloom Blossom
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: boombloomstack }
+  spawn: RP14FloraProduceboombloom
+  maxCount: 5
+
+- type: stack
+  id: stackbrightblight
+  name: Bright Blight
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: brightblightstack }
+  spawn: RP14FloraProducebrightblight
+  maxCount: 5
+
+- type: stack
+  id: stackfissionfruit
+  name: Fission Fruit
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: fissionfruitstack }
+  spawn: RP14FloraProducefissionfruit
+  maxCount: 5
+
+- type: stack
+  id: stackflashfernflower
+  name: Flash Fern Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: flashfernflowerstack }
+  spawn: RP14FloraProduceflashfernflower
+  maxCount: 5
+
+- type: stack
+  id: stackgeigerblossom
+  name: Geiger Blossom
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: geigerblossomstack }
+  spawn: RP14FloraProducegeigerblossom
+  maxCount: 5
+
+- type: stack
+  id: stackgigagrain
+  name: Gigagrain Stem
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: gigagrainstack }
+  spawn: RP14FloraProducegigagrain
+  maxCount: 5
+
+- type: stack
+  id: stackirradiatedthistle
+  name: Irradiated Thistle
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: irradiatedthistlestack }
+  spawn: RP14FloraProduceirradiatedthistle
+  maxCount: 5
+
+- type: stack
+  id: stackirradiroot
+  name: Irradiroot
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: irradirootstack }
+  spawn: RP14FloraProduceirradiroot
+  maxCount: 5
+
+- type: stack
+  id: stackmegatonmelonblossom
+  name: Megaton Melon Blossom
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: megatonmelonblossomstack }
+  spawn: RP14FloraProducemegatonmelonblossom
+  maxCount: 5
+
+- type: stack
+  id: stackneutronpods
+  name: Neutron Pods
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: neutronpodsstack }
+  spawn: RP14FloraProduceneutronpods
+  maxCount: 5
+
+- type: stack
+  id: stackradrose
+  name: Rad Rose
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: radrosestack }
+  spawn: RP14FloraProduceradrose
+  maxCount: 5
+
+- type: stack
+  id: stackraydodendronflower
+  name: Raydodendron Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: raydodendronflowerstack }
+  spawn: RP14FloraProduceraydodendronflower
+  maxCount: 5
+
+- type: stack
+  id: stackredhotbloom
+  name: Red Hot Bloom
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: redhotbloomstack }
+  spawn: RP14FloraProduceredhotbloom
+  maxCount: 5
+
+- type: stack
+  id: stacktoxicsootflower
+  name: Toxic Soot Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: toxicsootflowerstack }
+  spawn: RP14FloraProducetoxicsootflower
+  maxCount: 5
+
+#MARK: Surface Wild Bioluminescent
+
+- type: stack
+  id: stackbombberries
+  name: Bomb Berries
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: bombberriesstack }
+  spawn: RP14FloraProducebombberries
+  maxCount: 5
+
+- type: stack
+  id: stackfirecrackerberries
+  name: Firecracker Berries
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: firecrackerberriesstack }
+  spawn: RP14FloraProducefirecrackerberries
+  maxCount: 5
+
+- type: stack
+  id: stackgammadogwoodbark
+  name: Gamma Dogwood Bark
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: gammadogwoodbarkstack }
+  spawn: RP14FloraProducegammadogwoodbark
+  maxCount: 5
+
+- type: stack
+  id: stackgloamsap
+  name: Gloam Sap
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: gloamsapstack }
+  spawn: RP14FloraProducegloamsap
+  maxCount: 5
+
+- type: stack
+  id: stackglowingresin
+  name: Glowing Resin
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: glowingresinstack }
+  spawn: RP14FloraProduceglowingresin
+  maxCount: 5
+
+- type: stack
+  id: stackirradiatedprickeye
+  name: Irradiated Prickeye
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: irradiatedprickeyestack }
+  spawn: RP14FloraProduceirradiatedprickeye
+  maxCount: 5
+
+- type: stack
+  id: stackkilotoncreeperberries
+  name: Kiloton Creeper Berries
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: kilotoncreeperberriesstack }
+  spawn: RP14FloraProducekilotoncreeperberries
+  maxCount: 5
+
+- type: stack
+  id: stacknukaroot
+  name: Nukaroot
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: nukarootstack }
+  spawn: RP14FloraProducenukaroot
+  maxCount: 5
+
+- type: stack
+  id: stackradberry
+  name: Radberry
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: radberrystack }
+  spawn: RP14FloraProduceradberry
+  maxCount: 5
+
+- type: stack
+  id: stackstarlightberries
+  name: Starlight Berries
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: starlightberriesstack }
+  spawn: RP14FloraProducestarlightberries
+  maxCount: 5
+
+#MARK: Prewar
+
+- type: stack
+  id: stackaloevera
+  name: Aloe Vera
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: aloeverastack }
+  spawn: RP14FloraProducealoevera
+  maxCount: 5
+
+- type: stack
+  id: stackcacaopod
+  name: Cacao Pod
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: cacaopodstack }
+  spawn: RP14FloraProducecacaopod
+  maxCount: 5
+
+- type: stack
+  id: stackcherries
+  name: Cherries
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: cherriesstack }
+  spawn: RP14FloraProducecherries
+  maxCount: 5
+
+- type: stack
+  id: stackchilipepper
+  name: Chili Pepper
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: chilipepperstack }
+  spawn: RP14FloraProducechilipepper
+  maxCount: 5
+
+- type: stack
+  id: stackcoconut
+  name: Coconut
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: coconutstack }
+  spawn: RP14FloraProducecoconut
+  maxCount: 5
+
+- type: stack
+  id: stackcoffeebeans
+  name: Coffee Beans
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: coffeebeansstack }
+  spawn: RP14FloraProducecoffeebeans
+  maxCount: 5
+
+- type: stack
+  id: stackcotton
+  name: Cotton
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: cottonstack }
+  spawn: RP14FloraProducecotton
+  maxCount: 5
+
+- type: stack
+  id: stackgarlic
+  name: Garlic
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: garlicstack }
+  spawn: RP14FloraProducegarlic
+  maxCount: 5
+
+- type: stack
+  id: stackgrapes
+  name: Grapes
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: grapesstack }
+  spawn: RP14FloraProducegrapes
+  maxCount: 5
+
+- type: stack
+  id: stacklemon
+  name: Lemon
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: lemonstack }
+  spawn: RP14FloraProducelemon
+  maxCount: 5
+
+- type: stack
+  id: stacklime
+  name: Lime
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: limestack }
+  spawn: RP14FloraProducelime
+  maxCount: 5
+
+- type: stack
+  id: stackmustardflower
+  name: Mustard Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: mustardflowerstack }
+  spawn: RP14FloraProducemustardflower
+  maxCount: 5
+
+- type: stack
+  id: stackorange
+  name: Orange
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: orangestack }
+  spawn: RP14FloraProduceorange
+  maxCount: 5
+
+- type: stack
+  id: stackpeppercluster
+  name: Pepper Cluster
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: pepperclusterstack }
+  spawn: RP14FloraProducepeppercluster
+  maxCount: 5
+
+- type: stack
+  id: stackpineapple
+  name: Pineapple
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: pineapplestack }
+  spawn: RP14FloraProducepineapple
+  maxCount: 5
+
+- type: stack
+  id: stacksugarcanestalk
+  name: Sugarcane Stalk
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: sugarcanestalkstack }
+  spawn: RP14FloraProducesugarcanestalk
+  maxCount: 5
+
+- type: stack
+  id: stacktealeaves
+  name: Tea Leaves
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: tealeavesstack }
+  spawn: RP14FloraProducetealeaves
+  maxCount: 5
+
+- type: stack
+  id: stackwheat
+  name: Wheat Stem
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: wheatstack }
+  spawn: RP14FloraProducewheat
+  maxCount: 5
+
+#MARK: Flowers
+
+- type: stack
+  id: stackcandykill
+  name: Candykill Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: candykillstack }
+  spawn: RP14FloraProducecandykill
+  maxCount: 5
+
+- type: stack
+  id: stackcarnalweeper
+  name: Carnal Weeper Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: carnalweeperstack }
+  spawn: RP14FloraProducecarnalweeper
+  maxCount: 5
+
+- type: stack
+  id: stackcrystalcup
+  name: Crystalcup Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: crystalcupstack }
+  spawn: RP14FloraProducecrystalcup
+  maxCount: 5
+
+- type: stack
+  id: stackdaffodil
+  name: Daffodil Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: daffodilstack }
+  spawn: RP14FloraProducedaffodil
+  maxCount: 5
+
+- type: stack
+  id: stackembergold
+  name: Embergold Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: embergoldstack }
+  spawn: RP14FloraProduceembergold
+  maxCount: 5
+
+- type: stack
+  id: stackgigablossom
+  name: Gigablossom Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: gigablossomstack }
+  spawn: RP14FloraProducegigablossom
+  maxCount: 5
+
+- type: stack
+  id: stackglorybell
+  name: Glorybell Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: glorybellstack }
+  spawn: RP14FloraProduceglorybell
+  maxCount: 5
+
+- type: stack
+  id: stackgreeninvader
+  name: Green Invader Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: greeninvaderstack }
+  spawn: RP14FloraProducegreeninvader
+  maxCount: 5
+
+- type: stack
+  id: stackhollyhock
+  name: Hollyhock Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: hollyhockstack }
+  spawn: RP14FloraProducehollyhock
+  maxCount: 5
+
+- type: stack
+  id: stackmarigold
+  name: Marigold Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: marigoldstack }
+  spawn: RP14FloraProducemarigold
+  maxCount: 5
+
+- type: stack
+  id: stackpansy
+  name: Pansy Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: pansystack }
+  spawn: RP14FloraProducepansy
+  maxCount: 5
+
+- type: stack
+  id: stackradlily
+  name: Radlily Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: radlilystack }
+  spawn: RP14FloraProduceradlily
+  maxCount: 5
+
+- type: stack
+  id: stackseesprout
+  name: Seesprout Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: seesproutstack }
+  spawn: RP14FloraProduceseesprout
+  maxCount: 5
+
+- type: stack
+  id: stackstarlace
+  name: Starlace Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: starlacestack }
+  spawn: RP14FloraProducestarlace
+  maxCount: 5
+
+#MARK: Cave
+
+- type: stack
+  id: stackbrainfungus
+  name: Brain Fungus
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: brainfungusstack }
+  spawn: RP14FloraProducebrainfungus
+  maxCount: 5
+
+- type: stack
+  id: stackcavefungus
+  name: Cave Fungus
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: cavefungusstack }
+  spawn: RP14FloraProducecavefungus
+  maxCount: 5
+
+- type: stack
+  id: stackgutshroom
+  name: Gutshroom
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: gutshroomstack }
+  spawn: RP14FloraProducegutshroom
+  maxCount: 5
+
+#MARK: Cave Irradiated
+
+- type: stack
+  id: stackenlightenedfungus
+  name: Enlightened Fungus
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: enlightenedfungusstack }
+  spawn: RP14FloraProduceenlightenedfungus
+  maxCount: 5
+
+#MARK: Cave Bioluminescent
+
+- type: stack
+  id: stackfeverblossom
+  name: Fever Blossom
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: feverblossomstack }
+  spawn: RP14FloraProducefeverblossom
+  maxCount: 5
+
+- type: stack
+  id: stackglowingfungus
+  name: Glowing Fungus
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: glowingfungusstack }
+  spawn: RP14FloraProduceglowingfungus
+  maxCount: 5
+
+- type: stack
+  id: stackkaleidopore
+  name: Kaleidopore
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: kaleidoporestack }
+  spawn: RP14FloraProducekaleidopore
+  maxCount: 5
+
+- type: stack
+  id: stackmutantcavefungus
+  name: Mutant Cave Fungus
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: mutantcavefungusstack }
+  spawn: RP14FloraProducemutantcavefungus
+  maxCount: 5
+
+- type: stack
+  id: stackmutshootfungus
+  name: Mutshoot Fungus
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: mutshootfungusstack }
+  spawn: RP14FloraProducemutshootfungus
+  maxCount: 5
+
+#MARK: Aquatic
+
+- type: stack
+  id: stackblackbloodleaf
+  name: Black Bloodleaf
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: blackbloodleafstack }
+  spawn: RP14FloraProduceblackbloodleaf
+  maxCount: 5
+
+- type: stack
+  id: stackbloodleaf
+  name: Bloodleaf
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: bloodleafstack }
+  spawn: RP14FloraProducebloodleaf
+  maxCount: 5
+
+- type: stack
+  id: stackmoistradkelppod
+  name: Moist Radkelp Pod
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: moistradkelppodstack }
+  spawn: RP14FloraProducemoistradkelppod
+  maxCount: 5
+
+- type: stack
+  id: stackseaplantbranch
+  name: Sea Plant Branch
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: seaplantbranchstack }
+  spawn: RP14FloraProduceseaplantbranch
+  maxCount: 5
+
+- type: stack
+  id: stacksnaptailreed
+  name: Snaptail Reed
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: snaptailreedstack }
+  spawn: RP14FloraProducesnaptailreed
+  maxCount: 5
+
+- type: stack
+  id: stacktarberries
+  name: Tarberries
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: tarberriesstack }
+  spawn: RP14FloraProducetarberries
+  maxCount: 5
+
+#MARK: Aquatic Irradiated
+
+- type: stack
+  id: stackcrackletailreed
+  name: Crackletail Reed
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: crackletailreedstack }
+  spawn: RP14FloraProducecrackletailreed
+  maxCount: 5
+
+#MARK: Aquatic Bioluminescent
+
+- type: stack
+  id: stackhalflifehips
+  name: Half-life Hips Berries
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: halflifehipsstack }
+  spawn: RP14FloraProducehalflifehips
+  maxCount: 5
+
+- type: stack
+  id: stacklureweed
+  name: Lureweed
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: lureweedstack }
+  spawn: RP14FloraProducelureweed
+  maxCount: 5
+
+- type: stack
+  id: stackquantumleaf
+  name: Quantumleaf
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: quantumleafstack }
+  spawn: RP14FloraProducequantumleaf
+  maxCount: 5
+
+#MARK: Dangerous 
+
+- type: stack
+  id: stackcorpseflowerstamen
+  name: Corpse Flower Stamen
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: corpseflowerstamenstack }
+  spawn: RP14FloraProducecorpseflowerstamen
+  maxCount: 5
+
+- type: stack
+  id: stackirradiatedpitcherplantpod
+  name: Irradiated Pitcher Plant Pod
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: irradiatedpitcherplantpodstack }
+  spawn: RP14FloraProduceirradiatedpitcherplantpod
+  maxCount: 5
+
+- type: stack
+  id: stackpitcherplantpod
+  name: Pitcher Plant Pod
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: pitcherplantpodstack }
+  spawn: RP14FloraProducepitcherplantpod
+  maxCount: 5
+
+#MARK: Experimental
+
+- type: stack
+  id: stackexperimentnrt001leaf
+  name: Experiment NRT-001 Leaf
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: experimentnrt001leafstack }
+  spawn: RP14FloraProduceexperimentnrt001leaf
+  maxCount: 5
+
+- type: stack
+  id: stackstranglerbloom
+  name: Strangler Bloom
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: stranglerbloomstack }
+  spawn: RP14FloraProducestranglerbloom
+  maxCount: 5
+
+- type: stack
+  id: stackstranglerpod
+  name: Strangler Pod
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: stranglerpodstack }
+  spawn: RP14FloraProducestranglerpod
+  maxCount: 5
+
+- type: stack
+  id: stackunityrose
+  name: Unity Rose Flower
+  icon: { sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi, state: unityrosestack }
+  spawn: RP14FloraProduceunityrose
+  maxCount: 5

@@ -1,0 +1,617 @@
+# Example: For Randomization if wanted
+#- type: weightedRandomOre
+#  id: RandomOreDistributionStandard
+#  weights:
+#    N14OreCopper: 3
+#    N14OreGold : 2
+#    N14OreSilver: 2
+#    N14OreIron: 3
+#    OreCoal: 6
+#    OreSpaceQuartz: 3
+#    OreUranium: 1
+#    OreLead: 2
+#    OreSulfur: 2
+#    OreFertilizer: 3
+
+# Example: For a potentially dangerous harvest
+#- type: ore
+#  id: OreQuartzCrab
+#  oreEntity: MobSpawnCrabQuartz
+
+# Potential Adds: For dangerous plants. Possible add oreEntity: MobSpawn for specific hostile mobs to make dangerous when harvesting.
+# This could be spawning boatflys or something like bloodbugs
+# Yml Testing Done: Likely Not Needed as Yml. Unable at this time to make a dual weighted oreEntity for a single ore, since not datalist (IE See carrotflower). Appropriate duplicate ores placed below, this is likely uneeded however.
+
+#MARK: Plants
+#MARK: Model
+#- type: ore
+#  id: xxxore
+#  oreEntity: RP14FloraProducexxx
+
+#MARK: Surface Wild
+
+- type: ore
+  id: agaveplantore
+  oreEntity: RP14FloraProducenevadaagavefruit
+
+- type: ore
+  id: appletreeore
+  oreEntity: RP14FloraProduceapple
+
+- type: ore
+  id: ashblossomore
+  oreEntity: RP14FloraProduceashblossom
+
+- type: ore
+  id: ashroseore
+  oreEntity: RP14FloraProduceashrose
+
+- type: ore
+  id: asterore
+  oreEntity: RP14FloraProduceaster
+
+- type: ore
+  id: bananayuccaore
+  oreEntity: RP14FloraProducebananayuccafruit
+
+- type: ore
+  id: barrelcactusore
+  oreEntity: RP14FloraProducebarrelcactusfruit
+
+- type: ore
+  id: blackberrybushore
+  oreEntity: RP14FloraProduceblackberry
+
+- type: ore
+  id: bleachdogwoodore
+  oreEntity: RP14FloraProducebleachdogwoodbark
+
+- type: ore
+  id: blightore
+  oreEntity: RP14FloraProduceblight
+
+- type: ore
+  id: brocflowerore
+  oreEntity: RP14FloraProducebrocflower
+
+- type: ore
+  id: buffalogourdore
+  oreEntity: RP14FloraProducebuffalogourd
+
+- type: ore
+  id: cabbageore
+  oreEntity: RP14FloraProducecabbage
+
+- type: ore
+  id: carrotflowerore
+  oreEntity: RP14FloraProducecarrot
+# RP14FloraProducecarrotflower
+
+- type: ore
+  id: cornstalkore
+  oreEntity: RP14FloraProducecorn
+
+- type: ore
+  id: coyotetobaccoplantore
+  oreEntity: RP14FloraProducecoyotetobaccoleaves
+
+- type: ore
+  id: cranberryore
+  oreEntity: RP14FloraProducecranberries
+
+- type: ore
+  id: datepalmtreeore
+  oreEntity: RP14FloraProducedatefruit
+
+- type: ore
+  id: daturaore
+  oreEntity: RP14FloraProducedaturaflower
+# RP14FloraProducedaturana
+
+- type: ore
+  id: deadtreeore
+  oreEntity: RP14FloraProducecacaopod
+
+- type: ore
+  id: fernore
+  oreEntity: RP14FloraProducefernflower
+
+- type: ore
+  id: firecapore
+  oreEntity: RP14FloraProducefirecap
+
+- type: ore
+  id: ginsengore
+  oreEntity: RP14FloraProduceginsengroot
+
+- type: ore
+  id: goldfingerbananatreeore
+  oreEntity: RP14FloraProducebanana
+
+- type: ore
+  id: gourdvineore
+  oreEntity: RP14FloraProducegourd
+# RP14FloraProducegourdblossom
+
+- type: ore
+  id: honeymesquitetreeore
+  oreEntity: RP14FloraProducehoneymesquitepod
+
+- type: ore
+  id: hubflowerore
+  oreEntity: RP14FloraProducehubflower
+
+- type: ore
+  id: jalapenoplantore
+  oreEntity: RP14FloraProducejalapenopepper
+
+- type: ore
+  id: junipertreeore
+  oreEntity: RP14FloraProducejuniperberries
+
+- type: ore
+  id: maizestalkore
+  oreEntity: RP14FloraProducemaize
+
+- type: ore
+  id: marijuanaplantore
+  oreEntity: RP14FloraProducemarijuanaleaf
+# RP14FloraProducehempfiber
+
+- type: ore
+  id: megaslothmushroomore
+  oreEntity: RP14FloraProducemegaslothmushroom
+
+- type: ore
+  id: melonore
+  oreEntity: RP14FloraProducemelon
+# RP14FloraProducemelonblossom
+
+- type: ore
+  id: mutfruitore
+  oreEntity: RP14FloraProducemutfruit
+
+- type: ore
+  id: onionplantore
+  oreEntity: RP14FloraProduceonion
+
+- type: ore
+  id: peartreeore
+  oreEntity: RP14FloraProducepear
+
+- type: ore
+  id: pinesaplingore
+  oreEntity: RP14FloraProducepinecone
+
+- type: ore
+  id: pintobeanplantore
+  oreEntity: RP14FloraProducepintobeanpod
+
+- type: ore
+  id: pinyonpineore
+  oreEntity: RP14FloraProducepinyonnuts
+
+- type: ore
+  id: potatoplantore
+  oreEntity: RP14FloraProducepotato
+
+- type: ore
+  id: prickeyeplantore
+  oreEntity: RP14FloraProduceprickeye
+
+- type: ore
+  id: pricklypearcactusore
+  oreEntity: RP14FloraProducepricklypearfruit
+
+- type: ore
+  id: pumpkinore
+  oreEntity: RP14FloraProducepumpkin
+
+- type: ore
+  id: pungafruitore
+  oreEntity: RP14FloraProducepungafruit
+
+- type: ore
+  id: radberryore
+  oreEntity: RP14FloraProduceradberry
+
+- type: ore
+  id: razorgrainore
+  oreEntity: RP14FloraProducerazorgrain
+
+- type: ore
+  id: rhododendronore
+  oreEntity: RP14FloraProducerhododendronflower
+
+- type: ore
+  id: riceplantore
+  oreEntity: RP14FloraProducerice
+
+- type: ore
+  id: siltbeanplantore
+  oreEntity: RP14FloraProducesiltbeans
+
+- type: ore
+  id: sootflowerore
+  oreEntity: RP14FloraProducesootflower
+
+- type: ore
+  id: tatoore
+  oreEntity: RP14FloraProducetato
+# RP14FloraProducetatoflower
+
+- type: ore
+  id: thistleore
+  oreEntity: RP14FloraProducethistle
+
+- type: ore
+  id: tomatoplantore
+  oreEntity: RP14FloraProducetomato
+
+- type: ore
+  id: whitehorsenettleplantore
+  oreEntity: RP14FloraProducewhitehorsenettleberries
+
+- type: ore
+  id: xanderrootore
+  oreEntity: RP14FloraProducexanderroot
+
+#MARK: Surface Wild Irradiated
+- type: ore
+  id: aftershockstalkore
+  oreEntity: RP14FloraProduceaftershockcorn
+
+- type: ore
+  id: afterwindvineore
+  oreEntity: RP14FloraProduceafterwindvine
+
+- type: ore
+  id: blastberryore
+  oreEntity: RP14FloraProduceblastberry
+
+- type: ore
+  id: blastcapore
+  oreEntity: RP14FloraProduceblastcap
+
+- type: ore
+  id: boombloomore
+  oreEntity: RP14FloraProduceboombloom
+
+- type: ore
+  id: brightblightore
+  oreEntity: RP14FloraProducebrightblight
+
+- type: ore
+  id: fissionfruitore
+  oreEntity: RP14FloraProducefissionfruit
+
+- type: ore
+  id: flashfernore
+  oreEntity: RP14FloraProduceflashfernflower
+
+- type: ore
+  id: geigerblossomore
+  oreEntity: RP14FloraProducegeigerblossom
+
+- type: ore
+  id: gigagrainore
+  oreEntity: RP14FloraProducegigagrain
+
+- type: ore
+  id: irradiatedthistleore
+  oreEntity: RP14FloraProduceirradiatedthistle
+
+- type: ore
+  id: irradirootore
+  oreEntity: RP14FloraProduceirradiroot
+
+- type: ore
+  id: megatonblossomore
+  oreEntity: RP14FloraProducemegatonmelonblossom
+
+- type: ore
+  id: neutronpodore
+  oreEntity: RP14FloraProduceneutronpods
+
+- type: ore
+  id: radroseore
+  oreEntity: RP14FloraProduceradrose
+
+- type: ore
+  id: raydodendronore
+  oreEntity: RP14FloraProduceraydodendronflower
+
+- type: ore
+  id: redhotbloomore
+  oreEntity: RP14FloraProduceredhotbloom
+
+- type: ore
+  id: toxicsootflowerore
+  oreEntity: RP14FloraProducetoxicsootflower
+
+#MARK: Surface Wild Bioluminescent
+
+- type: ore
+  id: bombberryore
+  oreEntity: RP14FloraProducebombberries
+
+- type: ore
+  id: firecrackerberryore
+  oreEntity: RP14FloraProducefirecrackerberries
+
+- type: ore
+  id: gammadogwoodtreeore
+  oreEntity: RP14FloraProducegammadogwoodbark
+
+- type: ore
+  id: gloamsaptreeore
+  oreEntity: RP14FloraProducegloamsap
+
+- type: ore
+  id: glowingresintreeore
+  oreEntity: RP14FloraProduceglowingresin
+
+- type: ore
+  id: irradiatedprickeyeplantore
+  oreEntity: RP14FloraProduceirradiatedprickeye
+
+- type: ore
+  id: kilotoncreeperore
+  oreEntity: RP14FloraProducekilotoncreeperberries
+
+- type: ore
+  id: nukarootplantore
+  oreEntity: RP14FloraProducenukaroot
+
+- type: ore
+  id: starlightcreeperore
+  oreEntity: RP14FloraProducestarlightberries
+
+#MARK: Prewar
+
+- type: ore
+  id: aloeveraore
+  oreEntity: RP14FloraProducealoevera
+
+- type: ore
+  id: blackpepperplantore
+  oreEntity: RP14FloraProducepeppercluster
+
+- type: ore
+  id: cherrytreeore
+  oreEntity: RP14FloraProducecherries
+
+- type: ore
+  id: chilipepperplantore
+  oreEntity: RP14FloraProducechilipepper
+
+- type: ore
+  id: cocoatreeore
+  oreEntity: RP14FloraProducecacaopod
+
+- type: ore
+  id: coconutpalmtreeore
+  oreEntity: RP14FloraProducecoconut
+
+- type: ore
+  id: coffeeplantore
+  oreEntity: RP14FloraProducecoffeebeans
+
+- type: ore
+  id: cottonplantore
+  oreEntity: RP14FloraProducecotton
+
+- type: ore
+  id: garlicplantore
+  oreEntity: RP14FloraProducegarlic
+
+- type: ore
+  id: grapevineore
+  oreEntity: RP14FloraProducegrapes
+
+- type: ore
+  id: lemontreeore
+  oreEntity: RP14FloraProducelemon
+
+- type: ore
+  id: limetreeore
+  oreEntity: RP14FloraProducelime
+
+- type: ore
+  id: mustardplantore
+  oreEntity: RP14FloraProducemustardflower
+
+- type: ore
+  id: orangetreeore
+  oreEntity: RP14FloraProduceorange
+
+- type: ore
+  id: pineappleplantore
+  oreEntity: RP14FloraProducepineapple
+
+- type: ore
+  id: sugarcaneore
+  oreEntity: RP14FloraProducesugarcanestalk
+
+- type: ore
+  id: teaplantore
+  oreEntity: RP14FloraProducetealeaves
+
+- type: ore
+  id: wheatplantore
+  oreEntity: RP14FloraProducewheat
+
+#MARK: Flowers
+
+- type: ore
+  id: candykillore
+  oreEntity: RP14FloraProducecandykill
+
+- type: ore
+  id: carnalweeperore
+  oreEntity: RP14FloraProducecarnalweeper
+
+- type: ore
+  id: crystalcupore
+  oreEntity: RP14FloraProducecrystalcup
+
+- type: ore
+  id: daffodilore
+  oreEntity: RP14FloraProducedaffodil
+
+- type: ore
+  id: embergoldore
+  oreEntity: RP14FloraProduceembergold
+
+- type: ore
+  id: gigablossomore
+  oreEntity: RP14FloraProducegigablossom
+
+- type: ore
+  id: glorybellore
+  oreEntity: RP14FloraProduceglorybell
+
+- type: ore
+  id: greeninvaderore
+  oreEntity: RP14FloraProducegreeninvader
+
+- type: ore
+  id: hollyhockore
+  oreEntity: RP14FloraProducehollyhock
+
+- type: ore
+  id: marigoldore
+  oreEntity: RP14FloraProducemarigold
+
+- type: ore
+  id: pansyore
+  oreEntity: RP14FloraProducepansy
+
+- type: ore
+  id: radlilyore
+  oreEntity: RP14FloraProduceradlily
+
+- type: ore
+  id: seesproutore
+  oreEntity: RP14FloraProduceseesprout
+
+- type: ore
+  id: starlaceore
+  oreEntity: RP14FloraProducestarlace
+
+#MARK: Cave
+
+- type: ore
+  id: brainfungusore
+  oreEntity: RP14FloraProducebrainfungus
+
+- type: ore
+  id: cavefungusore
+  oreEntity: RP14FloraProducecavefungus
+
+- type: ore
+  id: gutshroomore
+  oreEntity: RP14FloraProducegutshroom
+
+#MARK: Cave Irradiated
+
+- type: ore
+  id: enlightenedfungusore
+  oreEntity: RP14FloraProduceenlightenedfungus
+
+#MARK: Cave Bioluminescent
+
+- type: ore
+  id: feverblossomore
+  oreEntity: RP14FloraProducefeverblossom
+
+- type: ore
+  id: glowingfungusore
+  oreEntity: RP14FloraProduceglowingfungus
+
+- type: ore
+  id: kaleidoporeore
+  oreEntity: RP14FloraProducekaleidopore
+
+- type: ore
+  id: mutantcavefungusore
+  oreEntity: RP14FloraProducemutantcavefungus
+
+- type: ore
+  id: mutshootfungusore
+  oreEntity: RP14FloraProducemutshootfungus
+
+#MARK: Aquatic
+
+- type: ore
+  id: blackbloodleafore
+  oreEntity: RP14FloraProduceblackbloodleaf
+
+- type: ore
+  id: bloodleafore
+  oreEntity: RP14FloraProducebloodleaf
+
+- type: ore
+  id: moistradkelpore
+  oreEntity: RP14FloraProducemoistradkelppod
+
+- type: ore
+  id: seaplantore
+  oreEntity: RP14FloraProduceseaplantbranch
+
+- type: ore
+  id: snaptailplantore
+  oreEntity: RP14FloraProducesnaptailreed
+
+- type: ore
+  id: tarberryore
+  oreEntity: RP14FloraProducetarberries
+
+#MARK: Aquatic Irradiated
+
+- type: ore
+  id: crackletailplantore
+  oreEntity: RP14FloraProducecrackletailreed
+
+#MARK: Aquatic Bioluminescent
+
+- type: ore
+  id: anglerplantore
+  oreEntity: RP14FloraProducelureweed
+
+- type: ore
+  id: halflifehipsore
+  oreEntity: RP14FloraProducehalflifehips
+
+- type: ore
+  id: quantumleafore
+  oreEntity: RP14FloraProducequantumleaf
+
+#MARK: Dangerous 
+
+- type: ore
+  id: corpseflowerore
+  oreEntity: RP14FloraProducecorpseflowerstamen
+
+- type: ore
+  id: giantpitcherplantore
+  oreEntity: RP14FloraProducepitcherplantpod
+
+- type: ore
+  id: irradiatedpitcherplantore
+  oreEntity: RP14FloraProduceirradiatedpitcherplantpod
+
+#MARK: Experimental
+
+- type: ore
+  id: experimentnrt001ore
+  oreEntity: RP14FloraProduceexperimentnrt001leaf
+
+- type: ore
+  id: stranglerplantore
+  oreEntity: RP14FloraProducestranglerpod
+# RP14FloraProducestranglerbloom
+
+- type: ore
+  id: unityroseore
+  oreEntity: RP14FloraProduceunityrose

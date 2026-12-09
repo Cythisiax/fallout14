@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Made by Davisrocket (discord)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "planter_empty_green"
+    },
+    {
+      "name": "planter_empty_red"
+    },
+    {
+      "name": "planter_empty_teal"
+    },
+    {
+      "name": "planter_empty_green_clean"
+    },
+    {
+      "name": "planter_empty_red_clean"
+    },
+    {
+      "name": "planter_empty_teal_clean"
+    },
+    {
+      "name": "planter_empty_stone"
+    },
+    {
+      "name": "planter_empty_wood"
+    },
+    {
+      "name": "planter_empty_tall_green"
+    },
+    {
+      "name": "planter_empty_tall_red"
+    },
+    {
+      "name": "planter_empty_tall_teal"
+    },
+    {
+      "name": "planter_empty_tall_green_clean"
+    },
+    {
+      "name": "planter_empty_tall_red_clean"
+    },
+    {
+      "name": "planter_empty_tall_teal_clean"
+    },
+    {
+      "name": "planter_empty_tall_stone"
+    },
+    {
+      "name": "planter_empty_tall_wood"
+    }
+  ]
+}

@@ -1,0 +1,474 @@
+#MARK: Model
+#- type: Tag
+#  id: RP14xxxtag
+
+# Tags Required Mechanically to Make Planters Whitelists and Layering and For Plant Bag Whitelists.
+
+#MARK: General Tag
+
+- type: Tag
+  id: RP14croptag
+
+#MARK: Specific Crops
+#MARK: Surface Wild
+
+- type: Tag
+  id: RP14appletag
+
+- type: Tag
+  id: RP14ashblossomtag
+
+- type: Tag
+  id: RP14ashrosetag
+
+- type: Tag
+  id: RP14astertag
+
+- type: Tag
+  id: RP14bananatag
+
+- type: Tag
+  id: RP14bananayuccafruittag
+
+- type: Tag
+  id: RP14barrelcactusfruittag
+
+- type: Tag
+  id: RP14blackberrytag
+
+- type: Tag
+  id: RP14bleachdogwoodbarktag
+
+- type: Tag
+  id: RP14blighttag
+
+- type: Tag
+  id: RP14branchtag
+
+- type: Tag
+  id: RP14brocflowertag
+
+- type: Tag
+  id: RP14buffalogourdtag
+
+- type: Tag
+  id: RP14cabbagetag
+
+- type: Tag
+  id: RP14carrottag
+
+- type: Tag
+  id: RP14carrotflowertag
+
+- type: Tag
+  id: RP14corntag
+
+- type: Tag
+  id: RP14coyotetobaccoleavestag
+
+- type: Tag
+  id: RP14cranberriestag
+
+- type: Tag
+  id: RP14datefruittag
+
+- type: Tag
+  id: RP14daturaflowertag
+
+- type: Tag
+  id: RP14daturanatag
+
+- type: Tag
+  id: RP14fernflowertag
+
+- type: Tag
+  id: RP14firecaptag
+
+- type: Tag
+  id: RP14ginsengroottag
+
+- type: Tag
+  id: RP14gourdtag
+
+- type: Tag
+  id: RP14gourdblossomtag
+
+- type: Tag
+  id: RP14hempfibertag
+
+- type: Tag
+  id: RP14honeymesquitepodtag
+
+- type: Tag
+  id: RP14hubflowertag
+
+- type: Tag
+  id: RP14jalapenopeppertag
+
+- type: Tag
+  id: RP14juniperberriestag
+
+- type: Tag
+  id: RP14maizetag
+
+- type: Tag
+  id: RP14marijuanaleaftag
+
+- type: Tag
+  id: RP14megaslothmushroomtag
+
+- type: Tag
+  id: RP14melontag
+
+- type: Tag
+  id: RP14melonblossomtag
+
+- type: Tag
+  id: RP14mutfruittag
+
+- type: Tag
+  id: RP14nevadaagavefruittag
+
+- type: Tag
+  id: RP14oniontag
+
+- type: Tag
+  id: RP14peartag
+
+- type: Tag
+  id: RP14pineconetag
+
+- type: Tag
+  id: RP14pintobeanpodtag
+
+- type: Tag
+  id: RP14pinyonnutstag
+
+- type: Tag
+  id: RP14potatotag
+
+- type: Tag
+  id: RP14prickeyetag
+
+- type: Tag
+  id: RP14pricklypearfruittag
+
+- type: Tag
+  id: RP14pumpkintag
+
+- type: Tag
+  id: RP14pungafruittag
+
+- type: Tag
+  id: RP14razorgraintag
+
+- type: Tag
+  id: RP14rhododendronflowertag
+
+- type: Tag
+  id: RP14ricetag
+
+- type: Tag
+  id: RP14siltbeanstag
+
+- type: Tag
+  id: RP14sootflowertag
+
+- type: Tag
+  id: RP14tatotag
+
+- type: Tag
+  id: RP14tatoflowertag
+
+- type: Tag
+  id: RP14thistletag
+
+- type: Tag
+  id: RP14tomatotag
+
+- type: Tag
+  id: RP14whitehorsenettleberriestag
+
+- type: Tag
+  id: RP14xanderroottag
+
+#MARK: Surface Wild Irradiated
+- type: Tag
+  id: RP14aftershockcorntag
+
+- type: Tag
+  id: RP14afterwindvinetag
+
+- type: Tag
+  id: RP14blastberrytag
+
+- type: Tag
+  id: RP14blastcaptag
+
+- type: Tag
+  id: RP14boombloomtag
+
+- type: Tag
+  id: RP14brightblighttag
+
+- type: Tag
+  id: RP14fissionfruittag
+
+- type: Tag
+  id: RP14flashfernflowertag
+
+- type: Tag
+  id: RP14geigerblossomtag
+
+- type: Tag
+  id: RP14gigagraintag
+
+- type: Tag
+  id: RP14irradiatedthistletag
+
+- type: Tag
+  id: RP14irradiroottag
+
+- type: Tag
+  id: RP14megatonmelonblossomtag
+
+- type: Tag
+  id: RP14neutronpodstag
+
+- type: Tag
+  id: RP14radrosetag
+
+- type: Tag
+  id: RP14raydodendronflowertag
+
+- type: Tag
+  id: RP14redhotbloomtag
+
+- type: Tag
+  id: RP14toxicsootflowertag
+
+#MARK: Surface Wild Bioluminescent
+
+- type: Tag
+  id: RP14bombberriestag
+
+- type: Tag
+  id: RP14firecrackerberriestag
+
+- type: Tag
+  id: RP14gammadogwoodbarktag
+
+- type: Tag
+  id: RP14gloamsaptag
+
+- type: Tag
+  id: RP14glowingresintag
+
+- type: Tag
+  id: RP14irradiatedprickeyetag
+
+- type: Tag
+  id: RP14kilotoncreeperberriestag
+
+- type: Tag
+  id: RP14nukaroottag
+
+- type: Tag
+  id: RP14radberrytag
+
+- type: Tag
+  id: RP14starlightberriestag
+
+#MARK: Prewar
+
+- type: Tag
+  id: RP14aloeveratag
+
+- type: Tag
+  id: RP14cacaopodtag
+
+- type: Tag
+  id: RP14cherriestag
+
+- type: Tag
+  id: RP14chilipeppertag
+
+- type: Tag
+  id: RP14coconuttag
+
+- type: Tag
+  id: RP14coffeebeanstag
+
+- type: Tag
+  id: RP14cottontag
+
+- type: Tag
+  id: RP14garlictag
+
+- type: Tag
+  id: RP14grapestag
+
+- type: Tag
+  id: RP14lemontag
+
+- type: Tag
+  id: RP14limetag
+
+- type: Tag
+  id: RP14mustardflowertag
+
+- type: Tag
+  id: RP14orangetag
+
+- type: Tag
+  id: RP14pepperclustertag
+
+- type: Tag
+  id: RP14pineappletag
+
+- type: Tag
+  id: RP14sugarcanestalktag
+
+- type: Tag
+  id: RP14tealeavestag
+
+- type: Tag
+  id: RP14wheattag
+
+#MARK: Flowers
+
+- type: Tag
+  id: RP14candykilltag
+
+- type: Tag
+  id: RP14carnalweepertag
+
+- type: Tag
+  id: RP14crystalcuptag
+
+- type: Tag
+  id: RP14daffodiltag
+
+- type: Tag
+  id: RP14embergoldtag
+
+- type: Tag
+  id: RP14gigablossomtag
+
+- type: Tag
+  id: RP14glorybelltag
+
+- type: Tag
+  id: RP14greeninvadertag
+
+- type: Tag
+  id: RP14hollyhocktag
+
+- type: Tag
+  id: RP14marigoldtag
+
+- type: Tag
+  id: RP14pansytag
+
+- type: Tag
+  id: RP14radlilytag
+
+- type: Tag
+  id: RP14seesprouttag
+
+- type: Tag
+  id: RP14starlacetag
+
+#MARK: Cave
+
+- type: Tag
+  id: RP14brainfungustag
+
+- type: Tag
+  id: RP14cavefungustag
+
+- type: Tag
+  id: RP14gutshroomtag
+
+#MARK: Cave Irradiated
+
+- type: Tag
+  id: RP14enlightenedfungustag
+
+#MARK: Cave Bioluminescent
+
+- type: Tag
+  id: RP14feverblossomtag
+
+- type: Tag
+  id: RP14glowingfungustag
+
+- type: Tag
+  id: RP14kaleidoporetag
+
+- type: Tag
+  id: RP14mutantcavefungustag
+
+- type: Tag
+  id: RP14mutshootfungustag
+
+#MARK: Aquatic
+
+- type: Tag
+  id: RP14blackbloodleaftag
+
+- type: Tag
+  id: RP14bloodleaftag
+
+- type: Tag
+  id: RP14moistradkelppodtag
+
+- type: Tag
+  id: RP14seaplantbranchtag
+
+- type: Tag
+  id: RP14snaptailreedtag
+
+- type: Tag
+  id: RP14tarberriestag
+
+#MARK: Aquatic Irradiated
+
+- type: Tag
+  id: RP14crackletailreedtag
+
+#MARK: Aquatic Bioluminescent
+
+- type: Tag
+  id: RP14halflifehipstag
+
+- type: Tag
+  id: RP14lureweedtag
+
+- type: Tag
+  id: RP14quantumleaftag
+
+#MARK: Dangerous
+
+- type: Tag
+  id: RP14corpseflowerstamentag
+
+- type: Tag
+  id: RP14irradiatedpitcherplantpodtag
+
+- type: Tag
+  id: RP14pitcherplantpodtag
+
+#MARK: Experimental
+
+- type: Tag
+  id: RP14experimentnrt001leaftag
+
+- type: Tag
+  id: RP14stranglerbloomtag
+
+- type: Tag
+  id: RP14stranglerpodtag
+
+- type: Tag
+  id: RP14unityrosetag
