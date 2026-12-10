@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.Linq; // #Cythisiax Added
 using System.Numerics;
 using Content.Server.Chat.Managers; // #F14 Add - entering territory warning
 using Content.Server.GameTicking;
@@ -60,6 +61,10 @@ public sealed class TerritorySystem : EntitySystem
 
     private readonly Dictionary<(MapId Map, int Index), Region> _regions = new();
     private readonly Dictionary<EntityUid, (MapId Map, int Index)> _banners = new();
+
+    // #Cythisiax Added - banners players planted that couldn't start yet. Only these get retried, so
+    // flags the mappers placed around Wendover stay as decoration and never claim ground on their own
+    private readonly HashSet<EntityUid> _waitingBanners = new();
     private readonly Dictionary<MapId, string> _gameMapByMapId = new();
     private readonly Dictionary<(MapId Map, int Index, string Faction), int> _counts = new();
 
@@ -71,6 +76,11 @@ public sealed class TerritorySystem : EntitySystem
 
     // what each player was last told they were standing in, so the warning only fires on entry
     private readonly Dictionary<EntityUid, string?> _lastTerritoryNotice = new();
+
+    // #Cythisiax Added - when each player was last warned about each faction. Walking along a border flipped
+    // them in and out and spammed the warning, so the same faction only warns you once every few minutes
+    private readonly Dictionary<(EntityUid, string), TimeSpan> _territoryNoticeSent = new();
+    private static readonly TimeSpan TerritoryNoticeCooldown = TimeSpan.FromMinutes(5);
 
     /// <summary>
     /// Bumped whenever a region changes state. The tacmap caches its region boxes against this.
@@ -90,9 +100,11 @@ public sealed class TerritorySystem : EntitySystem
     {
         _regions.Clear();
         _banners.Clear();
+        _waitingBanners.Clear(); // #Cythisiax Added
         _counts.Clear();
         _claveAnchor.Clear();
         _lastTerritoryNotice.Clear();
+        _territoryNoticeSent.Clear(); // #Cythisiax Added
         _gameMapByMapId.Clear();
         Version++;
     }
@@ -134,6 +146,7 @@ public sealed class TerritorySystem : EntitySystem
 
         _accumulator = 0f;
         Scan();
+        RetryIdleBanners(); // #Cythisiax Added
         FinishCaptures();
         Version++;
     }
@@ -223,6 +236,12 @@ public sealed class TerritorySystem : EntitySystem
             if (owner == null || owner == last)
                 continue;
 
+            // #Cythisiax Added - already warned about this faction a moment ago
+            var now = _timing.CurTime;
+            if (_territoryNoticeSent.TryGetValue((uid, owner), out var sent) && now < sent + TerritoryNoticeCooldown)
+                continue;
+
+            _territoryNoticeSent[(uid, owner)] = now;
             _chat.DispatchServerMessage(actor.PlayerSession,
                 Loc.GetString("territory-enter-notice", ("faction", FactionName(owner))));
         }
@@ -338,6 +357,14 @@ public sealed class TerritorySystem : EntitySystem
                     region.Claimant = null;
                     Version++;
                 }
+                // #Cythisiax Fixed - normal ground used to stay grey forever once enemies had walked in.
+                // Now it goes back to the owner's colour when no enemy force of 3 or more is left inside
+                else if (home == null && StrongestIntruder(map, index, region.Owner) == null)
+                {
+                    region.State = TerritoryState.Captured;
+                    region.Claimant = null;
+                    Version++;
+                }
 
                 continue;
             }
@@ -392,9 +419,32 @@ public sealed class TerritorySystem : EntitySystem
 
     // ---------------------------------------------------------------- banners
 
+    // #Cythisiax Added - a banner planted before 3 members were in the region used to just sit there doing
+    // nothing forever. Now every scan tries again, so it starts once enough people show up
+    private void RetryIdleBanners()
+    {
+        foreach (var uid in _waitingBanners.ToArray())
+        {
+            if (_banners.ContainsKey(uid) || !TryComp<TerritoryBannerComponent>(uid, out var banner))
+            {
+                _waitingBanners.Remove(uid);
+                continue;
+            }
+
+            TryStartCapture((uid, banner));
+            if (_banners.ContainsKey(uid))
+                _waitingBanners.Remove(uid);
+        }
+    }
+
     private void OnBannerStartup(Entity<TerritoryBannerComponent> ent, ref ComponentStartup args)
     {
         TryStartCapture(ent);
+
+        // #Cythisiax Added - if the map is already known this was planted during the round, so keep
+        // trying it. Mapped flags start before the map is known and never get added here
+        if (!_banners.ContainsKey(ent) && TryGetConfig(Transform(ent).MapID, out _))
+            _waitingBanners.Add(ent);
     }
 
     private void TryStartCapture(Entity<TerritoryBannerComponent> ent)
@@ -444,6 +494,8 @@ public sealed class TerritorySystem : EntitySystem
 
     private void OnBannerShutdown(Entity<TerritoryBannerComponent> ent, ref ComponentShutdown args)
     {
+        _waitingBanners.Remove(ent); // #Cythisiax Added
+
         if (!_banners.Remove(ent, out var key))
             return;
 
