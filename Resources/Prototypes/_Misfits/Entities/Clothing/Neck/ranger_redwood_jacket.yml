@@ -1,0 +1,11 @@
+# #Misfits Add - neck-slot version of the "Redwood" ranger jacket
+- type: entity
+  parent: ClothingNeckBase
+  id: N14ClothingNeckRangerRedwoodJacket
+  name: ranger "Redwood" jacket
+  description: The dark brown leather jacket from the Redwood patrol set.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Neck/RangerRedwoodJacket.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Neck/RangerRedwoodJacket.rsi
