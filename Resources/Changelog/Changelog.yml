@@ -13723,3 +13723,12 @@ Entries:
   id: 6622
   time: '2026-12-10T06:24:23.0000000+00:00'
   url: https://github.com/fallout14/fallout14/pull/40
+- author: Enkidienne
+  changes:
+    - type: Add
+      message: new AP shotgun
+    - type: Add
+      message: Slugs are being slowly rolled out.
+  id: 6623
+  time: '2026-12-10T22:44:23.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/47
