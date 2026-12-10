@@ -245,6 +245,16 @@ public abstract partial class SharedGunSystem
     /// <remarks/>
     private void OnBallisticAmmoFillDoAfter(EntityUid giverUID, BallisticAmmoProviderComponent giverComp, AmmoFillDoAfterEvent args)
     {
+        // #Misfits Fix - one finished do-after must fill once. A cancelled do-after, or a second pass
+        // over the same completion, would take ammo and play the pour sound twice.
+        if (args.Cancelled || args.Handled)
+        {
+            args.Repeat = false;
+            return;
+        }
+
+        // Mark the completion as taken so a second pass cannot repeat it.
+        args.Handled = true;
 
         if (args.Target is not { } targetUid || Deleted(targetUid) ||
             !TryComp<BallisticAmmoProviderComponent>(targetUid, out var receiverComp))
@@ -253,7 +263,7 @@ public abstract partial class SharedGunSystem
             return;
         }
 
-        args.Repeat = Timing.IsFirstTimePredicted && !args.Cancelled &&
+        args.Repeat = Timing.IsFirstTimePredicted &&
                       !PopupCancels(receiverComp, targetUid, giverComp, giverUID, args.User) &&
                       TryAmmoInsert(Math.Max(1, receiverComp.FillTransferAmount), giverUID, receiverComp, targetUid, args.User);
 
