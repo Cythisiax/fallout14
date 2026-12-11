@@ -144,6 +144,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         var prefs = _preferences.GetPreferences(args.Player.UserId);
         _identities[args.Mob] = new Identity(args.Player.UserId.UserId.ToString("N"),
             _db.GetBunkerProfileIdAsync(args.Player.UserId, prefs.SelectedCharacterIndex, args.Profile.Name));
+        QueueBunkerSpawn(args); // #Cythisiax Added - people who picked Bunker as their spawn get moved in
     }
 
     private bool CanUse(EntityUid hatch, EntityUid user)
@@ -233,6 +234,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
             _queued.Remove(request.User);
             if (CanUse(request.Hatch, request.User)) Enter(request.Hatch, request.User);
         }
+        else ProcessBunkerSpawns(); // #Cythisiax Added - bunker spawns wait their turn behind hatch loads
         if (_time.CurTime < _nextScan || _stopping) return;
         _nextScan = _time.CurTime + TimeSpan.FromSeconds(2);
         ProcessForcedExits();
@@ -260,7 +262,8 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         }
     }
 
-    private void Enter(EntityUid hatch, EntityUid user)
+    // #Cythisiax Changed - hatch is null when someone spawns straight into their bunker instead of climbing in
+    private void Enter(EntityUid? hatch, EntityUid user)
     {
         if (!_identities.TryGetValue(user, out var identity) || !identity.Profile.IsCompletedSuccessfully)
         {
@@ -295,6 +298,12 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
                         new DeserializationOptions { InitializeMaps = true })) throw new IOException("Bunker grid could not be loaded.");
                     map = loadedMap.Value.Owner;
                     grid = loadedGrid.Value.Owner;
+                }
+                // #Cythisiax Added - spawning in never buys a bunker. No bunker means you stay at your job spawn
+                else if (hatch == null)
+                {
+                    Notice(user, Loc.GetString("bunker-spawn-no-bunker"));
+                    return;
                 }
                 else
                 {
@@ -336,11 +345,19 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
                 air.AdjustMoles(Gas.Nitrogen, Atmospherics.NitrogenMolesStandard);
                 _atmosphere.SetMapAtmosphere(map, false, air);
                 _gravity.EnableGravity(grid);
-                room = new Room(key, map, grid, hatch);
+                room = new Room(key, map, grid, hatch ?? EntityUid.Invalid); // #Cythisiax Changed - set just below
                 _rooms.Add(key, room);
                 LoadFloors(room, manifest); // #Cythisiax Added - upstairs and downstairs
             }
-            room.Hatch = hatch;
+            // #Cythisiax Changed - climbing in through a hatch writes it down as the way back out. Spawning in uses
+            // the hatch you last climbed in by. If that hatch is gone this round, leaving works like it always did
+            if (hatch is { } entered)
+            {
+                room.Hatch = entered;
+                RememberHatch(key, entered);
+            }
+            else if (FindSavedHatch(key) is { } saved)
+                room.Hatch = saved;
             _visitorHatches.Remove(user);
             room.Owner = user;
             room.OwnerName = Name(user);
@@ -685,6 +702,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         _loads.Clear();
         _queued.Clear();
         _forcedExits.Clear();
+        _bunkerSpawns.Clear(); // #Cythisiax Added
         _stopping = false;
     }
 }

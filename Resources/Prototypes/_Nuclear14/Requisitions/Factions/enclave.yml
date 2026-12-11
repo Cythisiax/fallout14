@@ -1875,8 +1875,7 @@
     reward: 50
   - type: StorageFill
     contents:
-    - id: N14Med-X
-      amount: 5
+    # #Cythisiax Removed - drugs only come from the 80s and Khans or get made in round
     - id: N14RadXPill
       amount: 5
     - id: N14Antidote

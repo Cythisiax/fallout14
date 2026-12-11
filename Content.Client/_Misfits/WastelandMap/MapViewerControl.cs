@@ -112,6 +112,17 @@ public sealed class MapViewerControl : Control
     // #Cythisiax Added - named areas the scouts report on, only war maps get any
     private WastelandMapRegionBox[] _regions = [];
 
+    /// <summary>#Cythisiax Added - false hides the area boxes, area names and place names</summary>
+    public bool ShowAreas = true;
+
+    // #Cythisiax Added - the map legend switches. Shared by every map so a choice sticks when you open another one
+    /// <summary>Area outlines and area names.</summary>
+    public static bool ShowRegions = true;
+    /// <summary>Who holds each area, the faction colours and the grey contested stripes.</summary>
+    public static bool ShowTerritories = true;
+    /// <summary>Place names and the labels on fixed sites like the extractor and radio towers.</summary>
+    public static bool ShowPois = true;
+
     // #Cythisiax Added - named places for this map picture, and the spots area names took this frame so place
     // names can keep out of their way
     private List<WastelandMapLandmark> _landmarks = new();
@@ -362,29 +373,33 @@ public sealed class MapViewerControl : Control
             if (box.Width <= 2f || box.Height <= 2f)
                 continue;
 
-            if (region.IsBase)
+            if (ShowRegions && region.IsBase) // #Cythisiax Changed - legend switch
             {
                 handle.DrawRect(box, new Color(1f, 0.85f, 0.3f, 0.12f));
                 handle.DrawRect(box, new Color(1f, 0.85f, 0.3f, 0.9f), false);
                 handle.DrawRect(new UIBox2(box.Left + 1f, box.Top + 1f, box.Right - 1f, box.Bottom - 1f), new Color(1f, 0.85f, 0.3f, 0.9f), false);
             }
-            else
+            else if (ShowRegions)
             {
                 handle.DrawRect(box, new Color(1f, 1f, 1f, 0.35f), false);
             }
 
             // #Cythisiax Added - maps with no land picture still show who holds an area
-            if (region.Contested)
+            if (ShowTerritories && region.Contested) // #Cythisiax Changed - legend switch
                 DrawContested(handle, box);
-            else if (region.OwnerColor.A > 0)
+            else if (ShowTerritories && region.OwnerColor.A > 0)
                 handle.DrawRect(box, region.OwnerColor.WithAlpha(0.25f));
 
-            var textSize = handle.GetDimensions(_blipLabelFont, region.Name, 1f);
-            var textPos = new Vector2(box.Left + 4f, box.Top + 3f);
-            var labelBox = UIBox2.FromDimensions(textPos - new Vector2(2f, 1f), textSize + new Vector2(4f, 2f));
-            _takenLabelSpots.Add(labelBox); // #Cythisiax Added
-            handle.DrawRect(labelBox, new Color(0f, 0f, 0f, 0.55f));
-            handle.DrawString(_blipLabelFont, textPos, region.Name,
+            if (!ShowRegions)
+                continue;
+
+            // #Cythisiax Changed - name only when it fits inside the area, drawn without the dark box
+            var name = AreaName(region.Name);
+            var textSize = handle.GetDimensions(_blipLabelFont, name, 1f);
+            if (textSize.X + 8f > box.Width || textSize.Y + 6f > box.Height)
+                continue;
+
+            DrawOutlinedName(handle, _blipLabelFont, new Vector2(box.Left + 4f, box.Top + 3f), name,
                 region.IsBase ? new Color(1f, 0.85f, 0.3f) : new Color(0.9f, 0.9f, 0.9f));
         }
     }
@@ -401,6 +416,9 @@ public sealed class MapViewerControl : Control
         // held areas are painted their holder's colour, an empty base keeps the plain gold tint
         foreach (var (region, topLeft, bottomRight) in _regionShapes.Fills)
         {
+            if (!ShowTerritories) // #Cythisiax Added - legend switch
+                break;
+
             var box = _regions[region];
             // #Cythisiax Added - contested ground is dark with diagonal stripes so it stands out
             if (box.Contested)
@@ -414,6 +432,9 @@ public sealed class MapViewerControl : Control
             if (fill.A > 0)
                 handle.DrawRect(new UIBox2(origin + topLeft * size, origin + bottomRight * size), fill);
         }
+
+        if (!ShowRegions) // #Cythisiax Added - legend switch, outlines and names go together
+            return;
 
         foreach (var (region, from, to) in _regionShapes.Lines)
         {
@@ -439,16 +460,56 @@ public sealed class MapViewerControl : Control
                 continue;
 
             var region = _regions[i];
-            var textSize = handle.GetDimensions(_blipLabelFont, region.Name, 1f);
+            // #Cythisiax Changed - the name only shows once the area is wide enough on screen to hold it, so
+            // zoomed out the map is just coloured areas. No dark box behind it either, just a thin edge
+            var name = AreaName(region.Name);
+            var textSize = handle.GetDimensions(_blipLabelFont, name, 1f);
+            var areaWidth = (region.Right - region.Left) / _worldBounds.Width * size.X;
+            if (textSize.X + 8f > areaWidth)
+                continue;
+
             var textPos = origin + spot * size - textSize / 2f;
-            var labelBox = UIBox2.FromDimensions(textPos - new Vector2(2f, 1f), textSize + new Vector2(4f, 2f));
-            _takenLabelSpots.Add(labelBox); // #Cythisiax Added
-            handle.DrawRect(labelBox, new Color(0f, 0f, 0f, 0.55f));
-            handle.DrawString(_blipLabelFont, textPos, region.Name,
+            DrawOutlinedName(handle, _blipLabelFont, textPos, name,
                 region.Contested ? new Color(0.8f, 0.8f, 0.8f) // #Cythisiax Added - dark grey text would vanish
                 : region.OwnerColor.A > 0 ? region.OwnerColor.WithAlpha(1f)
                 : region.IsBase ? new Color(1f, 0.85f, 0.3f) : new Color(0.9f, 0.9f, 0.9f));
         }
+    }
+
+    // #Cythisiax Added - "the North Flats" reads fine as "North Flats" and takes less room
+    private static string AreaName(string name)
+    {
+        return name.StartsWith("the ", StringComparison.OrdinalIgnoreCase) ? name[4..] : name;
+    }
+
+    // #Cythisiax Added - text with a thin dark edge so it reads on any ground without a box behind it.
+    // The spot is remembered so place names step around it, and a name that would land on another is left out
+    private void DrawOutlinedName(DrawingHandleScreen handle, Font font, Vector2 pos, string text, Color color)
+    {
+        var size = handle.GetDimensions(font, text, 1f);
+        var spot = UIBox2.FromDimensions(pos - new Vector2(1f, 1f), size + new Vector2(2f, 2f));
+        if (OverlapsTakenSpot(spot))
+            return;
+
+        _takenLabelSpots.Add(spot);
+        var edge = new Color(0f, 0f, 0f, 0.8f);
+        handle.DrawString(font, pos + new Vector2(1f, 0f), text, edge);
+        handle.DrawString(font, pos + new Vector2(-1f, 0f), text, edge);
+        handle.DrawString(font, pos + new Vector2(0f, 1f), text, edge);
+        handle.DrawString(font, pos + new Vector2(0f, -1f), text, edge);
+        handle.DrawString(font, pos, text, color);
+    }
+
+    // #Cythisiax Added - labels on fixed sites, these follow the POI switch in the legend
+    private static bool IsFixedSite(WastelandMapTrackedBlipKind kind)
+    {
+        return kind is WastelandMapTrackedBlipKind.MaterialExtractor
+            or WastelandMapTrackedBlipKind.ExpeditionEntrance
+            or WastelandMapTrackedBlipKind.RadioTowerOffline
+            or WastelandMapTrackedBlipKind.RadioTowerOnline
+            or WastelandMapTrackedBlipKind.WaterPlantOffline
+            or WastelandMapTrackedBlipKind.WaterPlantOnline
+            or WastelandMapTrackedBlipKind.GlobalPin;
     }
 
     // #Cythisiax Added - a dark wash with / / / stripes. The stripes line up across the whole screen,
@@ -487,7 +548,7 @@ public sealed class MapViewerControl : Control
 
     private void DrawLandmarks(DrawingHandleScreen handle, float x, float y, float drawW, float drawH)
     {
-        if (_landmarks.Count == 0 || _worldBounds.Width <= 0 || _worldBounds.Height <= 0)
+        if (!ShowPois || _landmarks.Count == 0 || _worldBounds.Width <= 0 || _worldBounds.Height <= 0) // #Cythisiax Changed
             return;
 
         var mapBox = UIBox2.FromDimensions(x, y, drawW, drawH);
@@ -622,8 +683,11 @@ public sealed class MapViewerControl : Control
 
         handle.DrawTextureRect(_texture, UIBox2.FromDimensions(x, y, drawW, drawH));
         _takenLabelSpots.Clear(); // #Cythisiax Added
-        DrawRegions(handle, x, y, drawW, drawH); // #Cythisiax Added - area boxes sit under every marker
-        DrawLandmarks(handle, x, y, drawW, drawH); // #Cythisiax Added - place names after area names so they can dodge them
+        if (ShowAreas) // #Cythisiax Added - some maps hide these
+        {
+            DrawRegions(handle, x, y, drawW, drawH); // #Cythisiax Added - area boxes sit under every marker
+            DrawLandmarks(handle, x, y, drawW, drawH); // #Cythisiax Added - place names after area names so they can dodge them
+        }
 
         // #Cythisiax Added - how big pins are for this zoom
         _pinScale = Math.Clamp(MathF.Sqrt(drawW / PinFullSizeWidth), PinMinScale, 1f);
@@ -650,7 +714,8 @@ public sealed class MapViewerControl : Control
             SetPinTransform(handle, blipPos, mapTransform); // #Cythisiax Added - pin drawn smaller when zoomed out
             DrawTrackedHolotagMarker(handle, blipPos, blip.Kind);
             handle.SetTransform(mapTransform); // #Cythisiax Added - label text stays full size so it stays readable
-            DrawTrackedHolotagLabel(handle, blipPos, blip.Label, blip.Kind);
+            if (ShowPois || !IsFixedSite(blip.Kind)) // #Cythisiax Added - fixed site names follow the legend
+                DrawTrackedHolotagLabel(handle, blipPos, blip.Label, blip.Kind);
         }
 
         foreach (var annotation in _annotations)

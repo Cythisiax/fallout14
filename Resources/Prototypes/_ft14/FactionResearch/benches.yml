@@ -1,0 +1,84 @@
+# #Cythisiax Added - the faction research benches, one per faction tree
+
+- type: entity
+  parent: BaseStructure
+  id: FT14ResearchBenchBase
+  abstract: true
+  name: research bench
+  description: A cluttered research bench wired for heavy power. It won't do anything without a blank holotape.
+  components:
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/workbenches.rsi
+    state: tinkerbench
+    offset: 0.5, 0
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,0,1.25,0.3"
+        density: 3000
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Anchorable
+  - type: Rotatable
+  - type: ExtensionCableReceiver
+  - type: ApcPowerReceiver
+    powerLoad: 200
+  - type: ActivatableUI
+    key: enum.FactionResearchUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.FactionResearchUiKey.Key:
+        type: FactionResearchBenchBoundUserInterface
+  - type: ItemSlots
+    slots:
+      holotape:
+        name: faction-research-slot-holotape
+        whitelist:
+          components:
+          - HolotapeData
+  - type: ContainerContainer
+    containers:
+      holotape: !type:ContainerSlot
+
+- type: entity
+  parent: FT14ResearchBenchBase
+  id: FT14ResearchBenchEnclave
+  name: Enclave research bench
+  description: An Enclave research bench. Plasma and power armor work only, and only for Enclave scientists.
+  components:
+  - type: FactionResearchBench
+    faction: Enclave
+
+- type: entity
+  parent: FT14ResearchBenchBase
+  id: FT14ResearchBenchBoS
+  name: Brotherhood research bench
+  description: A Brotherhood research bench. AER and power armor work only, and only for Scribes.
+  components:
+  - type: FactionResearchBench
+    faction: BoS
+
+# Faction weapon benches that craft whatever their side has researched. Blueprints still work in them too.
+
+- type: entity
+  parent: N14WorkbenchWeaponbench
+  id: FT14WorkbenchWeaponsEnclave
+  name: Enclave weapon workbench
+  suffix: research
+  components:
+  - type: FactionResearchWorkbench
+    faction: Enclave
+
+- type: entity
+  parent: N14WorkbenchWeaponbench
+  id: FT14WorkbenchWeaponsBoS
+  name: Brotherhood weapon workbench
+  suffix: research
+  components:
+  - type: FactionResearchWorkbench
+    faction: BoS

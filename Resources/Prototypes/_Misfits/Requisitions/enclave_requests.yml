@@ -94,11 +94,7 @@
       minAmount: 1
       maxAmount: 3
       weight: 1
-    - item: N14Med-X
-      cost: 50
-      minAmount: 1
-      maxAmount: 4
-      weight: 1
+    # #Cythisiax Removed - drugs only come from the 80s and Khans or get made in round
     # Power for the lab.
     - item: N14MicrofusionCell
       cost: 45

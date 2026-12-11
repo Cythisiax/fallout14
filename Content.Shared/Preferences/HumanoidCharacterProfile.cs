@@ -558,6 +558,7 @@ public sealed partial class HumanoidCharacterProfile : ICharacterProfile
             SpawnPriorityPreference.None => SpawnPriorityPreference.None,
             SpawnPriorityPreference.Arrivals => SpawnPriorityPreference.Arrivals,
             SpawnPriorityPreference.Cryosleep => SpawnPriorityPreference.Cryosleep,
+            SpawnPriorityPreference.Bunker => SpawnPriorityPreference.Bunker, // #Cythisiax Added
             _ => SpawnPriorityPreference.None // Invalid enum values.
         };
 

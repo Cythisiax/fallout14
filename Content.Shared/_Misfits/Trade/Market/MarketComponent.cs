@@ -1,4 +1,5 @@
 // #Cythisiax Add - Wendover Free Market Exchange (order-book system)
+// #Cythisiax Changed - caps only now. Bartering, NCR dollars and buy orders are gone
 using Robust.Shared.GameStates;
 using Robust.Shared.Serialization;
 
@@ -9,6 +10,20 @@ namespace Content.Shared._Misfits.Trade.Market;
 [RegisterComponent, NetworkedComponent]
 public sealed partial class MarketTerminalComponent : Component
 {
+    /// <summary>
+    /// #Cythisiax Added - the place name for this terminal, shown on listings and parcels.
+    /// Every terminal shares one market, this just says where an item is sitting.
+    /// </summary>
+    [DataField]
+    public string Location = "Wasteland Exchange";
+}
+
+/// <summary>
+/// #Cythisiax Added - marks a Courier. Only couriers get the delivery cut when they hand a parcel in.
+/// </summary>
+[RegisterComponent]
+public sealed partial class MarketCourierComponent : Component
+{
 }
 
 // ── UI Key ────────────────────────────────────────────────────────────────────
@@ -18,7 +33,7 @@ public enum MarketUiKey : byte { Key }
 
 // ── Core Data Types ───────────────────────────────────────────────────────────
 
-/// <summary>An individual order on the market book.</summary>
+/// <summary>A caps listing on the market.</summary>
 [Serializable, NetSerializable]
 public sealed class MarketOrder
 {
@@ -27,30 +42,32 @@ public sealed class MarketOrder
     public string PrototypeName = string.Empty;
     public int Quantity;
     public int Price;
-    public string Currency = string.Empty;
-    public bool IsBuyOrder;
     public string OwnerName = string.Empty;
     public Guid OwnerId;
     public DateTime CreatedAt;
     public DateTime ExpiresAt;
     public string Status = "Active"; // Active, Fulfilled, Cancelled, Expired
     public int FulfilledQty;
-    public string? RequestedItemId;
-    public string? RequestedItemName;
+    // #Cythisiax Added - the exact character that listed it, so sale caps land on that character and not whoever the player is now
+    public string SellerCharacter = string.Empty;
+    // #Cythisiax Added - minutes until the listing runs out, worked out by the server each refresh
+    public int MinutesLeft;
+    // #Cythisiax Added - place name of the terminal the item sits at
+    public string Location = string.Empty;
 }
 
-/// <summary>Grouped order-book entry for a single item prototype (bid/ask depth).</summary>
+/// <summary>All listings for one item.</summary>
 [Serializable, NetSerializable]
 public sealed class OrderBookEntry
 {
     public string PrototypeId = string.Empty;
     public string PrototypeName = string.Empty;
-    public List<MarketOrder> SellOrders = new();  // asks — ascending price
-    public List<MarketOrder> BuyOrders = new();    // bids — descending price
+    public List<MarketOrder> SellOrders = new(); // cheapest first
     public int BestAsk => SellOrders.Count > 0 ? SellOrders[0].Price : 0;
-    public int BestBid => BuyOrders.Count > 0 ? BuyOrders[0].Price : 0;
-    public int Spread => BestAsk > 0 && BestBid > 0 ? BestAsk - BestBid : 0;
-    public int Volume24h;
+    // #Cythisiax Added - price guide from sales over the last 14 days
+    public int LastSoldPrice;
+    public int AveragePrice;
+    public int SalesCount;
 }
 
 /// <summary>Per-item summary row for the item directory.</summary>
@@ -61,9 +78,25 @@ public sealed class MarketItemSummary
     public string PrototypeName = string.Empty;
     public int OrderCount;
     public int BestAsk;
-    public int BestBid;
-    public int Spread;
-    public string Currency = string.Empty;
+    // #Cythisiax Added - directory group and last sale price for this item
+    public string Category = MarketCategories.Other;
+    public int LastSoldPrice;
+}
+
+/// <summary>
+/// #Cythisiax Added - a parcel heading from one terminal to another, for the Deliveries tab
+/// and the buyer's in transit list.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class MarketDeliveryInfo
+{
+    public string ItemName = string.Empty;
+    public int Quantity;
+    public string From = string.Empty;
+    public string To = string.Empty;
+    public int Fee;
+    public int MinutesWaiting;
+    public bool IsMine;
 }
 
 /// <summary>Activity feed entry.</summary>
@@ -85,25 +118,53 @@ public sealed class MarketDepositEntry
     public int Quantity = 1;
 }
 
+// #Cythisiax Added - the item groups the directory can filter by, worked out from what an item can do
+public static class MarketCategories
+{
+    public const string All = "All";
+    public const string Weapons = "Weapons";
+    public const string Ammo = "Ammo";
+    public const string Clothing = "Armor & Clothing";
+    public const string Medical = "Medical";
+    public const string Food = "Food & Drink";
+    public const string Materials = "Materials";
+    public const string Other = "Other";
+
+    public static readonly string[] Ordered = { All, Weapons, Ammo, Clothing, Medical, Food, Materials, Other };
+
+    public static string Get(Robust.Shared.Prototypes.EntityPrototype proto)
+    {
+        var c = proto.Components;
+        if (c.ContainsKey("Gun"))
+            return Weapons;
+        if (c.ContainsKey("CartridgeAmmo") || c.ContainsKey("BallisticAmmoProvider"))
+            return Ammo;
+        if (c.ContainsKey("Clothing"))
+            return Clothing;
+        if (c.ContainsKey("Healing") || c.ContainsKey("Hypospray") || c.ContainsKey("Pill"))
+            return Medical;
+        if (c.ContainsKey("Food") || c.ContainsKey("Drink"))
+            return Food;
+        if (c.ContainsKey("Material"))
+            return Materials;
+        if (c.ContainsKey("MeleeWeapon"))
+            return Weapons;
+        return Other;
+    }
+}
+
 // ── Client → Server Messages ──────────────────────────────────────────────────
 
-/// <summary>Create a new buy or sell order.</summary>
+/// <summary>List an item from market storage for caps.</summary>
 [Serializable, NetSerializable]
-public sealed class CreateOrderMessage(
-    string prototypeId, int quantity, string currency, int price,
-    bool isBuyOrder, string? requestedItemId = null, int requestedQuantity = 0)
-    : BoundUserInterfaceMessage
+public sealed class CreateOrderMessage(string prototypeId, int quantity, int price) : BoundUserInterfaceMessage
 {
     public string PrototypeId = prototypeId;
     public int Quantity = quantity;
-    public string Currency = currency;
     public int Price = price;
-    public bool IsBuyOrder = isBuyOrder;
-    public string? RequestedItemId = requestedItemId;
-    public int RequestedQuantity = requestedQuantity;
 }
 
-/// <summary>Cancel an active order.</summary>
+/// <summary>Cancel an active listing.</summary>
 [Serializable, NetSerializable]
 public sealed class CancelOrderMessage(string orderId) : BoundUserInterfaceMessage
 {
@@ -118,17 +179,6 @@ public sealed class PurchaseListingMessage(string orderId, int quantity) : Bound
     public int Quantity = quantity;
 }
 
-/// <summary>Claim escrowed items/currency from a fulfilled order.</summary>
-[Serializable, NetSerializable]
-public sealed class ClaimEscrowMessage(string orderId) : BoundUserInterfaceMessage
-{
-    public string OrderId = orderId;
-}
-
-/// <summary>Deposit held item into personal market storage.</summary>
-[Serializable, NetSerializable]
-public sealed class MarketDepositItemMessage : BoundUserInterfaceMessage { }
-
 /// <summary>Withdraw from personal market storage.</summary>
 [Serializable, NetSerializable]
 public sealed class MarketWithdrawItemMessage(string slotKey) : BoundUserInterfaceMessage
@@ -136,25 +186,11 @@ public sealed class MarketWithdrawItemMessage(string slotKey) : BoundUserInterfa
     public string SlotKey = slotKey;
 }
 
-/// <summary>Search entity prototypes by partial name match.</summary>
-[Serializable, NetSerializable]
-public sealed class ProtoSearchMessage(string query) : BoundUserInterfaceMessage
-{
-    public string Query = query;
-}
-
 /// <summary>Select a prototype to view its market book.</summary>
 [Serializable, NetSerializable]
 public sealed class SelectOrderBookMessage(string prototypeId) : BoundUserInterfaceMessage
 {
     public string PrototypeId = prototypeId;
-}
-
-/// <summary>Sent from server to client: proto search results.</summary>
-[Serializable, NetSerializable]
-public sealed class ProtoSearchResults(List<(string Id, string Name)> results) : BoundUserInterfaceMessage
-{
-    public List<(string Id, string Name)> Results = results;
 }
 
 /// <summary>Immediate feedback for a market action that succeeded or failed.</summary>
@@ -167,37 +203,31 @@ public sealed class MarketActionResult(string message, bool success) : BoundUser
 
 // ── Server → Client State ─────────────────────────────────────────────────────
 
-/// <summary>Full market state snapshot for the viewing player.</summary>
+/// <summary>Full market snapshot for the viewing player.</summary>
+// #Cythisiax Fixed - sent as a message to one player now. As a shared UI state, every viewer got the last
+// player's storage, balance and orders whenever two people had the market open
 [Serializable, NetSerializable]
-public sealed class MarketStateMessage : BoundUserInterfaceState
+public sealed class MarketStateMessage : BoundUserInterfaceMessage
 {
     // Item directory (grouped by prototype)
     public List<MarketItemSummary> ItemSummaries = new();
-    // Full order book for the selected item
+    // Listings for the selected item
     public OrderBookEntry? SelectedOrderBook;
-    // Player's own active orders
+    // Player's own active listings
     public List<MarketOrder> MyOrders = new();
-    // Player's escrowed items ready to claim
+    // Player's sold or expired listings
     public List<MarketOrder> MyCompletedOrders = new();
     // Activity feed
     public List<MarketFeedEntry> Feed = new();
     // Player's deposit storage
     public List<MarketDepositEntry> DepositedItems = new();
-    // Currency balances
+    // #Cythisiax Added - every parcel still on the road, the player's own purchases are flagged
+    public List<MarketDeliveryInfo> Deliveries = new();
     public int Bottlecaps;
-    public int NcrDollars;
-    // Currently selected prototype (for order book detail)
     public string SelectedProtoId = string.Empty;
     public string SelectedProtoName = string.Empty;
-    public string LastSearchQuery = string.Empty;
-    public List<(string Id, string Name)> SearchResults = new();
+    // #Cythisiax Added - where this terminal is, shown in the window title
+    public string TerminalLocation = string.Empty;
 
     public string MarketName = "Wendover Free Market Exchange";
-}
-
-/// <summary>Sent when the player selects an item in the directory — returns full order book.</summary>
-[Serializable, NetSerializable]
-public sealed class OrderBookState : BoundUserInterfaceState
-{
-    public OrderBookEntry? Book;
 }

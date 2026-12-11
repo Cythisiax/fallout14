@@ -17,31 +17,24 @@ public sealed class MarketBoundUi(EntityUid owner, Enum uiKey) : BoundUserInterf
         _window.OnListRequest += msg => SendMessage(msg);
         _window.OnViewRequest += id => SendMessage(new SelectOrderBookMessage(id));
         _window.OnPurchase += (id, quantity) => SendMessage(new PurchaseListingMessage(id, quantity));
-        _window.OnClaim += orderId => SendMessage(new ClaimEscrowMessage(orderId));
         _window.OnCancel += orderId => SendMessage(new CancelOrderMessage(orderId));
-        _window.OnProtoSearch += query => SendMessage(new ProtoSearchMessage(query));
-        _window.OnBarterSearch += query => SendMessage(new ProtoSearchMessage(query));
 
         _window.OpenCentered();
     }
 
-    protected override void UpdateState(BoundUserInterfaceState state)
+    // #Cythisiax Changed - market data now comes in as a per player message instead of shared UI state
+    private void ApplyState(MarketStateMessage marketState)
     {
-        base.UpdateState(state);
-
-        if (state is not MarketStateMessage marketState)
-            return;
-
         // #Cythisiax Add - Keep the title in sync with the server state.
-        _window?.SetMarketName(marketState.MarketName);
+        _window?.SetMarketName(marketState.MarketName, marketState.TerminalLocation);
         _window?.UpdateItemSummaries(marketState.ItemSummaries);
-        _window?.UpdateOrderBook(marketState.SelectedOrderBook);
+        _window?.UpdateOrderBook(marketState.SelectedOrderBook, marketState.TerminalLocation);
         _window?.UpdateMyOrders(marketState.MyOrders, marketState.MyCompletedOrders);
+        _window?.UpdateDeliveries(marketState.Deliveries);
         _window?.UpdateFeed(marketState.Feed);
         _window?.UpdateDepositedItems(marketState.DepositedItems,
             slotKey => SendMessage(new MarketWithdrawItemMessage(slotKey)));
-        _window?.UpdateBalances(marketState.Bottlecaps, marketState.NcrDollars);
-        _window?.OnSearchResults(marketState.SearchResults);
+        _window?.UpdateBalances(marketState.Bottlecaps);
     }
 
     protected override void ReceiveMessage(BoundUserInterfaceMessage message)
@@ -50,8 +43,8 @@ public sealed class MarketBoundUi(EntityUid owner, Enum uiKey) : BoundUserInterf
 
         switch (message)
         {
-            case ProtoSearchResults results:
-                _window?.OnSearchResults(results.Results);
+            case MarketStateMessage state:
+                ApplyState(state);
                 break;
             case MarketActionResult result:
                 _window?.ShowActionResult(result.Message, result.Success);

@@ -1,0 +1,42 @@
+# #Cythisiax Added - Courier, carries market parcels between terminals and keeps the 10 percent sale cut
+
+- type: job
+  id: TownCourier
+  setPreference: true
+  weight: 5
+  overrideConsoleVisibility: false
+  canBeAntag: false
+  name: Courier
+  description: Carry sealed market parcels from the town they were listed in to the terminal on the label. Every delivery pays the 10 percent market cut.
+  playTimeTracker: TownCourier
+  # no faction job open to any species, admins open the slots
+  startingGear: TownCourierGear
+  icon: "JobIconWastelander"
+  supervisors: job-supervisors-wastelander
+  special:
+  - !type:AddComponentSpecial
+    components:
+      - type: NpcFactionMember
+        factions:
+          - Wastelander
+      - type: MarketCourier
+
+- type: startingGear
+  id: TownCourierGear
+  equipment:
+    wallet: N14Wallet
+    jumpsuit: N14ClothingUniformJumpsuitSettlerRags
+    ears: MisfitsClothingHeadsetWastelandScrap
+    back: N14ClothingBackpackExplorer
+    shoes: N14ClothingShoesBlack
+    id: N14ClothingNeckDogtags
+    pocket1: RadioHandheld
+  innerClothingSkirt: N14ClothingUniformJumpskirtFalloutBlack
+  satchel: N14ClothingBackpackSatchelWastelanderFilled
+  duffelbag: N14ClothingBackpackDuffelFilled
+  storage:
+    back:
+    - N14BoxPlasticFilledWastelander
+
+- type: playTimeTracker
+  id: TownCourier

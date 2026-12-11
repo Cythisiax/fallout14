@@ -153,7 +153,7 @@
     - { id: N14CleanGauze10, slot: Misc, tier: 1 }
     - { id: N14Flare, slot: Misc, tier: 1 }
     - { id: N14BoxCardboardMREBoxCFilled, slot: Misc, tier: 1 }
-    - { id: N14Psycho, slot: Misc, tier: 1 }
+    # #Cythisiax Removed - drugs only come from the 80s and Khans or get made in round
     - { id: WarhornNCRBugle, slot: Misc, tier: 1 }
     - { id: N14ShieldMetalHeavy, slot: Misc, tier: 1 }
     - { id: N14ToolboxMechanical, slot: Misc, tier: 1 }

@@ -1,0 +1,804 @@
+# #Cythisiax Added - every BoS and Enclave blueprint lives here now as research, one node per old blueprint pack or weapon line
+# Plasma is Enclave only. Enclave gets no AER recipes, those only come from stealing BoS research.
+
+# Enclave plasma
+
+- type: factionResearchNode
+  id: EnclavePlasmaPistol
+  faction: Enclave
+  name: faction-research-node-enclave-plasma-pistol
+  description: faction-research-node-enclave-plasma-pistol-desc
+  group: faction-research-group-plasma
+  lane: 0
+  column: 0
+  tier: 2
+  item: N14WeaponPlasmaPistol
+  recipeUnlocks:
+  - N14BPEnclaveWeaponPlasmaPistol
+  targetFrequency: 3.7
+  targetAmplitude: 0.63
+  baseOdds: 0.6
+
+- type: factionResearchNode
+  id: EnclavePlasmaDefender
+  faction: Enclave
+  name: faction-research-node-enclave-plasma-defender
+  description: faction-research-node-enclave-plasma-defender-desc
+  group: faction-research-group-plasma
+  lane: 0
+  column: 1
+  tier: 3
+  requires: [ EnclavePlasmaPistol ]
+  item: N14WeaponPlasmaPistol
+  result: N14WeaponPlasmaDefender
+  recipeUnlocks:
+  - N14BPEnclaveWeaponPlasmaDefender
+  targetFrequency: 2.5
+  targetAmplitude: 0.65
+  baseOdds: 0.5
+
+- type: factionResearchNode
+  id: EnclavePlasmaRifle
+  faction: Enclave
+  name: faction-research-node-enclave-plasma-rifle
+  description: faction-research-node-enclave-plasma-rifle-desc
+  group: faction-research-group-plasma
+  lane: 1
+  column: 0
+  tier: 2
+  item: N14WeaponPlasmaRifle
+  recipeUnlocks:
+  - N14BPEnclaveWeaponPlasmaRifle
+  targetFrequency: 1.7
+  targetAmplitude: 0.68
+  baseOdds: 0.6
+
+- type: factionResearchNode
+  id: EnclavePlasmaUrban
+  faction: Enclave
+  name: faction-research-node-enclave-plasma-urban
+  description: faction-research-node-enclave-plasma-urban-desc
+  group: faction-research-group-plasma
+  lane: 1
+  column: 1
+  tier: 3
+  requires: [ EnclavePlasmaRifle ]
+  item: N14WeaponPlasmaRifle
+  result: N14WeaponPlasmaRifleUrban
+  recipeUnlocks:
+  - N14BPEnclaveWeaponPlasmaRifleUrban
+  targetFrequency: 5.3
+  targetAmplitude: 0.72
+  baseOdds: 0.5
+
+- type: factionResearchNode
+  id: EnclavePlasmaAuto
+  faction: Enclave
+  name: faction-research-node-enclave-plasma-auto
+  description: faction-research-node-enclave-plasma-auto-desc
+  group: faction-research-group-plasma
+  lane: 1
+  column: 2
+  tier: 4
+  requires: [ EnclavePlasmaUrban ]
+  item: N14WeaponPlasmaRifleUrban
+  result: N14WeaponPlasmaRifleAuto
+  recipeUnlocks:
+  - N14BPEnclaveWeaponPlasmaRifleAuto
+  targetFrequency: 2.8
+  targetAmplitude: 0.36
+  baseOdds: 0.35
+
+- type: factionResearchNode
+  id: EnclaveMultiplas
+  faction: Enclave
+  name: faction-research-node-enclave-multiplas
+  description: faction-research-node-enclave-multiplas-desc
+  group: faction-research-group-plasma
+  lane: 2
+  column: 0
+  tier: 4
+  requires: [ EnclavePlasmaAuto ]
+  item: N14WeaponPlasmaRifle
+  result: N14WeaponPlasmaMultiplas
+  recipeUnlocks:
+  - N14BPBoSWeaponPlasmaMultiplas
+  - N14BPBoSAmmoPlasmaCartridgeMultiplas
+  targetFrequency: 2.8
+  targetAmplitude: 0.82
+  baseOdds: 0.35
+
+- type: factionResearchNode
+  id: EnclavePlasmaCaster
+  faction: Enclave
+  name: faction-research-node-enclave-plasma-caster
+  description: faction-research-node-enclave-plasma-caster-desc
+  group: faction-research-group-plasma
+  lane: 2
+  column: 1
+  tier: 5
+  requires: [ EnclaveMultiplas ]
+  item: N14WeaponPlasmaMultiplas
+  result: N14WeaponPlasmaCaster
+  recipeUnlocks:
+  - N14BPBoSWeaponPlasmaCaster
+  - N14BPBoSAmmoPlasmaShell
+  targetFrequency: 5.3
+  targetAmplitude: 0.51
+  baseOdds: 0.25
+
+# Enclave energy
+
+- type: factionResearchNode
+  id: EnclaveMagneto
+  faction: Enclave
+  name: faction-research-node-enclave-magneto
+  description: faction-research-node-enclave-magneto-desc
+  group: faction-research-group-energy
+  lane: 0
+  column: 0
+  tier: 2
+  item: N14WeaponLaserMagnetoPistol
+  recipeUnlocks:
+  - N14BPEnclaveWeaponLaserMagnetoPistol
+  targetFrequency: 3.2
+  targetAmplitude: 0.90
+  baseOdds: 0.6
+
+- type: factionResearchNode
+  id: EnclavePulse
+  faction: Enclave
+  name: faction-research-node-enclave-pulse
+  description: faction-research-node-enclave-pulse-desc
+  group: faction-research-group-energy
+  lane: 0
+  column: 1
+  tier: 4
+  requires: [ EnclaveMagneto ]
+  item: N14WeaponLaserMagnetoPistol
+  result: N14WeaponPulsePistol
+  recipeUnlocks:
+  - N14BPEnclaveWeaponPulsePistol
+  - N14BPEnclaveWeaponPulseCarbine
+  targetFrequency: 2.1
+  targetAmplitude: 0.40
+  baseOdds: 0.35
+
+- type: factionResearchNode
+  id: EnclaveRcw
+  faction: Enclave
+  name: faction-research-node-enclave-rcw
+  description: faction-research-node-enclave-rcw-desc
+  group: faction-research-group-energy
+  lane: 1
+  column: 0
+  tier: 3
+  item: N14WeaponLaserRCW
+  recipeUnlocks:
+  - N14BPEnclaveWeaponLaserRCW
+  targetFrequency: 2.2
+  targetAmplitude: 0.64
+  baseOdds: 0.5
+
+- type: factionResearchNode
+  id: EnclaveWattz
+  faction: Enclave
+  name: faction-research-node-enclave-wattz
+  description: faction-research-node-enclave-wattz-desc
+  group: faction-research-group-energy
+  lane: 1
+  column: 1
+  tier: 4
+  requires: [ EnclaveRcw ]
+  item: N14WeaponLaserRifleWattz2000
+  recipeUnlocks:
+  - N14BPEnclaveWeaponLaserRifleWattz2000
+  - N14BPEnclaveWeaponLaserRifleWattz3000
+  targetFrequency: 2.2
+  targetAmplitude: 0.44
+  baseOdds: 0.35
+
+# Enclave ammo
+
+- type: factionResearchNode
+  id: EnclaveCells
+  faction: Enclave
+  name: faction-research-node-enclave-cells
+  description: faction-research-node-enclave-cells-desc
+  group: faction-research-group-ammo
+  lane: 0
+  column: 0
+  tier: 1
+  item: N14MicrofusionCell
+  recipeUnlocks:
+  - N14BPEnclaveAmmoElectronChargePack
+  - N14BPEnclaveAmmoMicrofusionCell
+  - N14BPEnclaveAmmoPlasmaCartridge
+  targetFrequency: 4.2
+  targetAmplitude: 0.55
+  baseOdds: 0.7
+
+- type: factionResearchNode
+  id: EnclaveOrdnance
+  faction: Enclave
+  name: faction-research-node-enclave-ordnance
+  description: faction-research-node-enclave-ordnance-desc
+  group: faction-research-group-ammo
+  lane: 0
+  column: 1
+  tier: 3
+  requires: [ EnclaveCells ]
+  item: GrenadeShrapnel
+  recipeUnlocks:
+  - MisfitsBPEnclaveGrenadeFragOffensive
+  - MisfitsBPEnclaveGrenadeFragDefensive
+  - MisfitsBPEnclave40mmHE
+  - MisfitsBPEnclave40mmBuckshot
+  - MisfitsBPEnclave40mmSmoke
+  - MisfitsBPEnclave40mmWhitePhosphorus
+  - MisfitsBPEnclave40mmFlashbang
+  - MisfitsBPEnclave40mmTearGas
+  - MisfitsBPEnclave40mmHEDP
+  - MisfitsBPEnclave40mmIncendiary
+  targetFrequency: 3.2
+  targetAmplitude: 0.71
+  baseOdds: 0.5
+
+- type: factionResearchNode
+  id: EnclaveGaussAmmo
+  faction: Enclave
+  name: faction-research-node-enclave-gauss-ammo
+  description: faction-research-node-enclave-gauss-ammo-desc
+  group: faction-research-group-ammo
+  lane: 0
+  column: 2
+  tier: 5
+  requires: [ EnclaveOrdnance ]
+  item: N14AmmoBox2mmEC
+  recipeUnlocks:
+  - N14BPEnclaveAmmoMag2mmECRifle
+  - N14BPEnclaveAmmoMag2mmECPistol
+  - N14BPEnclaveAmmoBox2mmEC
+  - N14BPEnclaveAmmoVertibirdGunBelt
+  targetFrequency: 3.4
+  targetAmplitude: 0.54
+  baseOdds: 0.25
+
+# Enclave armor
+
+- type: factionResearchNode
+  id: EnclaveZulu
+  faction: Enclave
+  name: faction-research-node-enclave-zulu
+  description: faction-research-node-enclave-zulu-desc
+  group: faction-research-group-armor
+  lane: 0
+  column: 0
+  tier: 3
+  item: N14ClothingOuterEnclaveZuluAdvancedCombatArmor
+  recipeUnlocks:
+  - N14BPEnclaveArmorZuluAdvancedCombatArmor
+  - N14BPEnclaveArmorZuluCombatHelmet
+  targetFrequency: 3.4
+  targetAmplitude: 0.93
+  baseOdds: 0.5
+
+# Enclave power armor
+
+- type: factionResearchNode
+  id: EnclaveApaPatch
+  faction: Enclave
+  name: faction-research-node-enclave-apa-patch
+  description: faction-research-node-enclave-apa-patch-desc
+  group: faction-research-group-power-armor
+  lane: 0
+  column: 0
+  tier: 3
+  item: N14ClothingOuterPowerArmorAdvanced1
+  targetFrequency: 2.2
+  targetAmplitude: 0.72
+  baseOdds: 0.5
+
+- type: factionResearchNode
+  id: EnclaveApaRebuild
+  faction: Enclave
+  name: faction-research-node-enclave-apa-rebuild
+  description: faction-research-node-enclave-apa-rebuild-desc
+  group: faction-research-group-power-armor
+  lane: 0
+  column: 1
+  tier: 4
+  requires: [ EnclaveApaPatch ]
+  item: N14ClothingOuterPowerArmorAdvanced1
+  recipeUnlocks:
+  - N14BPEnclaveArmorPowerArmorX01
+  targetFrequency: 1.5
+  targetAmplitude: 0.67
+  baseOdds: 0.35
+
+- type: factionResearchNode
+  id: EnclaveApaMk2
+  faction: Enclave
+  name: faction-research-node-enclave-apa-mk2
+  description: faction-research-node-enclave-apa-mk2-desc
+  group: faction-research-group-power-armor
+  lane: 1
+  column: 0
+  tier: 5
+  requires: [ EnclaveApaRebuild ]
+  item: N14ClothingOuterPowerArmorAdvanced1
+  result: N14ClothingOuterPowerArmorAdvanced2
+  targetFrequency: 5.2
+  targetAmplitude: 0.79
+  baseOdds: 0.25
+
+- type: factionResearchNode
+  id: EnclaveApaTesla
+  faction: Enclave
+  name: faction-research-node-enclave-apa-tesla
+  description: faction-research-node-enclave-apa-tesla-desc
+  group: faction-research-group-power-armor
+  lane: 1
+  column: 1
+  tier: 6
+  requires: [ EnclaveApaMk2 ]
+  item: N14ClothingOuterPowerArmorAdvanced2
+  result: N14ClothingOuterPowerArmorAdvanced2Tesla
+  recipeUnlocks:
+  - N14BPEnclaveArmorPowerArmorX02Tesla
+  targetFrequency: 1.7
+  targetAmplitude: 0.48
+  baseOdds: 0.2
+
+- type: factionResearchNode
+  id: EnclaveApaHellfire
+  faction: Enclave
+  name: faction-research-node-enclave-apa-hellfire
+  description: faction-research-node-enclave-apa-hellfire-desc
+  group: faction-research-group-power-armor
+  lane: 1
+  column: 2
+  tier: 7
+  requires: [ EnclaveApaTesla ]
+  item: N14ClothingOuterPowerArmorAdvanced2
+  result: N14ClothingOuterPowerArmorAdvanced2Hellfire
+  targetFrequency: 4.2
+  targetAmplitude: 0.49
+  baseOdds: 0.2
+
+# BoS aer
+
+- type: factionResearchNode
+  id: BoSLaserPistol
+  faction: BoS
+  name: faction-research-node-bos-laser-pistol
+  description: faction-research-node-bos-laser-pistol-desc
+  group: faction-research-group-aer
+  lane: 0
+  column: 0
+  tier: 1
+  item: N14WeaponLaserPistol
+  recipeUnlocks:
+  - N14BPBoSWeaponLaserPistol
+  - N14BPBoSWeaponLaserRevolver
+  targetFrequency: 3.7
+  targetAmplitude: 0.49
+  baseOdds: 0.7
+
+- type: factionResearchNode
+  id: BoSAer9
+  faction: BoS
+  name: faction-research-node-bos-aer9
+  description: faction-research-node-bos-aer9-desc
+  group: faction-research-group-aer
+  lane: 0
+  column: 1
+  tier: 2
+  requires: [ BoSLaserPistol ]
+  item: N14WeaponLaserRifle
+  recipeUnlocks:
+  - N14BPBoSWeaponLaserRifleCrude
+  - N14BPBoSWeaponLaserRifleMakeshift
+  - N14BPBoSWeaponLaserRifle
+  targetFrequency: 3.8
+  targetAmplitude: 0.65
+  baseOdds: 0.6
+
+- type: factionResearchNode
+  id: BoSAer12
+  faction: BoS
+  name: faction-research-node-bos-aer12
+  description: faction-research-node-bos-aer12-desc
+  group: faction-research-group-aer
+  lane: 0
+  column: 2
+  tier: 4
+  requires: [ BoSAer9 ]
+  item: N14WeaponLaserRifle
+  result: N14WeaponLaserRifleAER12
+  recipeUnlocks:
+  - N14BPBoSWeaponLaserRifleAER12
+  targetFrequency: 3.9
+  targetAmplitude: 0.69
+  baseOdds: 0.35
+
+- type: factionResearchNode
+  id: BoSAer14
+  faction: BoS
+  name: faction-research-node-bos-aer14
+  description: faction-research-node-bos-aer14-desc
+  group: faction-research-group-aer
+  lane: 0
+  column: 3
+  tier: 4
+  requires: [ BoSAer12 ]
+  item: N14WeaponLaserRifleAER12
+  result: N14WeaponLaserRiflePrototypeAER14
+  recipeUnlocks:
+  - N14BPBoSWeaponLaserRiflePrototypeAER14
+  targetFrequency: 4.5
+  targetAmplitude: 0.77
+  baseOdds: 0.35
+
+- type: factionResearchNode
+  id: BoSAer15
+  faction: BoS
+  name: faction-research-node-bos-aer15
+  description: faction-research-node-bos-aer15-desc
+  group: faction-research-group-aer
+  lane: 0
+  column: 4
+  tier: 5
+  requires: [ BoSAer14 ]
+  item: N14WeaponLaserRiflePrototypeAER14
+  result: N14WeaponLaserRifleAER15
+  recipeUnlocks:
+  - N14BPBoSWeaponLaserRifleAER15
+  targetFrequency: 5.2
+  targetAmplitude: 0.87
+  baseOdds: 0.25
+
+- type: factionResearchNode
+  id: BoSAerAuto
+  faction: BoS
+  name: faction-research-node-bos-aer-auto
+  description: faction-research-node-bos-aer-auto-desc
+  group: faction-research-group-aer
+  lane: 1
+  column: 0
+  tier: 3
+  requires: [ BoSAer9 ]
+  item: N14WeaponLaserRifle
+  result: N14WeaponLaserRifleAuto
+  recipeUnlocks:
+  - N14BPBoSWeaponLaserRifleAuto
+  - N14BPBoSWeaponLaserRifleTribeam
+  targetFrequency: 3.6
+  targetAmplitude: 0.90
+  baseOdds: 0.5
+
+- type: factionResearchNode
+  id: BoSLaserRcw
+  faction: BoS
+  name: faction-research-node-bos-laser-rcw
+  description: faction-research-node-bos-laser-rcw-desc
+  group: faction-research-group-aer
+  lane: 1
+  column: 1
+  tier: 3
+  requires: [ BoSAerAuto ]
+  item: N14WeaponLaserRCW
+  recipeUnlocks:
+  - N14BPBoSWeaponLaserRCW
+  targetFrequency: 3.9
+  targetAmplitude: 0.77
+  baseOdds: 0.5
+
+- type: factionResearchNode
+  id: BoSWattz
+  faction: BoS
+  name: faction-research-node-bos-wattz
+  description: faction-research-node-bos-wattz-desc
+  group: faction-research-group-aer
+  lane: 1
+  column: 2
+  tier: 4
+  requires: [ BoSLaserRcw ]
+  item: N14WeaponLaserRifleWattz2000
+  recipeUnlocks:
+  - N14BPBoSWeaponLaserRifleWattz2000
+  - N14BPBoSWeaponLaserRifleWattz3000
+  targetFrequency: 4.8
+  targetAmplitude: 0.91
+  baseOdds: 0.35
+
+- type: factionResearchNode
+  id: BoSLaserGatling
+  faction: BoS
+  name: faction-research-node-bos-laser-gatling
+  description: faction-research-node-bos-laser-gatling-desc
+  group: faction-research-group-aer
+  lane: 1
+  column: 3
+  tier: 5
+  requires: [ BoSWattz ]
+  item: N14WeaponLaserGatling
+  recipeUnlocks:
+  - N14BPBoSWeaponLaserGatling
+  targetFrequency: 5.4
+  targetAmplitude: 0.75
+  baseOdds: 0.25
+
+# BoS ballistics
+
+- type: factionResearchNode
+  id: BoSSidearms
+  faction: BoS
+  name: faction-research-node-bos-sidearms
+  description: faction-research-node-bos-sidearms-desc
+  group: faction-research-group-ballistics
+  lane: 0
+  column: 0
+  tier: 1
+  item: N14WeaponPistol10mm
+  recipeUnlocks:
+  - N14BPBoSWeaponPistol10mm
+  - N14BPBoSWeaponPistol9mmChinese
+  - N14BPBoSWeaponPistolM1911
+  - N14BPBoSWeaponShotgunSawedOff
+  targetFrequency: 2.7
+  targetAmplitude: 0.64
+  baseOdds: 0.7
+
+- type: factionResearchNode
+  id: BoSBozar
+  faction: BoS
+  name: faction-research-node-bos-bozar
+  description: faction-research-node-bos-bozar-desc
+  group: faction-research-group-ballistics
+  lane: 0
+  column: 1
+  tier: 4
+  requires: [ BoSSidearms ]
+  item: N14WeaponRifleBozarGRA
+  recipeUnlocks:
+  - N14BPBoSWeaponBozarGRA
+  targetFrequency: 4.4
+  targetAmplitude: 0.92
+  baseOdds: 0.35
+
+- type: factionResearchNode
+  id: BoST60Arms
+  faction: BoS
+  name: faction-research-node-bos-t60-arms
+  description: faction-research-node-bos-t60-arms-desc
+  group: faction-research-group-ballistics
+  lane: 0
+  column: 2
+  tier: 5
+  requires: [ BoSBozar, BoST60 ]
+  item: N14WeaponRifle556HeavyAssault
+  recipeUnlocks:
+  - N14BPBoSWeaponRifleHeavyAssault
+  - N14BPBoSWeaponPistolT60
+  - N14BPBoSAmmoMagHeavy556
+  targetFrequency: 3.9
+  targetAmplitude: 0.66
+  baseOdds: 0.25
+
+# BoS ammo
+
+- type: factionResearchNode
+  id: BoSAmmoBasic
+  faction: BoS
+  name: faction-research-node-bos-ammo-basic
+  description: faction-research-node-bos-ammo-basic-desc
+  group: faction-research-group-ammo
+  lane: 0
+  column: 0
+  tier: 1
+  item: N14AmmoBox10mm
+  recipeUnlocks:
+  - N14BPBoSAmmoElectronChargePackRed
+  - N14BPBoSAmmoBox10mm
+  - N14BPBoSAmmoBox9mm
+  - N14BPBoSAmmoMag9mmPistol
+  - N14BPBoSAmmoBox45
+  - N14BPBoSAmmoMag45Pistol
+  - N14BPBoSAmmoBox12gauge
+  targetFrequency: 3.5
+  targetAmplitude: 0.37
+  baseOdds: 0.7
+
+- type: factionResearchNode
+  id: BoSAmmoRifle
+  faction: BoS
+  name: faction-research-node-bos-ammo-rifle
+  description: faction-research-node-bos-ammo-rifle-desc
+  group: faction-research-group-ammo
+  lane: 0
+  column: 1
+  tier: 2
+  requires: [ BoSAmmoBasic ]
+  item: N14MicrofusionCell
+  recipeUnlocks:
+  - N14BPBoSAmmoPowerCellHigh
+  - N14BPBoSAmmoBox762
+  - N14BPBoSAmmoMag762Short
+  - N14BPBoSAmmoBox545
+  - N14BPBoSAmmoMag545Rifle
+  targetFrequency: 2.6
+  targetAmplitude: 0.43
+  baseOdds: 0.6
+
+- type: factionResearchNode
+  id: BoSOrdnance
+  faction: BoS
+  name: faction-research-node-bos-ordnance
+  description: faction-research-node-bos-ordnance-desc
+  group: faction-research-group-ammo
+  lane: 0
+  column: 2
+  tier: 3
+  requires: [ BoSAmmoRifle ]
+  item: GrenadeShrapnel
+  recipeUnlocks:
+  - MisfitsBPBoSGrenadeFragOffensive
+  - MisfitsBPBoSGrenadeFragDefensive
+  - MisfitsBPBoS40mmHE
+  - MisfitsBPBoS40mmBuckshot
+  - MisfitsBPBoS40mmSmoke
+  - MisfitsBPBoS40mmWhitePhosphorus
+  - MisfitsBPBoS40mmFlashbang
+  - MisfitsBPBoS40mmTearGas
+  - MisfitsBPBoS40mmHEDP
+  - MisfitsBPBoS40mmIncendiary
+  targetFrequency: 2.7
+  targetAmplitude: 0.84
+  baseOdds: 0.5
+
+- type: factionResearchNode
+  id: BoSFusionCore
+  faction: BoS
+  name: faction-research-node-bos-fusion-core
+  description: faction-research-node-bos-fusion-core-desc
+  group: faction-research-group-ammo
+  lane: 0
+  column: 3
+  tier: 4
+  requires: [ BoSOrdnance ]
+  item: N14FusionCore
+  recipeUnlocks:
+  - N14BPBoSAmmoFusionCoreRed
+  - N14BPBoSAmmoVertibirdGunBelt
+  targetFrequency: 2.1
+  targetAmplitude: 0.90
+  baseOdds: 0.35
+
+# BoS armor
+
+- type: factionResearchNode
+  id: BoSArmorInitiate
+  faction: BoS
+  name: faction-research-node-bos-armor-initiate
+  description: faction-research-node-bos-armor-initiate-desc
+  group: faction-research-group-armor
+  lane: 0
+  column: 0
+  tier: 1
+  item: MisfitsBoSInitiateArmor
+  recipeUnlocks:
+  - N14BPBoSArmorInitiate
+  - N14BPBoSArmorSquire
+  - N14BPBoSArmorHelmetBrotherhood
+  targetFrequency: 3.4
+  targetAmplitude: 0.75
+  baseOdds: 0.7
+
+- type: factionResearchNode
+  id: BoSArmorCombat
+  faction: BoS
+  name: faction-research-node-bos-armor-combat
+  description: faction-research-node-bos-armor-combat-desc
+  group: faction-research-group-armor
+  lane: 0
+  column: 1
+  tier: 2
+  requires: [ BoSArmorInitiate ]
+  item: N14ClothingOuterBoSCombatArmor
+  recipeUnlocks:
+  - N14BPBoSArmorCombat
+  targetFrequency: 3.0
+  targetAmplitude: 0.44
+  baseOdds: 0.6
+
+- type: factionResearchNode
+  id: BoSArmorKnight
+  faction: BoS
+  name: faction-research-node-bos-armor-knight
+  description: faction-research-node-bos-armor-knight-desc
+  group: faction-research-group-armor
+  lane: 0
+  column: 2
+  tier: 3
+  requires: [ BoSArmorCombat ]
+  item: N14ClothingOuterBoSCombatArmor
+  result: N14ClothingOuterBoSCombatArmorMK2
+  recipeUnlocks:
+  - N14BPBoSArmorBrotherhoodMK2
+  - N14BPBoSArmorHelmetBrotherhoodMK2
+  - N14BPBoSArmorBrotherhoodMK3
+  - N14BPBoSArmorHelmetBrotherhoodMK3
+  targetFrequency: 4.7
+  targetAmplitude: 0.89
+  baseOdds: 0.5
+
+- type: factionResearchNode
+  id: BoSArmorC27
+  faction: BoS
+  name: faction-research-node-bos-armor-c27
+  description: faction-research-node-bos-armor-c27-desc
+  group: faction-research-group-armor
+  lane: 0
+  column: 3
+  tier: 4
+  requires: [ BoSArmorKnight ]
+  item: ClothingC27ArmorMediumBoS
+  recipeUnlocks:
+  - N14BPC27ArmorMediumBoS
+  - N14BPC27HelmetMediumBoS
+  - N14BPC27ArmorHeavyBoS
+  - N14BPC27HelmetHeavyBoS
+  targetFrequency: 2.6
+  targetAmplitude: 0.69
+  baseOdds: 0.35
+
+# BoS power armor
+
+- type: factionResearchNode
+  id: BoST45Patch
+  faction: BoS
+  name: faction-research-node-bos-t45-patch
+  description: faction-research-node-bos-t45-patch-desc
+  group: faction-research-group-power-armor
+  lane: 0
+  column: 0
+  tier: 3
+  item: N14ClothingOuterPowerArmorT45
+  recipeUnlocks:
+  - N14BPBoSArmorPowerArmorT45
+  targetFrequency: 1.9
+  targetAmplitude: 0.51
+  baseOdds: 0.5
+
+- type: factionResearchNode
+  id: BoST51
+  faction: BoS
+  name: faction-research-node-bos-t51
+  description: faction-research-node-bos-t51-desc
+  group: faction-research-group-power-armor
+  lane: 0
+  column: 1
+  tier: 5
+  requires: [ BoST45Patch ]
+  item: N14ClothingOuterPowerArmorT45
+  result: N14ClothingOuterPowerArmorT51
+  targetFrequency: 3.3
+  targetAmplitude: 0.81
+  baseOdds: 0.25
+
+- type: factionResearchNode
+  id: BoST60
+  faction: BoS
+  name: faction-research-node-bos-t60
+  description: faction-research-node-bos-t60-desc
+  group: faction-research-group-power-armor
+  lane: 0
+  column: 2
+  tier: 6
+  requires: [ BoST51 ]
+  item: N14ClothingOuterPowerArmorT51
+  result: N14ClothingOuterPowerArmorT60BOS
+  targetFrequency: 5.4
+  targetAmplitude: 0.40
+  baseOdds: 0.2
