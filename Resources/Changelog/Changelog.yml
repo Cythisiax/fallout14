@@ -13796,3 +13796,24 @@ Entries:
   id: 6628
   time: '2026-12-11T07:29:31.0000000+00:00'
   url: https://github.com/fallout14/fallout14/pull/13
+- author: Cythisiax
+  changes:
+    - type: Tweak
+      message: >-
+        The /raid panel says raid instead of war and shows one short line on
+        what a faction raid needs.
+    - type: Tweak
+      message: >-
+        Factions you can't raid yet are marked not ready, with a short reason
+        saying what is missing.
+    - type: Fix
+      message: >-
+        NCR Rangers count as NCR for raids, so they can raid and be raided
+        again.
+    - type: Fix
+      message: Great Khans can start raids and be raided once they have a base.
+    - type: Fix
+      message: Factions with no base are no longer listed as raid targets.
+  id: 6629
+  time: '2026-12-11T21:10:24.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/78
