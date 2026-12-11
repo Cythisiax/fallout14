@@ -206,6 +206,7 @@
   - Wastelander
   - Outcast
   - WasterTrader
+  - TownCourier # #Cythisiax Added - no faction courier for market parcels and /courier jobs
   # Forge-Change: Followers — moved to FollowersOfTheApocalypse department in _Misfits/Roles/Jobs/Followers/followers.yml
 
 - type: department
@@ -226,7 +227,6 @@
   - WastelandReporter # Moved from the Wastelander department, ID unchanged to avoid glitches for players who have it selected.
   - TownMechanic
   - Townsperson
-  - TownCourier # #Cythisiax Added - carries market parcels between terminals
   - WastelandFarmer # Forge-Change
 
 #- type: department #Disabled until roles are implemented.

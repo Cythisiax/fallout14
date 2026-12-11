@@ -683,7 +683,6 @@
   components:
   - type: SpawnPoint
     job_id: Townsperson
-    extra_jobs: [ TownCourier ] # #Cythisiax Added - couriers start in town with the townsfolk
   - type: Sprite
     sprite: _Nuclear14/Markers/Jobs/town.rsi
     layers:

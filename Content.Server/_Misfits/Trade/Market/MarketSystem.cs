@@ -211,9 +211,10 @@ public sealed class MarketSystem : EntitySystem
 
         if (TryComp<ContainerManagerComponent>(item, out var manager))
         {
-            foreach (var container in _container.GetAllContainers(item, manager))
+            // #Cythisiax Fixed - read the container name from the list key, reading it off the container is blocked
+            foreach (var (containerId, container) in manager.Containers)
             {
-                if (container.ID.StartsWith("solution@"))
+                if (containerId.StartsWith("solution@"))
                     continue;
                 if (container.ContainedEntities.Count == 0)
                     continue;
