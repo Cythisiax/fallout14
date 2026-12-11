@@ -36,7 +36,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Server._Misfits.Trade.Market;
 
-public sealed class MarketSystem : EntitySystem
+public sealed partial class MarketSystem : EntitySystem // #Cythisiax Changed - partial, listing saves live in MarketSystem.Persistence.cs
 {
     [Dependency] private readonly IServerDbManager _db = default!;
     [Dependency] private readonly UserInterfaceSystem _ui = default!;
@@ -67,7 +67,6 @@ public sealed class MarketSystem : EntitySystem
     private readonly Dictionary<Guid, string> _selectedProtoByUser = new();
 
     // #Cythisiax Added - listings run out after this long and the item goes back to the seller's market storage
-    private static readonly TimeSpan ListingLifetime = TimeSpan.FromMinutes(60);
     // #Cythisiax Added - after this long with no courier, the buyer can open their parcel at the seller's terminal
     private static readonly TimeSpan SelfPickupDelay = TimeSpan.FromMinutes(20);
     private const float PurgeInterval = 10f;
@@ -124,6 +123,8 @@ public sealed class MarketSystem : EntitySystem
             _pendingOpen.Clear();
         }
 
+        UpdateRestore(frameTime); // #Cythisiax Added - bring back last round's listings
+
         _purgeTimer += frameTime;
         if (_purgeTimer < PurgeInterval)
             return;
@@ -152,6 +153,11 @@ public sealed class MarketSystem : EntitySystem
             _openMarketUis[ent.Owner] = users;
         }
         users.Add(args.Actor);
+        // #Cythisiax Added - listings come back the first time anyone opens a market, and a seller gets back
+        // anything that ran out while they were away
+        TryRestoreListings();
+        if (TryComp<ActorComponent>(args.Actor, out var opener))
+            ReturnWaitingItems(opener.PlayerSession.UserId.UserId, ent.Owner);
         _pendingOpen.Add((ent.Owner, args.Actor));
     }
 
@@ -264,8 +270,9 @@ public sealed class MarketSystem : EntitySystem
 
         var storage = GetOrCreateDepositStorage(terminal, user);
         if (storage == EntityUid.Invalid || !TryComp<StorageComponent>(storage, out var sc)) return;
-        // #Cythisiax Fixed - normal storage insert so size and space rules apply
-        if (!_storage.Insert(storage, item, out _, user: user, storageComp: sc, playSound: false))
+        // #Cythisiax Changed - tries to fit it on the grid, and if the grid is full it goes in anyway so nothing bounces
+        if (!_storage.Insert(storage, item, out _, user: user, storageComp: sc, playSound: false)
+            && !_container.Insert(item, sc.Container))
         {
             _popup.PopupEntity(Loc.GetString("market-storage-full"), user, user);
             return;
@@ -347,11 +354,7 @@ public sealed class MarketSystem : EntitySystem
             return;
         }
 
-        if (_activeOrders.Values.Count(o => o.OwnerId == userId.UserId && o.Status == "Active") >= 3)
-        {
-            SendResult(terminal, msg.Actor, "You already have the maximum of 3 active listings.", false);
-            return;
-        }
+        // #Cythisiax Removed - no cap on how many listings one player can have up
 
         if (!_playerStorage.TryGetValue(userId.UserId, out var storageUid) || !Exists(storageUid)
             || !TryComp<StorageComponent>(storageUid, out var storage))
@@ -443,6 +446,7 @@ public sealed class MarketSystem : EntitySystem
 
         _activeOrders[orderId] = order;
         _orderTerminal[orderId] = terminal.Owner;
+        SaveListing(order); // #Cythisiax Added - keeps it across rounds
         _selectedProtoByUser[userId.UserId] = msg.PrototypeId;
         PushFeed($"{charName} listed {order.Quantity}x {order.PrototypeName} at {order.Location}");
         SendResult(terminal, msg.Actor, "Listing placed on the market.", true);
@@ -504,6 +508,11 @@ public sealed class MarketSystem : EntitySystem
         order.FulfilledQty += msg.Quantity;
         if (order.FulfilledQty >= order.Quantity)
             order.Status = "Fulfilled";
+        // #Cythisiax Added - sold out drops the save, part of a stack sold re-saves what's left
+        if (order.Status == "Fulfilled")
+            ForgetListing(order.OrderId);
+        else
+            SaveListing(order);
 
         // the seller always gets their 90 percent now. The 10 percent cut rides with the parcel for the courier,
         // and on a same terminal sale it's just the market's fee
@@ -554,6 +563,7 @@ public sealed class MarketSystem : EntitySystem
                 PutInPlayerStorage(order.OwnerId, item, Transform(terminal.Owner).Coordinates);
             }
         }
+        ForgetListing(msg.OrderId); // #Cythisiax Added
         SendResult(terminal, msg.Actor, "Listing cancelled. The unsold item is back in your market storage.", true);
         RefreshAllMarketStates();
     }
@@ -693,6 +703,16 @@ public sealed class MarketSystem : EntitySystem
             order.Status = "Expired";
             changed = true;
 
+            // #Cythisiax Changed - a seller who isn't around keeps it saved in escrow, they get it the next time
+            // they open a market window, even rounds later
+            if (!SellerOnline(order.OwnerId))
+            {
+                MarkSavedExpired(order.OrderId);
+                PushFeed($"{order.OwnerName}'s listing of {order.PrototypeName} ran out");
+                continue;
+            }
+
+            ForgetListing(order.OrderId);
             if (_escrowHost is { } escrowHost && Exists(escrowHost)
                 && _container.TryGetContainer(escrowHost, $"{ListingSlotPrefix}{order.OrderId}", out var c)
                 && c is ContainerSlot slot && slot.ContainedEntity is { } item)
@@ -1066,6 +1086,7 @@ public sealed class MarketSystem : EntitySystem
         if (_escrowHost is { } escrow && Exists(escrow)) QueueDel(escrow);
         _escrowHost = null;
         _selectedProtoByUser.Clear();
+        StartRestore(); // #Cythisiax Added - last round's listings come back once terminals are up
         // #Cythisiax Added - refill the price guide from the database each round
         _ = LoadSalesAsync();
     }
