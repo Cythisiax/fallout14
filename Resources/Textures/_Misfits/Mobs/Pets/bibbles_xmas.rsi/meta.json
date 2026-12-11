@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Christmas Bibbles sprites made by Garfette for Fallout14, based on Bibbles by @willow.wollow",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "cat",
+      "directions": 4
+    },
+    {
+      "name": "dead"
+    }
+  ]
+}

@@ -260,6 +260,13 @@ public sealed partial class WastelandMapComponent : Component
     public string MapTitle = "Map";
 
     /// <summary>
+    /// #Cythisiax Added - draws the area boxes, area names and place names. Turned off on maps where they
+    /// just get in the way, like the Followers casualty tracker
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public bool ShowAreas = true;
+
+    /// <summary>
     /// The world-space tile bounds (left, bottom, right, top) that the map image covers.
     /// Used server-side to populate the BUI state. NOT AutoNetworkedField because Box2
     /// is not [NetSerializable] in RobustToolbox.

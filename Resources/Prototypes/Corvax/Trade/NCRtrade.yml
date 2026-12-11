@@ -285,8 +285,7 @@
     price: 300
   - proto: N14StimpakDirty
     price: 120
-  - proto: N14Psycho # morale troopers get it, NCR LOVES giving its troops highly addictive chemicals!
-    price: 750
+  # #Cythisiax Removed - drugs only come from the 80s and Khans or get made in round
   - proto: N14Ointment10
     amount: 10
     price: 300
@@ -307,8 +306,6 @@
     price: 650
   - proto: N14RadXCanisterFilled
     price: 380
-  - proto: N14BuffoutCanisterFilled
-    price: 800
   - proto: ClothingBackpackDuffelSurgeryFilled
     price: 580
   # General medicine and radiation treatment

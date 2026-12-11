@@ -8,7 +8,8 @@
                       MinSize="400 350">
     <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
         <!-- Map title header -->
-        <controls:StripeBack>
+        <!-- #Cythisiax Changed - hidden, the window bar already shows the same title -->
+        <controls:StripeBack Visible="False">
             <PanelContainer>
                 <Label Name="MapTitle" Text="Map" StyleClasses="LabelBig" Align="Center"/>
             </PanelContainer>
@@ -21,28 +22,38 @@
         </BoxContainer>
 
         <BoxContainer Name="MapPanel" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
-            <!-- Map image area - MapViewerControl added in code-behind -->
-            <PanelContainer Name="MapContainer" HorizontalExpand="True" VerticalExpand="True"
-                            StyleClasses="AngleRect"/>
+            <!-- #Cythisiax Changed - the map sits beside a small legend with show and hide switches -->
+            <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True">
+                <!-- Map image area - MapViewerControl added in code-behind -->
+                <PanelContainer Name="MapContainer" HorizontalExpand="True" VerticalExpand="True"
+                                StyleClasses="AngleRect"/>
+                <BoxContainer Name="LegendPanel" Orientation="Vertical" MinWidth="110" Margin="6 4 6 0" SeparationOverride="2">
+                    <Label Text="Legend" StyleClasses="LabelHeading"/>
+                    <CheckBox Name="LegendRegions" Text="Regions" Pressed="True"/>
+                    <CheckBox Name="LegendTerritories" Text="Territories" Pressed="True"/>
+                    <CheckBox Name="LegendPois" Text="POIs" Pressed="True"/>
+                </BoxContainer>
+            </BoxContainer>
 
             <!-- Footer -->
             <BoxContainer Name="FooterContainer" Orientation="Vertical">
                 <PanelContainer StyleClasses="LowDivider"/>
-                <BoxContainer Name="ToolbarContainer" Orientation="Vertical" Margin="10 4 10 0" VerticalAlignment="Bottom">
+                <!-- #Cythisiax Changed - tighter spacing so the tools take less of the window -->
+                <BoxContainer Name="ToolbarContainer" Orientation="Vertical" Margin="6 2 6 0" VerticalAlignment="Bottom">
                     <BoxContainer Orientation="Horizontal" Margin="0 0 0 2">
                         <Button Name="PanModeButton" Text="Pan"/>
-                        <Button Name="MarkerModeButton" Text="Marker" Margin="6 0 0 0"/>
-                        <Button Name="BoxModeButton" Text="Box" Margin="6 0 0 0"/>
-                        <Button Name="DrawModeButton" Text="Draw" Margin="6 0 0 0"/>
-                        <Button Name="EraseButton" Text="Erase" Margin="6 0 0 0"/>
-                        <Button Name="ClearMapButton" Text="Clear Map" Margin="6 0 0 0"/>
+                        <Button Name="MarkerModeButton" Text="Marker" Margin="3 0 0 0"/>
+                        <Button Name="BoxModeButton" Text="Box" Margin="3 0 0 0"/>
+                        <Button Name="DrawModeButton" Text="Draw" Margin="3 0 0 0"/>
+                        <Button Name="EraseButton" Text="Erase" Margin="3 0 0 0"/>
+                        <Button Name="ClearMapButton" Text="Clear Map" Margin="3 0 0 0"/>
                         <LineEdit Name="AnnotationText" HorizontalExpand="True" Margin="8 0 0 0"
                                   PlaceHolder="Annotation text"/>
                     </BoxContainer>
                     <!-- Color swatches: populated in code-behind -->
                     <BoxContainer Name="ColorRow" Orientation="Horizontal" Margin="0 0 0 2" VerticalAlignment="Center"/>
                 </BoxContainer>
-                <BoxContainer Orientation="Horizontal" Margin="10 2 5 0" VerticalAlignment="Bottom">
+                <BoxContainer Orientation="Horizontal" Margin="6 0 5 0" VerticalAlignment="Bottom">
                     <Label Name="FooterText" Text="Scroll to zoom | Click and drag to pan | Right click an annotation to delete it"
                            StyleClasses="WindowFooterText"
                            HorizontalAlignment="Left" HorizontalExpand="True" Margin="0 0 5 0"/>

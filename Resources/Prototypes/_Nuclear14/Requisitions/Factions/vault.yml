@@ -391,8 +391,7 @@
   - type: StorageFill
     contents:
     - id: N14RadXCanisterFilled
-    - id: N14BuffoutCanisterFilled
-    - id: N14MentatsCanisterFilled
+    # #Cythisiax Removed - drugs only come from the 80s and Khans or get made in round
 
 - type: entity
   parent: N14CrateRequisitions

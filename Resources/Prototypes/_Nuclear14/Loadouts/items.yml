@@ -316,6 +316,11 @@
   id: LoadoutJet
   category: Items
   cost: 1
+  requirements:
+    - !type:CharacterDepartmentRequirement # #Cythisiax Added - only the 80s and Khans pick drugs, everyone else buys from them or makes them
+      departments:
+        - Eighties
+        - GreatKhans
   items:
     - N14Jet
 
@@ -323,6 +328,11 @@
   id: LoadoutTurbo
   category: Items
   cost: 3
+  requirements:
+    - !type:CharacterDepartmentRequirement # #Cythisiax Added - only the 80s and Khans pick drugs, everyone else buys from them or makes them
+      departments:
+        - Eighties
+        - GreatKhans
   items:
     - N14Turbo
 
@@ -330,6 +340,11 @@
   id: LoadoutPsycho
   category: Items
   cost: 6
+  requirements:
+    - !type:CharacterDepartmentRequirement # #Cythisiax Added - only the 80s and Khans pick drugs, everyone else buys from them or makes them
+      departments:
+        - Eighties
+        - GreatKhans
   items:
     - N14Psycho
 

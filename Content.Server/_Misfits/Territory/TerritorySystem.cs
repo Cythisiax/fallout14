@@ -34,7 +34,7 @@ namespace Content.Server._Misfits.Territory;
 /// region and drops the states to where they belong. Banner capture circles are checked every second.
 /// #Cythisiax Changed - captures run on the circle around the banner now, see UpdateCaptures
 /// </summary>
-public sealed class TerritorySystem : EntitySystem
+public sealed partial class TerritorySystem : EntitySystem // #Cythisiax Changed - partial, banner tear down lives in TerritorySystem.Freeing.cs
 {
     [Dependency] private readonly IPrototypeManager _prototypeManager = default!;
     [Dependency] private readonly NpcFactionSystem _npcFaction = default!;
@@ -83,6 +83,11 @@ public sealed class TerritorySystem : EntitySystem
         public TimeSpan Empty;
         // #Cythisiax Added - enemies in the banner circle match the holders, so the area shows grey
         public bool Fought;
+        // #Cythisiax Added - another faction tearing down this held banner, how long they have held its circle,
+        // and how long they have been short of people
+        public string? Freer;
+        public TimeSpan FreeHeld;
+        public TimeSpan FreeShort;
     }
 
     private readonly Dictionary<(MapId Map, int Index), Region> _regions = new();
@@ -122,6 +127,7 @@ public sealed class TerritorySystem : EntitySystem
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
         SubscribeLocalEvent<TerritoryBannerComponent, ComponentStartup>(OnBannerStartup);
         SubscribeLocalEvent<TerritoryBannerComponent, ComponentShutdown>(OnBannerShutdown);
+        InitializeFreeing(); // #Cythisiax Added
     }
 
     private void OnRoundRestart(RoundRestartCleanupEvent ev)
@@ -164,6 +170,7 @@ public sealed class TerritorySystem : EntitySystem
         {
             _holdAccumulator -= HoldTick;
             UpdateCaptures();
+            UpdateFreeing(); // #Cythisiax Added
         }
 
         if (_accumulator < ScanInterval)
@@ -686,6 +693,9 @@ public sealed class TerritorySystem : EntitySystem
         region.Held = TimeSpan.Zero; // #Cythisiax Changed
         region.Empty = TimeSpan.Zero;
         region.Fought = false;
+        region.Freer = null; // #Cythisiax Added
+        region.FreeHeld = TimeSpan.Zero;
+        region.FreeShort = TimeSpan.Zero;
 
         // #F14 Add - losing the anchor banner means the Enclave has to start over somewhere
         // #Cythisiax Changed - works for every faction without a home
@@ -851,6 +861,20 @@ public sealed class TerritorySystem : EntitySystem
         }
 
         return null;
+    }
+
+    /// <summary>
+    /// #Cythisiax Added - the name of the map area this thing is standing in, or null when it's outside every area.
+    /// Market terminals and couriers use it for place names.
+    /// </summary>
+    public string? GetRegionName(EntityUid uid)
+    {
+        var xform = Transform(uid);
+        if (!TryGetConfig(xform.MapID, out var config))
+            return null;
+
+        var index = FindRegion(config, _transform.GetMapCoordinates(uid, xform).Position);
+        return index < 0 ? null : config.Regions[index].Name;
     }
 
     private bool TryGetConfig(MapId mapId, [NotNullWhen(true)] out WastelandMapConfigPrototype? config)

@@ -67,6 +67,11 @@
   storage:
     back:
     - N14BoxPlasticFilledRaider
+    # #Cythisiax Added - the 80s move chems now, The Block starts with stock to hand out or sell
+    - N14Jet
+    - N14Jet
+    - N14Psycho
+    - N14Turbo
 
 - type: playTimeTracker
   id: EightiesTheBlock

@@ -206,6 +206,7 @@
   - Wastelander
   - Outcast
   - WasterTrader
+  - TownCourier # #Cythisiax Added - no faction courier for market parcels and /courier jobs
   # Forge-Change: Followers — moved to FollowersOfTheApocalypse department in _Misfits/Roles/Jobs/Followers/followers.yml
 
 - type: department

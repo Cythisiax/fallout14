@@ -235,7 +235,7 @@
       - id: N14WeaponPistol45Colt
       - id: N14MagazinePistol45
         amount: 3
-      - id: N14Psycho
+      # #Cythisiax Removed - drugs only come from the 80s and Khans or get made in round
       - id: N14BoxCardboardMREBoxCFilled
       - id: N14Stimpak
       - id: N14RadXPill
