@@ -875,7 +875,7 @@
         maxVol: 10
         reagents:
         - ReagentId: Berserkermix
-          Quantity: 10 # 10 units, so you cannot OD from accidentally ingesting a full 25u pouch.
+          Quantity: 10 # #Cythisiax Changed - back to 10, it was raised to 25 which overfilled the 10 sized pouch
 
 - type: entity
   parent: N14HealingPowder
