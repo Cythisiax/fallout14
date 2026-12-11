@@ -62,7 +62,8 @@ public sealed partial class FactionWarWindow : FancyWindow
         Tabs.SetTabTitle(DeclareTab, Loc.GetString("faction-war-tab-declare"));
         Tabs.SetTabTitle(MyRequestsTab, Loc.GetString("faction-war-tab-mine"));
 
-        RaidNoticeLabel.FontColorOverride = WarnColor;
+        // #Cythisiax Changed - it's a wrapping label now, so the colour goes in with the text
+        RaidNoticeLabel.SetMessage(FormattedMessage.FromUnformatted(Loc.GetString("faction-war-raid-notice")), WarnColor);
 
         RulesLabel.SetMessage(FormattedMessage.FromMarkupPermissive(Loc.GetString("faction-war-rules")));
 
@@ -410,7 +411,11 @@ public sealed partial class FactionWarWindow : FancyWindow
         foreach (var target in source)
         {
             _targetItems.Add(target);
-            TargetSelector.AddItem(target.DisplayName, _targetItems.Count - 1);
+            // #Cythisiax Changed - mark factions you can't raid yet right in the list
+            TargetSelector.AddItem(string.IsNullOrEmpty(target.BlockedReason)
+                ? Loc.GetString("faction-war-target-ready", ("name", target.DisplayName))
+                : Loc.GetString("faction-war-target-not-ready", ("name", target.DisplayName)),
+                _targetItems.Count - 1);
         }
 
         TargetSelector.SelectId(-1);
@@ -452,6 +457,11 @@ public sealed partial class FactionWarWindow : FancyWindow
             preview = Loc.GetString("faction-war-preview-no-targets");
         else if (target == null)
             preview = Loc.GetString("faction-war-preview-pick-target");
+        // #Cythisiax Added - say what is missing before they bother writing a reason
+        else if (!string.IsNullOrEmpty(target.BlockedReason))
+            preview = Loc.GetString("faction-war-preview-blocked",
+                ("target", FormattedMessage.EscapeText(target.DisplayName)),
+                ("reason", FormattedMessage.EscapeText(target.BlockedReason)));
         else if (!reasonOk)
             preview = Loc.GetString("faction-war-preview-need-reason",
                 ("target", FormattedMessage.EscapeText(target.DisplayName)), ("min", MinReasonWords));
@@ -461,7 +471,8 @@ public sealed partial class FactionWarWindow : FancyWindow
                 ("reason", FormattedMessage.EscapeText(reason)));
 
         DeclarePreviewLabel.SetMessage(FormattedMessage.FromMarkupPermissive(preview));
-        DeclareWarButton.Disabled = !editable || target == null || !reasonOk;
+        DeclareWarButton.Disabled = !editable || target == null || !reasonOk
+            || !string.IsNullOrEmpty(target.BlockedReason); // #Cythisiax Changed - can't declare on a faction that isn't ready
     }
 
     private void OnDeclarePressed()

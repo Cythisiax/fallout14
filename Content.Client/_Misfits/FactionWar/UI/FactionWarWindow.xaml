@@ -17,9 +17,9 @@
             <Button Name="RefreshButton" Text="{Loc 'faction-war-refresh'}" MinWidth="90" VerticalAlignment="Center" />
         </BoxContainer>
 
-        <!-- War never authorises a raid on its own -->
+        <!-- #Cythisiax Changed - one line on what a faction raid needs. Wraps so the longer text stays inside the window -->
         <PanelContainer StyleClasses="BackgroundDark">
-            <Label Name="RaidNoticeLabel" Text="{Loc 'faction-war-raid-notice'}" Margin="6 4" />
+            <RichTextLabel Name="RaidNoticeLabel" Margin="6 4" HorizontalExpand="True" />
         </PanelContainer>
 
         <!-- Incoming ceasefire: shown above the tabs so it can't be missed -->

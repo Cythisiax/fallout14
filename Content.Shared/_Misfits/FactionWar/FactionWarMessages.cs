@@ -176,6 +176,9 @@ public sealed class WarTargetInfo
     public WarTargetKind Kind;
     public string Id = string.Empty;
     public string DisplayName = string.Empty;
+
+    // #Cythisiax Added - why this faction can't be raided yet, empty when it can. Groups never have one
+    public string? BlockedReason;
 }
 
 /// <summary>
