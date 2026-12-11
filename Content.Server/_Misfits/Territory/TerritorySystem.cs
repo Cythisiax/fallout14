@@ -863,6 +863,20 @@ public sealed partial class TerritorySystem : EntitySystem // #Cythisiax Changed
         return null;
     }
 
+    /// <summary>
+    /// #Cythisiax Added - the name of the map area this thing is standing in, or null when it's outside every area.
+    /// Market terminals and couriers use it for place names.
+    /// </summary>
+    public string? GetRegionName(EntityUid uid)
+    {
+        var xform = Transform(uid);
+        if (!TryGetConfig(xform.MapID, out var config))
+            return null;
+
+        var index = FindRegion(config, _transform.GetMapCoordinates(uid, xform).Position);
+        return index < 0 ? null : config.Regions[index].Name;
+    }
+
     private bool TryGetConfig(MapId mapId, [NotNullWhen(true)] out WastelandMapConfigPrototype? config)
     {
         config = null;

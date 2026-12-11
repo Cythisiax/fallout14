@@ -1,0 +1,63 @@
+# #Cythisiax Added - sealed parcel for market items bought in one town and listed in another.
+# MarketSystem fills it and adds the parcel data, so there's no server only component in here.
+# It only opens at the terminal it's addressed to. Break it and the item falls out.
+
+- type: entity
+  parent: BaseItem
+  id: MarketParcel
+  name: market parcel
+  description: A sealed caravan parcel. Hand it in at the terminal on the label.
+  components:
+  - type: Item
+    size: Large
+  - type: Sprite
+    scale: 0.8, 0.8
+    sprite: Objects/Specific/Mail/mail_large.rsi
+    layers:
+    - state: icon
+    - state: locked
+  - type: ContainerContainer
+    containers:
+      parcel: !type:ContainerSlot
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+# #Cythisiax Added - a parcel a player wraps with /courier. CourierSystem sizes it to match what's inside.
+- type: entity
+  parent: BaseItem
+  id: CourierParcel
+  name: parcel
+  description: Something wrapped up tight for a courier to carry.
+  components:
+  - type: Item
+    size: Small
+  - type: Sprite
+    scale: 0.7, 0.7
+    sprite: Objects/Specific/Mail/mail.rsi
+    layers:
+    - state: icon
+    - state: postmark
+    - state: locked
+  - type: ContainerContainer
+    containers:
+      parcel: !type:ContainerSlot
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
