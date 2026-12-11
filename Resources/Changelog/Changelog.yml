@@ -13741,3 +13741,27 @@ Entries:
   id: 6624
   time: '2026-12-11T01:11:17.0000000+00:00'
   url: https://github.com/fallout14/fallout14/pull/42
+- author: Cythisiax
+  changes:
+    - type: Tweak
+      message: >-
+        Held territory banners can no longer be broken. Another faction keeps 3
+        people in the circle for 3 minutes to tear one down, and the faction
+        that captured it gets a notification of claim wehn it completes
+    - type: Tweak
+      message: >-
+        Drugs are no longer handed out by NCR, the Enclave, the Vault or the wl
+        wagon. The 80s and Khans start with stock to sell & their loadouts
+    - type: Tweak
+      message: Removed Psycho from NCR trooper loadouts.
+    - type: Tweak
+      message: The casualty tracker no longer shows areas or place names.
+    - type: Tweak
+      message: Market update
+    - type: Add
+      message: >-
+        Map legend with switches to show or hide regions, territories and POIs
+        as is eyesore. 
+  id: 6625
+  time: '2026-12-11T03:28:56.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/54
