@@ -321,24 +321,11 @@ public sealed partial class TerritorySystem : EntitySystem // #Cythisiax Changed
     /// True when this faction may press /raid on the target. The base region must be Contested by the
     /// attacker right now and the attacker must still own a region that touches that base.
     /// </summary>
+    // #Cythisiax Changed - same rule as before, it just goes through RaidBlockReason now so Rangers count as NCR
+    // and the panel and the final check can never disagree
     public bool CanRaid(string attacker, string defender)
     {
-        if (attacker == defender)
-            return false;
-
-        foreach (var ((map, index), region) in _regions)
-        {
-            if (!IsBase(map, index) || region.Owner != defender || region.State != TerritoryState.Contested)
-                continue;
-
-            if (region.Claimant != attacker)
-                continue;
-
-            if (OwnsBorderingRegion(attacker, map, index))
-                return true;
-        }
-
-        return false;
+        return RaidBlockReason(attacker, defender) == null;
     }
 
     // ---------------------------------------------------------------- scan

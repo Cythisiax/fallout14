@@ -43,6 +43,14 @@ territory-radio-free-started = [Territory] We are tearing down the {$owner} bann
 territory-radio-free-stopped = [Territory] The attack on our banner at {$area} has stopped.
 territory-radio-free-lost = [Territory] {$faction} tore down our banner at {$area}. The area is free.
 territory-radio-free-done = [Territory] We tore down the {$owner} banner at {$area}. The area is free.
+# #Cythisiax Added - short reasons the /raid panel shows when a faction can't be raided yet
+territory-raid-same = You can't raid your own faction.
+territory-raid-you-hold-nothing = Your faction can't hold ground, so it can't raid factions. You can still raid groups.
+territory-raid-they-hold-nothing = {$faction} has no base to raid.
+territory-raid-no-base = {$faction} has no base yet.
+territory-raid-need-border = Take an area touching {$area} first, connected back to your own ground.
+territory-raid-other-pressing = {$other} is already pressing {$area}. Wait for them to pull out.
+territory-raid-need-people = Get {$needed} of your people standing inside {$area}. It turns grey on the map when you can raid, this can take up to a minute.
 scout-size-large = Large
 scout-size-medium = Medium
 scout-size-small = Small
