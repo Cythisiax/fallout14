@@ -42,19 +42,21 @@ jobs:
       run: grep -o '<Version>[^<]*' RobustToolbox/MSBuild/Robust.Engine.Version.props | cut -d'>' -f2 > stock-engine-version.txt
 
     # #Cythisiax Added - swaps in the private browser engine, the public repo's engine link never changes
-    - name: Swap in the browser engine
-      if: inputs.engine == 'browser'
-      run: rm -rf RobustToolbox
-
+    # the read only key is used only for our private repo, the public engine pieces still come over normal https
     - name: Get the browser engine
       if: inputs.engine == 'browser'
-      uses: actions/checkout@v4
-      with:
-        repository: fallout14/fallout14browser
-        ref: engine
-        path: RobustToolbox
-        submodules: recursive
-        ssh-key: ${{ secrets.BROWSER_ENGINE_KEY }}
+      env:
+        BROWSER_ENGINE_KEY: ${{ secrets.BROWSER_ENGINE_KEY }}
+      run: |
+        if [ -z "$BROWSER_ENGINE_KEY" ]; then echo "BROWSER_ENGINE_KEY repo secret is missing"; exit 1; fi
+        rm -rf RobustToolbox
+        mkdir -p ~/.ssh && printf '%s\n' "$BROWSER_ENGINE_KEY" > ~/.ssh/browser_engine && chmod 600 ~/.ssh/browser_engine
+        export GIT_SSH_COMMAND="ssh -i ~/.ssh/browser_engine -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+        git config --global url."git@github.com:fallout14/fallout14browser.git".insteadOf https://github.com/fallout14/fallout14browser.git
+        git clone --quiet --branch engine git@github.com:fallout14/fallout14browser.git RobustToolbox
+        cd RobustToolbox && git submodule update --init --recursive --quiet
+        git log -1 --format="browser engine %h %s"
+        rm -f ~/.ssh/browser_engine
 
     # #Cythisiax Added - hub launchers download the engine by version, so a different version would lock every hub player out
     - name: Make sure the browser engine has the same version
