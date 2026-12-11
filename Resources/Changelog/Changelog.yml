@@ -13785,3 +13785,14 @@ Entries:
   id: 6627
   time: '2026-12-11T07:29:01.0000000+00:00'
   url: https://github.com/fallout14/fallout14/pull/11
+- author: Breadboxyy
+  changes:
+    - type: Tweak
+      message: >-
+        NCR Heavy Trooper Lead's power armor has been turned into salvaged power
+        armor!
+    - type: Fix
+      message: Icons for the helmets of NCR SPA have been fixed!
+  id: 6628
+  time: '2026-12-11T07:29:31.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/13
