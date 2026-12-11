@@ -1,0 +1,72 @@
+<!-- #Cythisiax Added - science suite panel for the faction research bench -->
+<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:fr="clr-namespace:Content.Client._ft14.FactionResearch"
+              Orientation="Vertical"
+              HorizontalExpand="True"
+              VerticalExpand="True">
+    <PanelContainer Name="Backdrop" HorizontalExpand="True" VerticalExpand="True">
+        <BoxContainer Orientation="Vertical" Margin="10" SeparationOverride="8">
+            <!-- Title row -->
+            <BoxContainer Orientation="Vertical">
+                <Label Name="NodeTitle"/>
+                <Label Name="ItemLine"/>
+            </BoxContainer>
+
+            <!-- Step strip -->
+            <BoxContainer Orientation="Horizontal" SeparationOverride="6" HorizontalExpand="True">
+                <PanelContainer Name="Step1Panel" HorizontalExpand="True">
+                    <Label Name="Step1Label" HorizontalAlignment="Center" Margin="4"/>
+                </PanelContainer>
+                <PanelContainer Name="Step2Panel" HorizontalExpand="True">
+                    <Label Name="Step2Label" HorizontalAlignment="Center" Margin="4"/>
+                </PanelContainer>
+                <PanelContainer Name="Step3Panel" HorizontalExpand="True">
+                    <Label Name="Step3Label" HorizontalAlignment="Center" Margin="4"/>
+                </PanelContainer>
+            </BoxContainer>
+
+            <!-- Calibrate -->
+            <BoxContainer Name="CalibrateBox" Orientation="Vertical" SeparationOverride="6" Visible="False">
+                <RichTextLabel Name="CalibrateHelp"/>
+                <fr:FactionResearchWaveGraph Name="Graph" SetSize="396 120" HorizontalAlignment="Center"/>
+                <Label Name="FieldLabel"/>
+                <Slider Name="FrequencySlider" HorizontalExpand="True"/>
+                <Label Name="TensionLabel"/>
+                <Slider Name="AmplitudeSlider" HorizontalExpand="True"/>
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+                    <Label Name="HintLabel" HorizontalExpand="True"/>
+                    <Label Name="LockLabel" HorizontalAlignment="Right"/>
+                </BoxContainer>
+                <Button Name="CalibrateButton" Disabled="True" HorizontalExpand="True"/>
+            </BoxContainer>
+
+            <!-- Alloy -->
+            <BoxContainer Name="AlloyBox" Orientation="Vertical" SeparationOverride="6" Visible="False">
+                <RichTextLabel Name="AlloyHelp"/>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="6" HorizontalExpand="True">
+                    <PanelContainer Name="OddsPanel" HorizontalExpand="True">
+                        <Label Name="OddsLabel" HorizontalAlignment="Center" Margin="4"/>
+                    </PanelContainer>
+                    <PanelContainer Name="StacksPanel" HorizontalExpand="True">
+                        <Label Name="StacksLabel" HorizontalAlignment="Center" Margin="4"/>
+                    </PanelContainer>
+                    <PanelContainer Name="RollPanel" HorizontalExpand="True">
+                        <Label Name="RollLabel" HorizontalAlignment="Center" Margin="4"/>
+                    </PanelContainer>
+                </BoxContainer>
+                <Button Name="HeatButton" HorizontalExpand="True"/>
+            </BoxContainer>
+
+            <!-- Record -->
+            <BoxContainer Name="RecordBox" Orientation="Vertical" SeparationOverride="6" Visible="False">
+                <PanelContainer Name="RecordPanel" HorizontalExpand="True">
+                    <BoxContainer Orientation="Vertical" Margin="8">
+                        <Label Name="RecordHeading"/>
+                        <RichTextLabel Name="RecordText"/>
+                    </BoxContainer>
+                </PanelContainer>
+                <Button Name="BackButton" HorizontalExpand="True"/>
+            </BoxContainer>
+        </BoxContainer>
+    </PanelContainer>
+</BoxContainer>

@@ -29,6 +29,9 @@
   special:
   - !type:AddComponentSpecial
     components:
+      # #Cythisiax Added - lets this job use the Enclave research bench and steal research
+      - type: FactionResearcher
+        faction: Enclave
       - type: NpcFactionMember
         factions:
           - Enclave
