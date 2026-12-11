@@ -13776,3 +13776,12 @@ Entries:
   id: 6626
   time: '2026-12-11T07:05:09.0000000+00:00'
   url: https://github.com/fallout14/fallout14/pull/65
+- author: Davisrocket
+  changes:
+    - type: Add
+      message: >-
+        Added 139 Fallout Themed Plants, 146 Fallout Themed Plant Drops, 16
+        Fallout Themed Planters with Randomization
+  id: 6627
+  time: '2026-12-11T07:29:01.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/11
