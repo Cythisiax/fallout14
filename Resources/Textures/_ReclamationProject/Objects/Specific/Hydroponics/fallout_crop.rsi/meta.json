@@ -1,0 +1,887 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Made by Davisrocket (discord)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "aftershockcorn"
+    },
+    {
+      "name": "aftershockcornstack"
+    },
+    {
+      "name": "afterwindvine"
+    },
+    {
+      "name": "afterwindvinestack"
+    },
+    {
+      "name": "aloevera"
+    },
+    {
+      "name": "aloeverastack"
+    },
+    {
+      "name": "apple"
+    },
+    {
+      "name": "applestack"
+    },
+    {
+      "name": "ashblossom"
+    },
+    {
+      "name": "ashblossomstack"
+    },
+    {
+      "name": "ashrose"
+    },
+    {
+      "name": "ashrosestack"
+    },
+    {
+      "name": "aster"
+    },
+    {
+      "name": "asterstack"
+    },
+    {
+      "name": "banana"
+    },
+    {
+      "name": "bananastack"
+    },
+    {
+      "name": "bananayuccafruit"
+    },
+    {
+      "name": "bananayuccafruitstack"
+    },
+    {
+      "name": "barrelcactusfruit"
+    },
+    {
+      "name": "barrelcactusfruitstack"
+    },
+    {
+      "name": "blackberry"
+    },
+    {
+      "name": "blackberrystack"
+    },
+    {
+      "name": "blackbloodleaf"
+    },
+    {
+      "name": "blackbloodleafstack"
+    },
+    {
+      "name": "blastberry"
+    },
+    {
+      "name": "blastberrystack"
+    },
+    {
+      "name": "blastcap"
+    },
+    {
+      "name": "blastcapstack"
+    },
+    {
+      "name": "bleachdogwoodbark"
+    },
+    {
+      "name": "bleachdogwoodbarkstack"
+    },
+    {
+      "name": "blight"
+    },
+    {
+      "name": "blightstack"
+    },
+    {
+      "name": "bloodleaf"
+    },
+    {
+      "name": "bloodleafstack"
+    },
+    {
+      "name": "bombberries"
+    },
+    {
+      "name": "bombberriesstack"
+    },
+    {
+      "name": "boombloom"
+    },
+    {
+      "name": "boombloomstack"
+    },
+    {
+      "name": "brainfungus"
+    },
+    {
+      "name": "brainfungusstack"
+    },
+    {
+      "name": "branch"
+    },
+    {
+      "name": "branchstack"
+    }, 
+    {
+      "name": "brightblight"
+    },
+    {
+      "name": "brightblightstack"
+    },
+    {
+      "name": "brocflower"
+    },
+    {
+      "name": "brocflowerstack"
+    },
+    {
+      "name": "buffalogourd"
+    },
+    {
+      "name": "buffalogourdstack"
+    },
+    {
+      "name": "cabbage"
+    },
+    {
+      "name": "cabbagestack"
+    },
+    {
+      "name": "cacaopod"
+    },
+    {
+      "name": "cacaopodstack"
+    },
+    {
+      "name": "candykill"
+    },
+    {
+      "name": "candykillstack"
+    },
+    {
+      "name": "carnalweeper"
+    },
+    {
+      "name": "carnalweeperstack"
+    },
+    {
+      "name": "carrot"
+    },
+    {
+      "name": "carrotstack"
+    },
+    {
+      "name": "carrotflower"
+    },
+    {
+      "name": "carrotflowerstack"
+    },
+    {
+      "name": "cavefungus"
+    },
+    {
+      "name": "cavefungusstack"
+    },
+    {
+      "name": "cherries"
+    },
+    {
+      "name": "cherriesstack"
+    },
+    {
+      "name": "chilipepper"
+    },
+    {
+      "name": "chilipepperstack"
+    },
+    {
+      "name": "coconut"
+    },
+    {
+      "name": "coconutstack"
+    },
+    {
+      "name": "coffeebeans"
+    },
+    {
+      "name": "coffeebeansstack"
+    },
+    {
+      "name": "corn"
+    },
+    {
+      "name": "cornstack"
+    },
+    {
+      "name": "corpseflowerstamen"
+    },
+    {
+      "name": "corpseflowerstamenstack"
+    },
+    {
+      "name": "cotton"
+    },
+    {
+      "name": "cottonstack"
+    },
+    {
+      "name": "coyotetobaccoleaves"
+    },
+    {
+      "name": "coyotetobaccoleavesstack"
+    },
+    {
+      "name": "crackletailreed"
+    },
+    {
+      "name": "crackletailreedstack"
+    },
+    {
+      "name": "cranberries"
+    },
+    {
+      "name": "cranberriesstack"
+    },
+    {
+      "name": "crystalcup"
+    },
+    {
+      "name": "crystalcupstack"
+    },
+    {
+      "name": "daffodil"
+    },
+    {
+      "name": "daffodilstack"
+    },
+    {
+      "name": "datefruit"
+    },
+    {
+      "name": "datefruitstack"
+    },
+    {
+      "name": "daturaflower"
+    },
+    {
+      "name": "daturaflowerstack"
+    },
+    {
+      "name": "daturana"
+    },
+    {
+      "name": "daturanastack"
+    },
+    {
+      "name": "embergold"
+    },
+    {
+      "name": "embergoldstack"
+    },
+    {
+      "name": "enlightenedfungus"
+    },
+    {
+      "name": "enlightenedfungusstack"
+    },
+    {
+      "name": "experimentnrt001leaf"
+    },
+    {
+      "name": "experimentnrt001leafstack"
+    },
+    {
+      "name": "fernflower"
+    },
+    {
+      "name": "fernflowerstack"
+    },
+    {
+      "name": "feverblossom"
+    },
+    {
+      "name": "feverblossomstack"
+    },
+    {
+      "name": "firecap"
+    },
+    {
+      "name": "firecapstack"
+    },
+    {
+      "name": "firecrackerberries"
+    },
+    {
+      "name": "firecrackerberriesstack"
+    },
+    {
+      "name": "fissionfruit"
+    },
+    {
+      "name": "fissionfruitstack"
+    },
+    {
+      "name": "flashfernflower"
+    },
+    {
+      "name": "flashfernflowerstack"
+    },
+    {
+      "name": "gammadogwoodbark"
+    },
+    {
+      "name": "gammadogwoodbarkstack"
+    },
+    {
+      "name": "garlic"
+    },
+    {
+      "name": "garlicstack"
+    },
+    {
+      "name": "geigerblossom"
+    },
+    {
+      "name": "geigerblossomstack"
+    },
+    {
+      "name": "gigablossom"
+    },
+    {
+      "name": "gigablossomstack"
+    },
+    {
+      "name": "gigagrain"
+    },
+    {
+      "name": "gigagrainstack"
+    },
+    {
+      "name": "ginsengroot"
+    },
+    {
+      "name": "ginsengrootstack"
+    },
+    {
+      "name": "gloamsap"
+    },
+    {
+      "name": "gloamsapstack"
+    },
+    {
+      "name": "glorybell"
+    },
+    {
+      "name": "glorybellstack"
+    },
+    {
+      "name": "glowingfungus"
+    },
+    {
+      "name": "glowingfungusstack"
+    },
+    {
+      "name": "glowingresin"
+    },
+    {
+      "name": "glowingresinstack"
+    },
+    {
+      "name": "gourd"
+    },
+    {
+      "name": "gourdstack"
+    },
+    {
+      "name": "gourdblossom"
+    },
+    {
+      "name": "gourdblossomstack"
+    },
+    {
+      "name": "grapes"
+    },
+    {
+      "name": "grapesstack"
+    },
+    {
+      "name": "greeninvader"
+    },
+    {
+      "name": "greeninvaderstack"
+    },
+    {
+      "name": "gutshroom"
+    },
+    {
+      "name": "gutshroomstack"
+    },
+    {
+      "name": "halflifehips"
+    },
+    {
+      "name": "halflifehipsstack"
+    },
+    {
+      "name": "hempfiber"
+    },
+    {
+      "name": "hempfiberstack"
+    },
+    {
+      "name": "hollyhock"
+    },
+    {
+      "name": "hollyhockstack"
+    },
+    {
+      "name": "honeymesquitepod"
+    },
+    {
+      "name": "honeymesquitepodstack"
+    },
+    {
+      "name": "hubflower"
+    },
+    {
+      "name": "hubflowerstack"
+    },
+    {
+      "name": "irradiatedpitcherplantpod"
+    },
+    {
+      "name": "irradiatedpitcherplantpodstack"
+    },
+    {
+      "name": "irradiatedprickeye"
+    },
+    {
+      "name": "irradiatedprickeyestack"
+    },
+    {
+      "name": "irradiatedthistle"
+    },
+    {
+      "name": "irradiatedthistlestack"
+    },
+    {
+      "name": "irradiroot"
+    },
+    {
+      "name": "irradirootstack"
+    },
+    {
+      "name": "jalapenopepper"
+    },
+    {
+      "name": "jalapenopepperstack"
+    },
+    {
+      "name": "juniperberries"
+    },
+    {
+      "name": "juniperberriesstack"
+    },
+    {
+      "name": "kaleidopore"
+    },
+    {
+      "name": "kaleidoporestack"
+    },
+    {
+      "name": "kilotoncreeperberries"
+    },
+    {
+      "name": "kilotoncreeperberriesstack"
+    },
+    {
+      "name": "lemon"
+    },
+    {
+      "name": "lemonstack"
+    },
+    {
+      "name": "lime"
+    },
+    {
+      "name": "limestack"
+    },
+    {
+      "name": "lureweed"
+    },
+    {
+      "name": "lureweedstack"
+    },
+    {
+      "name": "maize"
+    },
+    {
+      "name": "maizestack"
+    },
+    {
+      "name": "marigold"
+    },
+    {
+      "name": "marigoldstack"
+    },
+    {
+      "name": "marijuanaleaf"
+    },
+    {
+      "name": "marijuanaleafstack"
+    },
+    {
+      "name": "megaslothmushroom"
+    },
+    {
+      "name": "megaslothmushroomstack"
+    },
+    {
+      "name": "megatonmelonblossom"
+    },
+    {
+      "name": "megatonmelonblossomstack"
+    },
+    {
+      "name": "melon"
+    },
+    {
+      "name": "melonstack"
+    },
+    {
+      "name": "melonblossom"
+    },
+    {
+      "name": "melonblossomstack"
+    },
+    {
+      "name": "moistradkelppod"
+    },
+    {
+      "name": "moistradkelppodstack"
+    },
+    {
+      "name": "mustardflower"
+    },
+    {
+      "name": "mustardflowerstack"
+    },
+    {
+      "name": "mutantcavefungus"
+    },
+    {
+      "name": "mutantcavefungusstack"
+    },
+    {
+      "name": "mutfruit"
+    },
+    {
+      "name": "mutfruitstack"
+    },
+    {
+      "name": "mutshootfungus"
+    },
+    {
+      "name": "mutshootfungusstack"
+    },
+    {
+      "name": "neutronpods"
+    },
+    {
+      "name": "neutronpodsstack"
+    },
+    {
+      "name": "nevadaagavefruit"
+    },
+    {
+      "name": "nevadaagavefruitstack"
+    },
+    {
+      "name": "nukaroot"
+    },
+    {
+      "name": "nukarootstack"
+    },
+    {
+      "name": "onion"
+    },
+    {
+      "name": "onionstack"
+    },
+    {
+      "name": "orange"
+    },
+    {
+      "name": "orangestack"
+    },
+    {
+      "name": "pansy"
+    },
+    {
+      "name": "pansystack"
+    },
+    {
+      "name": "pear"
+    },
+    {
+      "name": "pearstack"
+    },
+    {
+      "name": "peppercluster"
+    },
+    {
+      "name": "pepperclusterstack"
+    },
+    {
+      "name": "pineapple"
+    },
+    {
+      "name": "pineapplestack"
+    },
+    {
+      "name": "pinecone"
+    },
+    {
+      "name": "pineconestack"
+    },
+    {
+      "name": "pintobeanpod"
+    },
+    {
+      "name": "pintobeanpodstack"
+    },
+    {
+      "name": "pinyonnuts"
+    },
+    {
+      "name": "pinyonnutsstack"
+    },
+    {
+      "name": "pitcherplantpod"
+    },
+    {
+      "name": "pitcherplantpodstack"
+    },
+    {
+      "name": "potato"
+    },
+    {
+      "name": "potatostack"
+    },
+    {
+      "name": "prickeye"
+    },
+    {
+      "name": "prickeyestack"
+    },
+    {
+      "name": "pricklypearfruit"
+    },
+    {
+      "name": "pricklypearfruitstack"
+    },
+    {
+      "name": "pumpkin"
+    },
+    {
+      "name": "pumpkinstack"
+    },
+    {
+      "name": "pungafruit"
+    },
+    {
+      "name": "pungafruitstack"
+    },
+    {
+      "name": "quantumleaf"
+    },
+    {
+      "name": "quantumleafstack"
+    },
+    {
+      "name": "radberry"
+    },
+    {
+      "name": "radberrystack"
+    },
+    {
+      "name": "radlily"
+    },
+    {
+      "name": "radlilystack"
+    },
+    {
+      "name": "radrose"
+    },
+    {
+      "name": "radrosestack"
+    },
+    {
+      "name": "raydodendronflower"
+    },
+    {
+      "name": "raydodendronflowerstack"
+    },
+    {
+      "name": "razorgrain"
+    },
+    {
+      "name": "razorgrainstack"
+    },
+    {
+      "name": "redhotbloom"
+    },
+    {
+      "name": "redhotbloomstack"
+    },
+    {
+      "name": "rhododendronflower"
+    },
+    {
+      "name": "rhododendronflowerstack"
+    },
+    {
+      "name": "rice"
+    },
+    {
+      "name": "ricestack"
+    },
+    {
+      "name": "seaplantbranch"
+    },
+    {
+      "name": "seaplantbranchstack"
+    },
+    {
+      "name": "seesprout"
+    },
+    {
+      "name": "seesproutstack"
+    },
+    {
+      "name": "siltbeans"
+    },
+    {
+      "name": "siltbeansstack"
+    },
+    {
+      "name": "snaptailreed"
+    },
+    {
+      "name": "snaptailreedstack"
+    },
+    {
+      "name": "sootflower"
+    },
+    {
+      "name": "sootflowerstack"
+    },
+    {
+      "name": "starlace"
+    },
+    {
+      "name": "starlacestack"
+    },
+    {
+      "name": "starlightberries"
+    },
+    {
+      "name": "starlightberriesstack"
+    },
+    {
+      "name": "stranglerbloom"
+    },
+    {
+      "name": "stranglerbloomstack"
+    },
+    {
+      "name": "stranglerpod"
+    },
+    {
+      "name": "stranglerpodstack"
+    },
+    {
+      "name": "sugarcanestalk"
+    },
+    {
+      "name": "sugarcanestalkstack"
+    },
+    {
+      "name": "tarberries"
+    },
+    {
+      "name": "tarberriesstack"
+    },
+    {
+      "name": "tato"
+    },
+    {
+      "name": "tatostack"
+    },
+    {
+      "name": "tatoflower"
+    },
+    {
+      "name": "tatoflowerstack"
+    },
+    {
+      "name": "tealeaves"
+    },
+    {
+      "name": "tealeavesstack"
+    },
+    {
+      "name": "thistle"
+    },
+    {
+      "name": "thistlestack"
+    },
+    {
+      "name": "tomato"
+    },
+    {
+      "name": "tomatostack"
+    },
+    {
+      "name": "toxicsootflower"
+    },
+    {
+      "name": "toxicsootflowerstack"
+    },
+    {
+      "name": "unityrose"
+    },
+    {
+      "name": "unityrosestack"
+    },
+    {
+      "name": "wheat"
+    },
+    {
+      "name": "wheatstack"
+    },
+    {
+      "name": "whitehorsenettleberries"
+    },
+    {
+      "name": "whitehorsenettleberriesstack"
+    },
+    {
+      "name": "xanderroot"
+    },
+    {
+      "name": "xanderrootstack"
+    }
+  ]
+}

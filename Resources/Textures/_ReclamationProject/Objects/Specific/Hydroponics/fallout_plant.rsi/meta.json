@@ -1,0 +1,1262 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Made by Davisrocket (discord)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "aftershockstalk"
+    },
+    {
+      "name": "aftershockstalkcluster"
+    },
+    {
+      "name": "aftershockstalktall"
+    },
+    {
+      "name": "afterwindvine"
+    },
+    {
+      "name": "afterwindvinecluster"
+    },
+    {
+      "name": "afterwindvinetall"
+    },
+    {
+      "name": "agaveplant"
+    },
+    {
+      "name": "agaveplantcluster"
+    },
+    {
+      "name": "agaveplanttall"
+    },
+    {
+      "name": "aloevera"
+    },
+    {
+      "name": "aloeveracluster"
+    },
+    {
+      "name": "aloeveratall"
+    },
+    {
+      "name": "anglerplant"
+    },
+    {
+      "name": "anglerplantcluster"
+    },
+    {
+      "name": "anglerplanttall"
+    },
+    {
+      "name": "appletree"
+    },
+    {
+      "name": "appletreecluster"
+    },
+    {
+      "name": "appletreetall"
+    },
+    {
+      "name": "ashblossom"
+    },
+    {
+      "name": "ashblossomcluster"
+    },
+    {
+      "name": "ashblossomtall"
+    },
+    {
+      "name": "ashrose"
+    },
+    {
+      "name": "ashrosecluster"
+    },
+    {
+      "name": "ashrosetall"
+    },
+    {
+      "name": "aster"
+    },
+    {
+      "name": "astercluster"
+    },
+    {
+      "name": "astertall"
+    },
+    {
+      "name": "bananayucca"
+    },
+    {
+      "name": "bananayuccacluster"
+    },
+    {
+      "name": "bananayuccatall"
+    },
+    {
+      "name": "barrelcactus"
+    },
+    {
+      "name": "barrelcactuscluster"
+    },
+    {
+      "name": "barrelcactustall"
+    },
+    {
+      "name": "blackberrybush"
+    },
+    {
+      "name": "blackberrybushcluster"
+    },
+    {
+      "name": "blackberrybushtall"
+    },
+    {
+      "name": "blackbloodleaf"
+    },
+    {
+      "name": "blackbloodleafcluster"
+    },
+    {
+      "name": "blackbloodleaftall"
+    },
+    {
+      "name": "blackpepperplant"
+    },
+    {
+      "name": "blackpepperplantcluster"
+    },
+    {
+      "name": "blackpepperplanttall"
+    },
+    {
+      "name": "blastberry"
+    },
+    {
+      "name": "blastberrycluster"
+    },
+    {
+      "name": "blastberrytall"
+    },
+    {
+      "name": "blastcap"
+    },
+    {
+      "name": "blastcapcluster"
+    },
+    {
+      "name": "blastcaptall"
+    },
+    {
+      "name": "bleachdogwood"
+    },
+    {
+      "name": "bleachdogwoodcluster"
+    },
+    {
+      "name": "bleachdogwoodtall"
+    },
+    {
+      "name": "blight"
+    },
+    {
+      "name": "blightcluster"
+    },
+    {
+      "name": "blighttall"
+    },
+    {
+      "name": "bloodleaf"
+    },
+    {
+      "name": "bloodleafcluster"
+    },
+    {
+      "name": "bloodleaftall"
+    },
+    {
+      "name": "bombberry"
+    },
+    {
+      "name": "bombberrycluster"
+    },
+    {
+      "name": "bombberrytall"
+    },
+    {
+      "name": "boombloom"
+    },
+    {
+      "name": "boombloomcluster"
+    },
+    {
+      "name": "boombloomtall"
+    },
+    {
+      "name": "brainfungus"
+    },
+    {
+      "name": "brainfunguscluster"
+    },
+    {
+      "name": "brainfungustall"
+    },
+    {
+      "name": "brightblight"
+    },
+    {
+      "name": "brightblightcluster"
+    },
+    {
+      "name": "brightblighttall"
+    },
+    {
+      "name": "brocflower"
+    },
+    {
+      "name": "brocflowercluster"
+    },
+    {
+      "name": "brocflowertall"
+    },
+    {
+      "name": "buffalogourd"
+    },
+    {
+      "name": "buffalogourdcluster"
+    },
+    {
+      "name": "buffalogourdtall"
+    },
+    {
+      "name": "cabbage"
+    },
+    {
+      "name": "cabbagecluster"
+    },
+    {
+      "name": "cabbagetall"
+    },
+    {
+      "name": "candykill"
+    },
+    {
+      "name": "candykillcluster"
+    },
+    {
+      "name": "candykilltall"
+    },
+    {
+      "name": "carnalweeper"
+    },
+    {
+      "name": "carnalweepercluster"
+    },
+    {
+      "name": "carnalweepertall"
+    },
+    {
+      "name": "carrotflower"
+    },
+    {
+      "name": "carrotflowercluster"
+    },
+    {
+      "name": "carrotflowertall"
+    },
+    {
+      "name": "cavefungus"
+    },
+    {
+      "name": "cavefunguscluster"
+    },
+    {
+      "name": "cavefungustall"
+    },
+    {
+      "name": "cherrytree"
+    },
+    {
+      "name": "cherrytreecluster"
+    },
+    {
+      "name": "cherrytreetall"
+    },
+    {
+      "name": "chilipepperplant"
+    },
+    {
+      "name": "chilipepperplantcluster"
+    },
+    {
+      "name": "chilipepperplanttall"
+    },
+    {
+      "name": "cocoatree"
+    },
+    {
+      "name": "cocoatreecluster"
+    },
+    {
+      "name": "cocoatreetall"
+    },
+    {
+      "name": "coconutpalmtree"
+    },
+    {
+      "name": "coconutpalmtreecluster"
+    },
+    {
+      "name": "coconutpalmtreetall"
+    },
+    {
+      "name": "coffeeplant"
+    },
+    {
+      "name": "coffeeplantcluster"
+    },
+    {
+      "name": "coffeeplanttall"
+    },
+    {
+      "name": "cornstalk"
+    },
+    {
+      "name": "cornstalkcluster"
+    },
+    {
+      "name": "cornstalktall"
+    },
+    {
+      "name": "corpseflower"
+    },
+    {
+      "name": "corpseflowercluster"
+    },
+    {
+      "name": "corpseflowertall"
+    },
+    {
+      "name": "cottonplant"
+    },
+    {
+      "name": "cottonplantcluster"
+    },
+    {
+      "name": "cottonplanttall"
+    },
+    {
+      "name": "coyotetobaccoplant"
+    },
+    {
+      "name": "coyotetobaccoplantcluster"
+    },
+    {
+      "name": "coyotetobaccoplanttall"
+    },
+    {
+      "name": "crackletailplant"
+    },
+    {
+      "name": "crackletailplantcluster"
+    },
+    {
+      "name": "crackletailplanttall"
+    },
+    {
+      "name": "cranberry"
+    },
+    {
+      "name": "cranberrycluster"
+    },
+    {
+      "name": "cranberrytall"
+    },
+    {
+      "name": "crystalcup"
+    },
+    {
+      "name": "crystalcupcluster"
+    },
+    {
+      "name": "crystalcuptall"
+    },
+    {
+      "name": "daffodil"
+    },
+    {
+      "name": "daffodilcluster"
+    },
+    {
+      "name": "daffodiltall"
+    },
+    {
+      "name": "datepalmtree"
+    },
+    {
+      "name": "datepalmtreecluster"
+    },
+    {
+      "name": "datepalmtreetall"
+    },
+    {
+      "name": "datura"
+    },
+    {
+      "name": "daturacluster"
+    },
+    {
+      "name": "daturatall"
+    },
+    {
+      "name": "deadtree"
+    },
+    {
+      "name": "deadtreecluster"
+    },
+    {
+      "name": "deadtreetall"
+    },
+    {
+      "name": "embergold"
+    },
+    {
+      "name": "embergoldcluster"
+    },
+    {
+      "name": "embergoldtall"
+    },
+    {
+      "name": "enlightenedfungus"
+    },
+    {
+      "name": "enlightenedfunguscluster"
+    },
+    {
+      "name": "enlightenedfungustall"
+    },
+    {
+      "name": "experimentnrt001"
+    },
+    {
+      "name": "experimentnrt001cluster"
+    },
+    {
+      "name": "experimentnrt001tall"
+    },
+    {
+      "name": "fern"
+    },
+    {
+      "name": "ferncluster"
+    },
+    {
+      "name": "ferntall"
+    },
+    {
+      "name": "feverblossom"
+    },
+    {
+      "name": "feverblossomcluster"
+    },
+    {
+      "name": "feverblossomtall"
+    },
+    {
+      "name": "firecap"
+    },
+    {
+      "name": "firecapcluster"
+    },
+    {
+      "name": "firecaptall"
+    },
+    {
+      "name": "firecrackerberry"
+    },
+    {
+      "name": "firecrackerberrycluster"
+    },
+    {
+      "name": "firecrackerberrytall"
+    },
+    {
+      "name": "fissionfruit"
+    },
+    {
+      "name": "fissionfruitcluster"
+    },
+    {
+      "name": "fissionfruittall"
+    },
+    {
+      "name": "flashfern"
+    },
+    {
+      "name": "flashferncluster"
+    },
+    {
+      "name": "flashferntall"
+    },
+    {
+      "name": "gammadogwoodtree"
+    },
+    {
+      "name": "gammadogwoodtreecluster"
+    },
+    {
+      "name": "gammadogwoodtreetall"
+    },
+    {
+      "name": "garlicplant"
+    },
+    {
+      "name": "garlicplantcluster"
+    },
+    {
+      "name": "garlicplanttall"
+    },
+    {
+      "name": "geigerblossom"
+    },
+    {
+      "name": "geigerblossomcluster"
+    },
+    {
+      "name": "geigerblossomtall"
+    },
+    {
+      "name": "giantpitcherplant"
+    },
+    {
+      "name": "giantpitcherplantcluster"
+    },
+    {
+      "name": "giantpitcherplanttall"
+    },
+    {
+      "name": "gigablossom"
+    },
+    {
+      "name": "gigablossomcluster"
+    },
+    {
+      "name": "gigablossomtall"
+    },
+    {
+      "name": "gigagrain"
+    },
+    {
+      "name": "gigagraincluster"
+    },
+    {
+      "name": "gigagraintall"
+    },
+    {
+      "name": "ginseng"
+    },
+    {
+      "name": "ginsengcluster"
+    },
+    {
+      "name": "ginsengtall"
+    },
+    {
+      "name": "gloamsaptree"
+    },
+    {
+      "name": "gloamsaptreecluster"
+    },
+    {
+      "name": "gloamsaptreetall"
+    },
+    {
+      "name": "glorybell"
+    },
+    {
+      "name": "glorybellcluster"
+    },
+    {
+      "name": "glorybelltall"
+    },
+    {
+      "name": "glowingfungus"
+    },
+    {
+      "name": "glowingfunguscluster"
+    },
+    {
+      "name": "glowingfungustall"
+    },
+    {
+      "name": "glowingresintree"
+    },
+    {
+      "name": "glowingresintreecluster"
+    },
+    {
+      "name": "glowingresintreetall"
+    },
+    {
+      "name": "goldfingerbananatree"
+    },
+    {
+      "name": "goldfingerbananatreecluster"
+    },
+    {
+      "name": "goldfingerbananatreetall"
+    },
+    {
+      "name": "gourdvine"
+    },
+    {
+      "name": "gourdvinecluster"
+    },
+    {
+      "name": "gourdvinetall"
+    },
+    {
+      "name": "grapevine"
+    },
+    {
+      "name": "grapevinecluster"
+    },
+    {
+      "name": "grapevinetall"
+    },
+    {
+      "name": "greeninvader"
+    },
+    {
+      "name": "greeninvadercluster"
+    },
+    {
+      "name": "greeninvadertall"
+    },
+    {
+      "name": "gutshroom"
+    },
+    {
+      "name": "gutshroomcluster"
+    },
+    {
+      "name": "gutshroomtall"
+    },
+    {
+      "name": "halflifehips"
+    },
+    {
+      "name": "halflifehipscluster"
+    },
+    {
+      "name": "halflifehipstall"
+    },
+    {
+      "name": "hollyhock"
+    },
+    {
+      "name": "hollyhockcluster"
+    },
+    {
+      "name": "hollyhocktall"
+    },
+    {
+      "name": "honeymesquitetree"
+    },
+    {
+      "name": "honeymesquitetreecluster"
+    },
+    {
+      "name": "honeymesquitetreetall"
+    },
+    {
+      "name": "hubflower"
+    },
+    {
+      "name": "hubflowercluster"
+    },
+    {
+      "name": "hubflowertall"
+    },
+    {
+      "name": "irradiatedpitcherplant"
+    },
+    {
+      "name": "irradiatedpitcherplantcluster"
+    },
+    {
+      "name": "irradiatedpitcherplanttall"
+    },
+    {
+      "name": "irradiatedprickeyeplant"
+    },
+    {
+      "name": "irradiatedprickeyeplantcluster"
+    },
+    {
+      "name": "irradiatedprickeyeplanttall"
+    },
+    {
+      "name": "irradiatedthistle"
+    },
+    {
+      "name": "irradiatedthistlecluster"
+    },
+    {
+      "name": "irradiatedthistletall"
+    },
+    {
+      "name": "irradiroot"
+    },
+    {
+      "name": "irradirootcluster"
+    },
+    {
+      "name": "irradiroottall"
+    },
+    {
+      "name": "jalapenoplant"
+    },
+    {
+      "name": "jalapenoplantcluster"
+    },
+    {
+      "name": "jalapenoplanttall"
+    },
+    {
+      "name": "junipertree"
+    },
+    {
+      "name": "junipertreecluster"
+    },
+    {
+      "name": "junipertreetall"
+    },
+    {
+      "name": "kaleidopore"
+    },
+    {
+      "name": "kaleidoporecluster"
+    },
+    {
+      "name": "kaleidoporetall"
+    },
+    {
+      "name": "kilotoncreeper"
+    },
+    {
+      "name": "kilotoncreepercluster"
+    },
+    {
+      "name": "kilotoncreepertall"
+    },
+    {
+      "name": "lemontree"
+    },
+    {
+      "name": "lemontreecluster"
+    },
+    {
+      "name": "lemontreetall"
+    },
+    {
+      "name": "limetree"
+    },
+    {
+      "name": "limetreecluster"
+    },
+    {
+      "name": "limetreetall"
+    },
+    {
+      "name": "maizestalk"
+    },
+    {
+      "name": "maizestalkcluster"
+    },
+    {
+      "name": "maizestalktall"
+    },
+    {
+      "name": "marigold"
+    },
+    {
+      "name": "marigoldcluster"
+    },
+    {
+      "name": "marigoldtall"
+    },
+    {
+      "name": "marijuanaplant"
+    },
+    {
+      "name": "marijuanaplantcluster"
+    },
+    {
+      "name": "marijuanaplanttall"
+    },
+    {
+      "name": "megaslothmushroom"
+    },
+    {
+      "name": "megaslothmushroomcluster"
+    },
+    {
+      "name": "megaslothmushroomtall"
+    },
+    {
+      "name": "megatonblossom"
+    },
+    {
+      "name": "megatonblossomcluster"
+    },
+    {
+      "name": "megatonblossomtall"
+    },
+    {
+      "name": "melon"
+    },
+    {
+      "name": "meloncluster"
+    },
+    {
+      "name": "melontall"
+    },
+    {
+      "name": "moistradkelp"
+    },
+    {
+      "name": "moistradkelpcluster"
+    },
+    {
+      "name": "moistradkelptall"
+    },
+    {
+      "name": "mustardplant"
+    },
+    {
+      "name": "mustardplantcluster"
+    },
+    {
+      "name": "mustardplanttall"
+    },
+    {
+      "name": "mutantcavefungus"
+    },
+    {
+      "name": "mutantcavefunguscluster"
+    },
+    {
+      "name": "mutantcavefungustall"
+    },
+    {
+      "name": "mutfruit"
+    },
+    {
+      "name": "mutfruitcluster"
+    },
+    {
+      "name": "mutfruittall"
+    },
+    {
+      "name": "mutshootfungus"
+    },
+    {
+      "name": "mutshootfunguscluster"
+    },
+    {
+      "name": "mutshootfungustall"
+    },
+    {
+      "name": "neutronpod"
+    },
+    {
+      "name": "neutronpodcluster"
+    },
+    {
+      "name": "neutronpodtall"
+    },
+    {
+      "name": "nukarootplant"
+    },
+    {
+      "name": "nukarootplantcluster"
+    },
+    {
+      "name": "nukarootplanttall"
+    },
+    {
+      "name": "onionplant"
+    },
+    {
+      "name": "onionplantcluster"
+    },
+    {
+      "name": "onionplanttall"
+    },
+    {
+      "name": "orangetree"
+    },
+    {
+      "name": "orangetreecluster"
+    },
+    {
+      "name": "orangetreetall"
+    },
+    {
+      "name": "pansy"
+    },
+    {
+      "name": "pansycluster"
+    },
+    {
+      "name": "pansytall"
+    },
+    {
+      "name": "peartree"
+    },
+    {
+      "name": "peartreecluster"
+    },
+    {
+      "name": "peartreetall"
+    },
+    {
+      "name": "pineappleplant"
+    },
+    {
+      "name": "pineappleplantcluster"
+    },
+    {
+      "name": "pineappleplanttall"
+    },
+    {
+      "name": "pinesapling"
+    },
+    {
+      "name": "pinesaplingcluster"
+    },
+    {
+      "name": "pinesaplingtall"
+    },
+    {
+      "name": "pintobeanplant"
+    },
+    {
+      "name": "pintobeanplantcluster"
+    },
+    {
+      "name": "pintobeanplanttall"
+    },
+    {
+      "name": "pinyonpine"
+    },
+    {
+      "name": "pinyonpinecluster"
+    },
+    {
+      "name": "pinyonpinetall"
+    },
+    {
+      "name": "potatoplant"
+    },
+    {
+      "name": "potatoplantcluster"
+    },
+    {
+      "name": "potatoplanttall"
+    },
+    {
+      "name": "prickeyeplant"
+    },
+    {
+      "name": "prickeyeplantcluster"
+    },
+    {
+      "name": "prickeyeplanttall"
+    },
+    {
+      "name": "pricklypearcactus"
+    },
+    {
+      "name": "pricklypearcactuscluster"
+    },
+    {
+      "name": "pricklypearcactustall"
+    },
+    {
+      "name": "pumpkin"
+    },
+    {
+      "name": "pumpkincluster"
+    },
+    {
+      "name": "pumpkintall"
+    },
+    {
+      "name": "pungafruit"
+    },
+    {
+      "name": "pungafruitcluster"
+    },
+    {
+      "name": "pungafruittall"
+    },
+    {
+      "name": "quantumleaf"
+    },
+    {
+      "name": "quantumleafcluster"
+    },
+    {
+      "name": "quantumleaftall"
+    },
+    {
+      "name": "radberry"
+    },
+    {
+      "name": "radberrycluster"
+    },
+    {
+      "name": "radberrytall"
+    },
+    {
+      "name": "radlily"
+    },
+    {
+      "name": "radlilycluster"
+    },
+    {
+      "name": "radlilytall"
+    },
+    {
+      "name": "radrose"
+    },
+    {
+      "name": "radrosecluster"
+    },
+    {
+      "name": "radrosetall"
+    },
+    {
+      "name": "raydodendron"
+    },
+    {
+      "name": "raydodendroncluster"
+    },
+    {
+      "name": "raydodendrontall"
+    },
+    {
+      "name": "razorgrain"
+    },
+    {
+      "name": "razorgraincluster"
+    },
+    {
+      "name": "razorgraintall"
+    },
+    {
+      "name": "redhotbloom"
+    },
+    {
+      "name": "redhotbloomcluster"
+    },
+    {
+      "name": "redhotbloomtall"
+    },
+    {
+      "name": "rhododendron"
+    },
+    {
+      "name": "rhododendroncluster"
+    },
+    {
+      "name": "rhododendrontall"
+    },
+    {
+      "name": "riceplant"
+    },
+    {
+      "name": "riceplantcluster"
+    },
+    {
+      "name": "riceplanttall"
+    },
+    {
+      "name": "seaplant"
+    },
+    {
+      "name": "seaplantcluster"
+    },
+    {
+      "name": "seaplanttall"
+    },
+    {
+      "name": "seesprout"
+    },
+    {
+      "name": "seesproutcluster"
+    },
+    {
+      "name": "seesprouttall"
+    },
+    {
+      "name": "siltbeanplant"
+    },
+    {
+      "name": "siltbeanplantcluster"
+    },
+    {
+      "name": "siltbeanplanttall"
+    },
+    {
+      "name": "snaptailplant"
+    },
+    {
+      "name": "snaptailplantcluster"
+    },
+    {
+      "name": "snaptailplanttall"
+    },
+    {
+      "name": "sootflower"
+    },
+    {
+      "name": "sootflowercluster"
+    },
+    {
+      "name": "sootflowertall"
+    },
+    {
+      "name": "starlace"
+    },
+    {
+      "name": "starlacecluster"
+    },
+    {
+      "name": "starlacetall"
+    },
+    {
+      "name": "starlightcreeper"
+    },
+    {
+      "name": "starlightcreepercluster"
+    },
+    {
+      "name": "starlightcreepertall"
+    },
+    {
+      "name": "stranglerplant"
+    },
+    {
+      "name": "stranglerplantcluster"
+    },
+    {
+      "name": "stranglerplanttall"
+    },
+    {
+      "name": "sugarcane"
+    },
+    {
+      "name": "sugarcanecluster"
+    },
+    {
+      "name": "sugarcanetall"
+    },
+    {
+      "name": "tarberry"
+    },
+    {
+      "name": "tarberrycluster"
+    },
+    {
+      "name": "tarberrytall"
+    },
+    {
+      "name": "tato"
+    },
+    {
+      "name": "tatocluster"
+    },
+    {
+      "name": "tatotall"
+    },
+    {
+      "name": "teaplant"
+    },
+    {
+      "name": "teaplantcluster"
+    },
+    {
+      "name": "teaplanttall"
+    },
+    {
+      "name": "thistle"
+    },
+    {
+      "name": "thistlecluster"
+    },
+    {
+      "name": "thistletall"
+    },
+    {
+      "name": "tomatoplant"
+    },
+    {
+      "name": "tomatoplantcluster"
+    },
+    {
+      "name": "tomatoplanttall"
+    },
+    {
+      "name": "toxicsootflower"
+    },
+    {
+      "name": "toxicsootflowercluster"
+    },
+    {
+      "name": "toxicsootflowertall"
+    },
+    {
+      "name": "unityrose"
+    },
+    {
+      "name": "unityrosecluster"
+    },
+    {
+      "name": "unityrosetall"
+    },
+    {
+      "name": "wheatplant"
+    },
+    {
+      "name": "wheatplantcluster"
+    },
+    {
+      "name": "wheatplanttall"
+    },
+    {
+      "name": "whitehorsenettleplant"
+    },
+    {
+      "name": "whitehorsenettleplantcluster"
+    },
+    {
+      "name": "whitehorsenettleplanttall"
+    },
+    {
+      "name": "xanderroot"
+    },
+    {
+      "name": "xanderrootcluster"
+    },
+    {
+      "name": "xanderroottall"
+    }
+  ]
+}
