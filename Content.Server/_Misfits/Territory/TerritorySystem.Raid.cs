@@ -17,7 +17,8 @@ public sealed partial class TerritorySystem
     }
 
     /// <summary>
-    /// True when the faction holds ground and has a base, so it can be raided at all.
+    /// True when the faction has a base on the map, so it can be raided at all.
+    /// #Cythisiax Changed - any faction with a home area counts, like the 80s.
     /// The Enclave and the Great Khans only get a base once their first banner goes up.
     /// </summary>
     public bool HasBase(string faction)
@@ -43,12 +44,12 @@ public sealed partial class TerritorySystem
         if (attacker == defender)
             return Loc.GetString("territory-raid-same");
 
+        // you need ground of your own touching their base, so only factions that hold ground can start one
         if (!MajorFactions.Contains(attacker))
             return Loc.GetString("territory-raid-you-hold-nothing");
 
-        if (!MajorFactions.Contains(defender))
-            return Loc.GetString("territory-raid-they-hold-nothing", ("faction", FactionName(defender)));
-
+        // #Cythisiax Changed - any faction with a base on the map can be raided, like the 80s,
+        // not just the ones that plant banners. No base found below means they can't be raided
         string? baseName = null;
         string? otherClaimant = null;
         var borders = false;

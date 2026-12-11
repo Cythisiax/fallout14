@@ -46,7 +46,6 @@ territory-radio-free-done = [Territory] We tore down the {$owner} banner at {$ar
 # #Cythisiax Added - short reasons the /raid panel shows when a faction can't be raided yet
 territory-raid-same = You can't raid your own faction.
 territory-raid-you-hold-nothing = Your faction can't hold ground, so it can't raid factions. You can still raid groups.
-territory-raid-they-hold-nothing = {$faction} has no base to raid.
 territory-raid-no-base = {$faction} has no base yet.
 territory-raid-need-border = Take an area touching {$area} first, connected back to your own ground.
 territory-raid-other-pressing = {$other} is already pressing {$area}. Wait for them to pull out.

@@ -427,8 +427,8 @@ public sealed class FactionWarSystem : EntitySystem
                 && TerritorySystem.CanonFaction(requesterFaction) == TerritorySystem.CanonFaction(faction))
                 continue;
 
-            // #Cythisiax Added - factions that never hold ground have no base, so they can never be raided. Leave them out
-            if (!TerritorySystem.MajorFactions.Contains(TerritorySystem.CanonFaction(faction) ?? faction))
+            // #Cythisiax Changed - only list factions that have a base on the map, those are the ones that can be raided
+            if (!_territory.HasBase(faction))
                 continue;
 
             data.FactionTargets.Add(new WarTargetInfo
