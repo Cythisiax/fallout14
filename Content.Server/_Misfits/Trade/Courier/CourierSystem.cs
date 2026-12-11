@@ -2,11 +2,13 @@
 // and pays 200 caps to have carried to someone. Couriers get a yes or no offer, the sender hears when one is on
 // the way, and the job pays out when the parcel reaches the right hands.
 using System.Linq;
+using System.Numerics;
 using Content.Server._Misfits.Territory;
 using Content.Server._Misfits.Trade.Market;
 using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
 using Content.Server.EUI;
+using Content.Server.GameTicking;
 using Content.Shared._Misfits.Currency.Components;
 using Content.Shared._Misfits.Trade.Courier;
 using Content.Shared._Misfits.Trade.Market;
@@ -27,8 +29,10 @@ using Content.Shared.Verbs;
 using Robust.Server.Containers;
 using Robust.Server.Player;
 using Robust.Shared.Containers;
+using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
+using Robust.Shared.Random;
 using Robust.Shared.Utility;
 
 namespace Content.Server._Misfits.Trade.Courier;
@@ -48,6 +52,7 @@ public sealed class CourierSystem : EntitySystem
     [Dependency] private readonly SharedTransformSystem _xform = default!;
     [Dependency] private readonly TerritorySystem _territory = default!;
     [Dependency] private readonly MarketSystem _market = default!;
+    [Dependency] private readonly IRobustRandom _random = default!; // #Cythisiax Added - picks which terminal a courier starts at
 
     /// <summary>What a player pays to have their own parcel carried, all of it goes to the courier.</summary>
     public const int PersonalFee = 200;
@@ -99,6 +104,34 @@ public sealed class CourierSystem : EntitySystem
         SubscribeLocalEvent<CourierParcelComponent, EntityTerminatingEvent>(OnParcelTerminating);
         SubscribeLocalEvent<MarketCourierComponent, MobStateChangedEvent>(OnCourierMobState);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+        SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawned); // #Cythisiax Added - couriers start next to a random market terminal
+    }
+
+    /// <summary>
+    /// Couriers show up next to a random market terminal on their map, so where they start changes every time.
+    /// If there are no terminals they just stay at the normal spawn.
+    /// </summary>
+    private void OnPlayerSpawned(PlayerSpawnCompleteEvent ev)
+    {
+        if (!HasComp<MarketCourierComponent>(ev.Mob))
+            return;
+
+        var map = Transform(ev.Mob).MapID;
+        var spots = new List<EntityCoordinates>();
+        var query = EntityQueryEnumerator<MarketTerminalComponent, TransformComponent>();
+        while (query.MoveNext(out _, out _, out var xform))
+        {
+            if (xform.MapID != map || !xform.Anchored)
+                continue;
+            // one tile in front of the terminal so they aren't stuck inside the machine
+            spots.Add(xform.Coordinates.Offset(new Vector2(0, -1)));
+        }
+
+        if (spots.Count == 0)
+            return;
+
+        _xform.SetCoordinates(ev.Mob, _random.Pick(spots));
+        _xform.AttachToGridOrMap(ev.Mob);
     }
 
     private void OnRoundRestart(RoundRestartCleanupEvent ev)
