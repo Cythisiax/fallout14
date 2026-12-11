@@ -234,7 +234,8 @@
   overrideConsoleVisibility: true
   whitelisted: false
   hideWithoutWhitelist: false
-  startingGear: SyntheticGear # empty gear still triggers EquipIdCard so Followers access lands on the nav card
+  # #Cythisiax Changed - had the empty robot gear, so it never got the Followers radio key (issue 68)
+  startingGear: FollowerMrHandyGear
   accessGroups:
   - FollowersApocalypse
   - FotADoctor
@@ -383,3 +384,9 @@
 
 - type: playTimeTracker
   id: FollowerVolunteer
+
+# #Cythisiax Added - Followers Mr Handy gear, just the Followers headset so it gets the Followers radio channel
+- type: startingGear
+  id: FollowerMrHandyGear
+  equipment:
+    ears: N14ClothingHeadsetFollowersHandy

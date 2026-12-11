@@ -471,8 +471,7 @@
       edges:
         - to: LeatherTentWall
           completed:
-            - !type:SnapToGrid
-              southRotation: true
+            - !type:SnapToGrid # #Cythisiax Changed - no longer forced to face south (issue 81)
           steps:
             - material: Leather
               amount: 3
@@ -480,8 +479,7 @@
 
         - to: ClothTentWall
           completed:
-            - !type:SnapToGrid
-              southRotation: true
+            - !type:SnapToGrid # #Cythisiax Changed - no longer forced to face south (issue 81)
           conditions:
             - !type:EntityAnchored {}
           steps:
@@ -491,8 +489,7 @@
 
         - to: LeatherTentCorner
           completed:
-            - !type:SnapToGrid
-              southRotation: true
+            - !type:SnapToGrid # #Cythisiax Changed - no longer forced to face south (issue 81)
           conditions:
             - !type:EntityAnchored {}
           steps:
@@ -502,14 +499,30 @@
 
         - to: ClothTentCorner
           completed:
-            - !type:SnapToGrid
-              southRotation: true
+            - !type:SnapToGrid # #Cythisiax Changed - no longer forced to face south (issue 81)
           conditions:
             - !type:EntityAnchored {}
           steps:
             - material: Thread
               amount: 3
               doAfter: 1
+
+        # #Cythisiax Added - tent flaps (issue 81)
+        - to: LeatherTentFlap
+          completed:
+            - !type:SnapToGrid
+          steps:
+            - material: Leather
+              amount: 3
+              doAfter: 2
+
+        - to: ClothTentFlap
+          completed:
+            - !type:SnapToGrid
+          steps:
+            - material: Thread
+              amount: 4
+              doAfter: 2
 
     - node: LeatherTentWall
       entity: N14TentLeatherWall
@@ -562,4 +575,11 @@
           steps:
             - tool: Prying
               doAfter: 5
+
+    # #Cythisiax Added - tent flaps (issue 81)
+    - node: LeatherTentFlap
+      entity: N14DoorTentLeatherflap
+
+    - node: ClothTentFlap
+      entity: N14DoorTentClothflap
 

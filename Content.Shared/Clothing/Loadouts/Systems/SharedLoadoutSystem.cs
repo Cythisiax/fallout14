@@ -191,8 +191,10 @@ public sealed class SharedLoadoutSystem : EntitySystem
                     EnsureComp<PaintedComponent>(item, out var paint);
                     paint.Color = Color.FromHex(loadout.CustomColorTint);
                     paint.Enabled = true;
-                    _appearance.TryGetData(item, PaintVisuals.Painted, out bool data);
-                    _appearance.SetData(item, PaintVisuals.Painted, !data);
+                    // #Cythisiax Changed - set it on instead of flipping it. The paint system now switches it on as soon as
+                    // the painted tag is added, so flipping it here turned loadout colours back off
+                    _appearance.SetData(item, PaintVisuals.Painted, true);
+                    Dirty(item, paint);
                 }
 
                 // Equip the loadout

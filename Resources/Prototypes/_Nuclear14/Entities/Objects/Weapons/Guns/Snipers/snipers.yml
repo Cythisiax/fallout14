@@ -58,6 +58,7 @@
     whitelist:
       tags:
       - N14Cartridge308Rifle
+    proto: N14Cartridge308Rifle # #Cythisiax Fixed - had no ammo type of its own, so it used the base rifle's .30 cal and cycling turned .308 into .30 (issue 39)
   - type: StaticPrice
     price: 100
 - type: entity

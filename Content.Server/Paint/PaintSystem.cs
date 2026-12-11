@@ -37,6 +37,16 @@ public sealed class PaintSystem : SharedPaintSystem
         SubscribeLocalEvent<PaintComponent, AfterInteractEvent>(OnInteract);
         SubscribeLocalEvent<PaintComponent, PaintDoAfterEvent>(OnPaint);
         SubscribeLocalEvent<PaintComponent, GetVerbsEvent<UtilityVerb>>(OnPaintVerb);
+        SubscribeLocalEvent<PaintedComponent, ComponentStartup>(OnPaintedStartup); // #Cythisiax Added
+    }
+
+    // #Cythisiax Added - the paint colour only shows through appearance data, and that isn't saved. So painted things
+    // loaded back from a save (like a personal bunker) kept the painted tag but lost the colour, and couldn't be
+    // repainted either (issue 41). Turn the colour back on whenever a painted thing starts up
+    private void OnPaintedStartup(EntityUid uid, PaintedComponent component, ComponentStartup args)
+    {
+        EnsureComp<AppearanceComponent>(uid);
+        _appearanceSystem.SetData(uid, PaintVisuals.Painted, true);
     }
 
 
