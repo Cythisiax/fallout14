@@ -1,0 +1,14 @@
+# #Misfits Add - loadout for the neck-slot Redwood jacket
+- type: loadout
+  id: LoadoutN14ClothingNeckRangerRedwoodJacket
+  category: Roles
+  cost: 0
+  exclusive: true
+  requirements:
+    - !type:CharacterJobRequirement
+      jobs:
+        - NCRRangerStandard
+        - NCRChiefRanger
+        - NCRRangerMedic
+  items:
+    - N14ClothingNeckRangerRedwoodJacket
