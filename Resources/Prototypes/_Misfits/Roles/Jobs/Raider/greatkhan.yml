@@ -94,6 +94,10 @@
     back:
     - N14BoxPlasticFilledRaider
     - MisfitsClothingHeadRedBandana
+    # #Cythisiax Added - Khans are the chem dealers now, every one starts with some stock to sell or hand out
+    - N14Jet
+    - N14Jet
+    - N14Psycho
     belt:
     - Magazine45SubMachineGun
     - Magazine45SubMachineGun

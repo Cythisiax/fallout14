@@ -13,6 +13,7 @@
     mapTitle: Followers Casualty Registry
     worldBounds: "-220,-336,588,290" # #Cythisiax Edited - matches the trimmed and centred map picture
     tacticalFeed: Followers
+    showAreas: false # #Cythisiax Added - only bodies matter here, the area boxes and place names just cluttered it
   - type: Sprite
     sprite: _Nuclear14/Objects/Misc/clutter.rsi
     layers:

@@ -190,7 +190,7 @@
       - id: SmokeGrenade
       - id: N14BoxCardboardMREBoxCFilled
       - id: N14Stimpak
-      - id: N14Psycho
+      # #Cythisiax Removed - drugs only come from the 80s and Khans or get made in round
       - id: N14CleanGauze10
       - id: N14Flare
     sound:

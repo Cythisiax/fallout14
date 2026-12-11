@@ -30,6 +30,7 @@ public sealed partial class WastelandMapWindow : FancyWindow
     public event Action<NetEntity, WastelandMapCommunicationsChannelKind, bool>? OnCommunicationsAction;
 
     private readonly MapViewerControl _mapViewer;
+    private bool _compactHud; // #Cythisiax Added - the small HUD map has no room for the legend
     private readonly Dictionary<string, bool> _overwatchGroupExpanded = new();
     private readonly FixedEye _overwatchDefaultEye = new();
     private readonly FixedEye _overwatchFeedEye = new();
@@ -55,6 +56,14 @@ public sealed partial class WastelandMapWindow : FancyWindow
         _mapViewer.OnRemoveAnnotation += index => OnRemoveAnnotation?.Invoke(index);
         _mapViewer.OnClearAnnotations += () => OnClearAnnotations?.Invoke();
         MapContainer.AddChild(_mapViewer);
+
+        // #Cythisiax Added - legend switches, they start on whatever was picked last time
+        LegendRegions.Pressed = MapViewerControl.ShowRegions;
+        LegendTerritories.Pressed = MapViewerControl.ShowTerritories;
+        LegendPois.Pressed = MapViewerControl.ShowPois;
+        LegendRegions.OnToggled += args => MapViewerControl.ShowRegions = args.Pressed;
+        LegendTerritories.OnToggled += args => MapViewerControl.ShowTerritories = args.Pressed;
+        LegendPois.OnToggled += args => MapViewerControl.ShowPois = args.Pressed;
 
         SepOverwatch.PanelOverride = new StyleBoxFlat(Color.FromHex("#0f3d0f"));
         OverwatchCameraFallback.PanelOverride = new StyleBoxFlat(Color.FromHex("#050805"));
@@ -140,6 +149,8 @@ public sealed partial class WastelandMapWindow : FancyWindow
         MapTitle.Text = title;
         Title = title;
         ToolbarContainer.Visible = !compactHud;
+        _compactHud = compactHud; // #Cythisiax Added
+        LegendPanel.Visible = !compactHud && _mapViewer.ShowAreas;
         FooterContainer.Visible = true;
 
         if (!_hasLoadedMap || _loadedTexturePath != texturePath || _loadedBounds != worldBounds)
@@ -165,6 +176,13 @@ public sealed partial class WastelandMapWindow : FancyWindow
     public void SetRegions(WastelandMapRegionBox[] regions)
     {
         _mapViewer.SetRegions(regions);
+    }
+
+    // #Cythisiax Added - hides the area boxes and place names on maps that don't want them
+    public void SetShowAreas(bool show)
+    {
+        _mapViewer.ShowAreas = show;
+        LegendPanel.Visible = show && !_compactHud; // #Cythisiax Added - nothing to switch when the map hides areas anyway
     }
 
     public void UpdateOverwatch(OverwatchConsoleState? state, OverwatchWatchingComponent? watch, IEye? eye)

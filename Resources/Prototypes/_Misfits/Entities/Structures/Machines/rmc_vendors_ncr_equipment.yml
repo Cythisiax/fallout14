@@ -113,7 +113,7 @@
       - { id: N14CleanGauze10, category: Medical, tier: 1 }
       - { id: N14Flare, category: Utility, tier: 1 }
       - { id: N14BoxCardboardMREBoxCFilled, category: Utility, tier: 1 }
-      - { id: N14Psycho, category: Medical, tier: 1 }
+      # #Cythisiax Removed - drugs only come from the 80s and Khans or get made in round
       - { id: WarhornNCRBugle, category: Utility, tier: 1 }
       - { id: ClothingNeckPinNCRRecruit, category: Neck, tier: 1, jobs: [ NCRCadet ], requiredJob: Cadet }
     - name: Tier 1 - Engineer allocation

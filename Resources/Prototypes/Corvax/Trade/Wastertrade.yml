@@ -332,16 +332,7 @@
     price: 300
   - proto: N14MedkitCombatFilled
     price: 600
-  - proto: N14BuffoutCanisterFilled
-    price: 400
-  - proto: N14Jet
-    price: 200
-  - proto: N14Psycho
-    price: 400
-  - proto: N14Med-X
-    price: 700
-  - proto: N14Turbo
-    price: 450
+  # #Cythisiax Removed - drugs only come from the 80s and Khans or get made in round
   # Tribal and field-crafted medicine
   - proto: N14HealingPoultice
     price: 100
