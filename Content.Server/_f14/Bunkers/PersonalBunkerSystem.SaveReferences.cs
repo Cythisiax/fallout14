@@ -15,6 +15,8 @@ public sealed partial class PersonalBunkerSystem
     // bunkers whose last save didn't work. They stay loaded so nothing in them is lost
     private readonly HashSet<Room> _failedSaves = new();
 
+    [Dependency] private readonly SharedDeviceLinkSystem _deviceLinks = default!;
+
     /// <summary>
     /// Takes off every storage slot and device link that points at something this save leaves out. Call what it
     /// hands back once the save is done to put them all back
@@ -49,23 +51,23 @@ public sealed partial class PersonalBunkerSystem
 
             if (TryComp<DeviceLinkSourceComponent>(uid, out var source))
             {
-                foreach (var (sink, ports) in source.LinkedPorts.ToArray())
+                foreach (var sink in _deviceLinks.GetLinkedSinks(source))
                 {
                     if (kept.Contains(sink))
                         continue;
-                    source.LinkedPorts.Remove(sink);
-                    outputs.Add((source, sink, ports));
+                    if (_deviceLinks.DetachSinkQuietly(source, sink) is { } ports)
+                        outputs.Add((source, sink, ports));
                 }
             }
 
             if (TryComp<DeviceLinkSinkComponent>(uid, out var input))
             {
-                foreach (var linked in input.LinkedSources.ToArray())
+                foreach (var linked in _deviceLinks.GetLinkedSources(input))
                 {
                     if (kept.Contains(linked))
                         continue;
-                    input.LinkedSources.Remove(linked);
-                    inputs.Add((input, linked));
+                    if (_deviceLinks.DetachSourceQuietly(input, linked))
+                        inputs.Add((input, linked));
                 }
             }
         }
@@ -75,9 +77,9 @@ public sealed partial class PersonalBunkerSystem
             foreach (var (storage, item, spot) in slots)
                 storage.StoredItems[item] = spot;
             foreach (var (source, sink, ports) in outputs)
-                source.LinkedPorts[sink] = ports;
+                _deviceLinks.ReattachSinkQuietly(source, sink, ports);
             foreach (var (input, linked) in inputs)
-                input.LinkedSources.Add(linked);
+                _deviceLinks.ReattachSourceQuietly(input, linked);
         };
     }
 }
