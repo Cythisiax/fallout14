@@ -31,6 +31,9 @@
   special:
   - !type:AddComponentSpecial
     components:
+      # #Cythisiax Added - lets this job use the BoS research bench and steal research
+      - type: FactionResearcher
+        faction: BoS
       - type: FactionRoster # #Cythisiax Added - roster GUI: Initiate -> Squire, Scribe caste
         roster: BrotherhoodOfSteel
         action: ActionOpenFactionRosterBoS

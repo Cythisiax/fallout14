@@ -1,0 +1,74 @@
+<!-- #Cythisiax Added - window layout for the faction research bench -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
+        xmlns:controls="using:Content.Client.UserInterface.Controls"
+        xmlns:research="clr-namespace:Content.Client._ft14.FactionResearch"
+        Title="{Loc 'faction-research-window-title'}"
+        MinSize="1100 680">
+    <PanelContainer Name="RootPanel" VerticalExpand="True" HorizontalExpand="True">
+        <BoxContainer Orientation="Vertical" Margin="8">
+            <!-- Header -->
+            <PanelContainer Name="HeaderPanel" Margin="0 0 0 6">
+                <BoxContainer Orientation="Horizontal" Margin="10 6">
+                    <Label Name="TitleLabel" VerticalAlignment="Center"/>
+                    <Control HorizontalExpand="True"/>
+                    <PanelContainer Name="BadgePanel" VerticalAlignment="Center" Margin="0 0 8 0">
+                        <Label Name="BadgeLabel" Margin="8 2"/>
+                    </PanelContainer>
+                    <Button Name="EjectButton" Text="{Loc 'faction-research-window-eject'}" Visible="False"/>
+                </BoxContainer>
+            </PanelContainer>
+            <BoxContainer Orientation="Horizontal" VerticalExpand="True">
+                <!-- Left, the tree -->
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="0 0 6 0">
+                    <PanelContainer Name="TreePanel" VerticalExpand="True">
+                        <Control>
+                            <ScrollContainer HScrollEnabled="True" VScrollEnabled="True">
+                                <BoxContainer Name="TreeBox" Orientation="Vertical" Margin="10"/>
+                            </ScrollContainer>
+                            <PanelContainer Name="NoTapeOverlay" Visible="False">
+                                <BoxContainer Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <Label Name="NoTapeTitle" Text="{Loc 'faction-research-window-no-tape'}" HorizontalAlignment="Center"/>
+                                    <Label Name="NoTapeHint" Text="{Loc 'faction-research-window-no-tape-hint'}" HorizontalAlignment="Center" Margin="0 6 0 0"/>
+                                </BoxContainer>
+                            </PanelContainer>
+                        </Control>
+                    </PanelContainer>
+                    <BoxContainer Name="LegendBox" Orientation="Horizontal" Margin="4 6 0 0"/>
+                </BoxContainer>
+                <!-- Right, the suite -->
+                <PanelContainer Name="SidePanel" SetWidth="420">
+                    <BoxContainer Orientation="Vertical" Margin="12">
+                        <BoxContainer Orientation="Vertical" VerticalExpand="True">
+                            <!-- Nothing picked -->
+                            <BoxContainer Name="IdleBox" Orientation="Vertical">
+                                <Label Name="IdleTitle" Text="{Loc 'faction-research-window-idle-title'}"/>
+                                <RichTextLabel Name="IdleHint" Margin="0 6 0 0"/>
+                            </BoxContainer>
+                            <!-- Node picked, item not down -->
+                            <BoxContainer Name="InfoBox" Orientation="Vertical" Visible="False">
+                                <Label Name="InfoTier"/>
+                                <Label Name="InfoName"/>
+                                <RichTextLabel Name="InfoDesc" Margin="0 6 0 0"/>
+                                <Label Name="InfoStatus" Margin="0 8 0 0"/>
+                                <PanelContainer Name="PlaceBox" Margin="0 10 0 0" Visible="False">
+                                    <BoxContainer Orientation="Vertical" Margin="10">
+                                        <RichTextLabel Name="PlaceText"/>
+                                        <Button Name="PlaceButton" Text="{Loc 'faction-research-window-place-button'}" Margin="0 8 0 0"/>
+                                    </BoxContainer>
+                                </PanelContainer>
+                                <Button Name="InfoBackButton" Text="{Loc 'faction-research-window-back'}" Margin="0 10 0 0" HorizontalAlignment="Left"/>
+                            </BoxContainer>
+                            <!-- Item down, the suite takes over -->
+                            <research:FactionResearchSuitePanel Name="Suite" Visible="False" VerticalExpand="True"/>
+                        </BoxContainer>
+                        <RichTextLabel Name="TapeNote" Visible="False" Margin="0 8 0 0"/>
+                        <Label Name="LogTitle" Text="{Loc 'faction-research-window-log-title'}" Margin="0 10 0 4"/>
+                        <PanelContainer Name="LogPanel">
+                            <BoxContainer Name="LogBox" Orientation="Vertical" Margin="8 6" MinHeight="90"/>
+                        </PanelContainer>
+                    </BoxContainer>
+                </PanelContainer>
+            </BoxContainer>
+        </BoxContainer>
+    </PanelContainer>
+</controls:FancyWindow>
