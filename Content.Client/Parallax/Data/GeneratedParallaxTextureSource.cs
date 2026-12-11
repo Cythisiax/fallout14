@@ -46,18 +46,8 @@ public sealed partial class GeneratedParallaxTextureSource : IParallaxTextureSou
     /// </summary>
     private ResPath PreviousParallaxConfigPath => new($"/parallax_{Identifier}config_old");
 
-    private static Texture? _browserBlank; // #Cythisiax Added - shared empty background for the browser
-
     async Task<Texture> IParallaxTextureSource.GenerateTexture(CancellationToken cancel)
     {
-        // #Cythisiax Added - the browser has one thread, so making these full screen star pictures froze the game
-        // for up to a minute on phones, long enough for the server to drop the login. The browser skips them
-        if (OperatingSystem.IsBrowser())
-        {
-            // a real size empty picture, the background drawer divides by the picture size so a 1 pixel one breaks it
-            return _browserBlank ??= Texture.LoadFromImage(new Image<Rgba32>(256, 256), "BrowserBlankParallax");
-        }
-
         var parallaxConfig = GetParallaxConfig();
         if (parallaxConfig == null)
         {
