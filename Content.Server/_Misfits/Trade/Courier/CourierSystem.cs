@@ -119,9 +119,10 @@ public sealed class CourierSystem : EntitySystem
         var map = Transform(ev.Mob).MapID;
         var spots = new List<EntityCoordinates>();
         var query = EntityQueryEnumerator<MarketTerminalComponent, TransformComponent>();
-        while (query.MoveNext(out _, out _, out var xform))
+        while (query.MoveNext(out var terminal, out _, out var xform))
         {
-            if (xform.MapID != map || !xform.Anchored)
+            // any terminal on the map counts, map placed or admin placed, anchored or not
+            if (xform.MapID != map || _container.IsEntityInContainer(terminal))
                 continue;
             // one tile in front of the terminal so they aren't stuck inside the machine
             spots.Add(xform.Coordinates.Offset(new Vector2(0, -1)));
