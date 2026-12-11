@@ -13732,3 +13732,12 @@ Entries:
   id: 6623
   time: '2026-12-10T22:44:23.0000000+00:00'
   url: https://github.com/fallout14/fallout14/pull/47
+- author: johnnysmoothmaps
+  changes:
+    - type: Remove
+      message: Age removed as Sequoia is split from Veteran Ranger now
+    - type: Add
+      message: Jacket added for more drip options
+  id: 6624
+  time: '2026-12-11T01:11:17.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/42
