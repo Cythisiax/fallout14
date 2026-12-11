@@ -1,0 +1,77 @@
+# #Cythisiax Added - fusion gauntlet community sprite by Screechlord, admin spawn only
+# It runs off a fusion core in its cell slot. Switched off, or with no core or a dead one, it hits for nothing.
+# While it's switched on it slowly eats the core, and it shuts itself off when the core runs dry.
+- type: entity
+  parent: ClothingHandsBase
+  id: MisfitsClothingHandsFusionGauntlet
+  name: fusion gauntlet
+  description: A heavy powered gauntlet with a fusion core bolted to the forearm. Without a charged core it's just dead weight on your arm.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Objects/Weapons/Melee/fusiongauntlet.rsi
+    state: icon
+  - type: Item
+    size: Normal
+    sprite: _Misfits/Objects/Weapons/Melee/fusiongauntlet.rsi
+  - type: Clothing
+    sprite: _Misfits/Objects/Weapons/Melee/fusiongauntlet.rsi
+    slots: [gloves]
+  - type: MeleeWeapon
+    soundHit:
+      collection: MetalThud
+    range: 1.3
+    attackRate: 0.8
+    damage:
+      types:
+        Blunt: 0
+    animation: WeaponArcFist
+    wideAnimation: WeaponArcFist
+    mustBeEquippedToUse: true
+  - type: ItemToggle
+    soundActivate:
+      path: /Audio/Items/Defib/defib_charge.ogg
+    soundDeactivate:
+      path: /Audio/Weapons/spinoff.ogg
+    soundFailToActivate:
+      path: /Audio/Machines/button.ogg
+  - type: ToggleClothing
+    action: ActionToggleFusionGauntlet
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Blunt: 40
+        Structural: 40
+        Shock: 5
+    deactivatedDamage:
+      types:
+        Blunt: 0
+  - type: PowerCellSlot
+    cellSlotId: cell_slot
+    fitsInCharger: false
+  - type: PowerCellDraw
+    drawRate: 5 # a full core lasts about 16 minutes switched on
+  - type: ToggleCellDraw
+  - type: ContainerContainer
+    containers:
+      cell_slot: !type:ContainerSlot
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: fusion core
+        startingItem: N14FusionCore
+        insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
+        whitelist:
+          tags:
+          - N14FusionCore
+
+# #Cythisiax Added - action button to switch the fusion gauntlet on and off while wearing it
+- type: entity
+  id: ActionToggleFusionGauntlet
+  name: Toggle Fusion Gauntlet
+  description: Switches the fusion gauntlet on and off.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    itemIconStyle: BigItem
+    event: !type:ToggleActionEvent

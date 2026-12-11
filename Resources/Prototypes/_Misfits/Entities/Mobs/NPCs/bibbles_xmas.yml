@@ -1,0 +1,14 @@
+# #Cythisiax Added - Christmas Bibbles community sprite by Garfette, admin spawn only
+# Same cat as normal Bibbles, just dressed up for the holidays.
+- type: entity
+  name: Bibbles
+  id: MisfitsMobPetBibblesXmas
+  parent: MisfitsMobPetBibbles
+  suffix: Xmas
+  description: A scrappy calico cat with alot of attitude, stuffed into a little Christmas outfit. He's still ready to defend his turf.
+  components:
+  - type: Sprite
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: cat
+      sprite: _Misfits/Mobs/Pets/bibbles_xmas.rsi
