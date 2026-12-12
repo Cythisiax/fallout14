@@ -12,7 +12,9 @@ faction-research-suite-hint-warmer = Warmer
 faction-research-suite-hint-colder = Colder
 faction-research-suite-lock = Lock {$match}%
 faction-research-suite-lock-button = Lock calibration
-faction-research-suite-alloy-help = Heat copper and flux into the part. A bad roll ruins the reagents and the part.
+# #Cythisiax Changed - names the real reagent the research needs
+faction-research-suite-alloy-help = Needs {$amount}u of {$reagent} in a beaker or jug on or near the bench. Heating uses it up either way, and a bad roll also wrecks the part.
+faction-research-suite-alloy-help-none = Heat the part. A bad roll wrecks it.
 faction-research-suite-odds = ODDS {$odds}%
 faction-research-suite-stacks = FAIL STACKS {$stacks}
 faction-research-suite-no-roll = No roll yet

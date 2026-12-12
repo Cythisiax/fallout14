@@ -131,8 +131,10 @@ public sealed class StackCurrencyHandler : ICurrencyHandler
 
         long remaining = amount;
 
-        var cached = _inventory.GetOrBuildDeepItemsCacheCompacted(user);
-        foreach (var ent in cached)
+        // #Cythisiax Changed - only top up caps you're holding in your hands. It used to add the payout to any caps stack
+        // anywhere on you, even deep inside bags or locked boxes, so sold caps seemed to vanish into the vendor (issue 50).
+        // Anything left over spawns as a new stack in your hand below
+        foreach (var ent in _hands.EnumerateHeld(user))
         {
             if (remaining <= 0)
                 break;

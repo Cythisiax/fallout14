@@ -358,6 +358,20 @@
     keysUnlocked: false
   - type: Sprite
     sprite: _Misfits/Clothing/Ears/Headsets/followerslight.rsi
+
+# #Cythisiax Added - the Followers Mr Handy's headset. Same as the Followers one plus the PBS key every robot starts with,
+# since the robot's own keys get swapped for this headset's keys on spawn
+- type: entity
+  parent: N14ClothingHeadsetFollowers
+  id: N14ClothingHeadsetFollowersHandy
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyFollowers
+      - EncryptionKeyWastelandGlobal
+      - EncryptionKeyPBS
     layers:
     - state: icon
     - state: light-icon

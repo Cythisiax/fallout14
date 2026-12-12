@@ -165,7 +165,9 @@ public sealed class SharedLoadoutSystem : EntitySystem
                         if (!clothingComp.Slots.HasFlag(curSlot.SlotFlags) || deleted)
                             continue;
 
-                        slot = curSlot.Name;
+                        // #Cythisiax Fixed - only the first matching slot counts. It used to keep the last one, so a bag with nothing in the back slot got forced into the hidden power armor slot and vanished, issue 28
+                        if (string.IsNullOrEmpty(slot))
+                            slot = curSlot.Name;
 
                         // If the loadout is exclusive delete the equipped item
                         if (loadoutProto.Exclusive)
@@ -179,6 +181,7 @@ public sealed class SharedLoadoutSystem : EntitySystem
                                 continue;
 
                             EntityManager.DeleteEntity(slotItem.Value);
+                            slot = curSlot.Name; // #Cythisiax Fixed - the slot we cleared is the one the new item goes in, issue 28
                             deleted = true;
                         }
                     }
@@ -191,8 +194,10 @@ public sealed class SharedLoadoutSystem : EntitySystem
                     EnsureComp<PaintedComponent>(item, out var paint);
                     paint.Color = Color.FromHex(loadout.CustomColorTint);
                     paint.Enabled = true;
-                    _appearance.TryGetData(item, PaintVisuals.Painted, out bool data);
-                    _appearance.SetData(item, PaintVisuals.Painted, !data);
+                    // #Cythisiax Changed - set it on instead of flipping it. The paint system now switches it on as soon as
+                    // the painted tag is added, so flipping it here turned loadout colours back off
+                    _appearance.SetData(item, PaintVisuals.Painted, true);
+                    Dirty(item, paint);
                 }
 
                 // Equip the loadout

@@ -311,6 +311,7 @@
   - type: Tag
     tags:
     - Slice
+    - MisfitsDoughSlice # #Cythisiax Fixed - waster burrito only took the fallout dough slice so normal made dough failed, issue 44
 
 - type: entity
   name: cornmeal dough

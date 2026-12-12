@@ -18,6 +18,9 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Popups; // #Cythisiax Added - tells people a spare banner won't count
+using Content.Server.Mind; // #Cythisiax Added - job fallback for flag counting
+using Content.Server.Roles.Jobs; // #Cythisiax Added
+using Content.Shared.Roles; // #Cythisiax Added - DepartmentPrototype
 using Robust.Server.GameObjects;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -43,6 +46,8 @@ public sealed partial class TerritorySystem : EntitySystem // #Cythisiax Changed
     [Dependency] private readonly SharedTransformSystem _transform = default!;
     [Dependency] private readonly IChatManager _chat = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!; // #Cythisiax Added
+    [Dependency] private readonly MindSystem _minds = default!; // #Cythisiax Added - job fallback for flag counting
+    [Dependency] private readonly JobSystem _jobs = default!; // #Cythisiax Added
 
     public const int MinForce = 3;
     public const float ScanInterval = 60f;
@@ -321,24 +326,11 @@ public sealed partial class TerritorySystem : EntitySystem // #Cythisiax Changed
     /// True when this faction may press /raid on the target. The base region must be Contested by the
     /// attacker right now and the attacker must still own a region that touches that base.
     /// </summary>
+    // #Cythisiax Changed - same rule as before, it just goes through RaidBlockReason now so Rangers count as NCR
+    // and the panel and the final check can never disagree
     public bool CanRaid(string attacker, string defender)
     {
-        if (attacker == defender)
-            return false;
-
-        foreach (var ((map, index), region) in _regions)
-        {
-            if (!IsBase(map, index) || region.Owner != defender || region.State != TerritoryState.Contested)
-                continue;
-
-            if (region.Claimant != attacker)
-                continue;
-
-            if (OwnsBorderingRegion(attacker, map, index))
-                return true;
-        }
-
-        return false;
+        return RaidBlockReason(attacker, defender) == null;
     }
 
     // ---------------------------------------------------------------- scan
@@ -860,7 +852,41 @@ public sealed partial class TerritorySystem : EntitySystem // #Cythisiax Changed
                 return faction;
         }
 
-        return null;
+        // #Cythisiax Added - no faction tag, so fall back to their job. A Chief Khan made by an admin job swap
+        // never got the Khans tag and didn't count at the flag (issue 74)
+        return JobFaction(uid);
+    }
+
+    // #Cythisiax Added - which ground holding faction a job belongs to, going by the job's department.
+    // Looked up once per job and remembered, since this runs every second for everyone near a banner
+    private readonly Dictionary<string, string?> _jobFactionCache = new();
+
+    private string? JobFaction(EntityUid uid)
+    {
+        if (!_minds.TryGetMind(uid, out var mindId, out _)
+            || !_jobs.MindTryGetJob(mindId, out _, out var jobProto))
+            return null;
+
+        var job = jobProto.ID;
+        if (_jobFactionCache.TryGetValue(job, out var cached))
+            return cached;
+
+        string? found = null;
+        foreach (var department in _prototypeManager.EnumeratePrototypes<DepartmentPrototype>())
+        {
+            if (!department.Roles.Contains(job))
+                continue;
+
+            var canon = Canon(department.ID);
+            if (canon != null && MajorFactions.Contains(canon))
+            {
+                found = canon;
+                break;
+            }
+        }
+
+        _jobFactionCache[job] = found;
+        return found;
     }
 
     /// <summary>

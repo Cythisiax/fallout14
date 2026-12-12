@@ -8,6 +8,7 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.CustomControls;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Localization;
+using Robust.Shared.Utility;
 
 namespace Content.Client._Misfits.Trade.Market;
 
@@ -96,23 +97,46 @@ public sealed partial class MarketWindow : DefaultWindow
 
         ItemDirectory.RemoveAllChildren();
         var hdr = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 4 };
-        hdr.AddChild(new Label { Text = "Item", MinWidth = 120, HorizontalExpand = true, StyleClasses = { "LabelSubText" } });
-        hdr.AddChild(new Label { Text = "Ask", MinWidth = 36, StyleClasses = { "LabelSubText" } });
-        hdr.AddChild(new Label { Text = "Last", MinWidth = 36, StyleClasses = { "LabelSubText" } });
+        // #Cythisiax Fixed - long item names get cut short instead of pushing the View button off the edge
+        // #Cythisiax Fixed - every column has a set width shared by the header and the rows so the numbers sit under their titles
+        hdr.AddChild(new Label { Text = "Item", MinWidth = 60, HorizontalExpand = true, ClipText = true, StyleClasses = { "LabelSubText" } });
+        hdr.AddChild(Cell("Ask", DirAskWidth, true));
+        hdr.AddChild(Cell("Last", DirLastWidth, true));
+        hdr.AddChild(Cell(string.Empty, DirViewWidth, true)); // empty spot over the View buttons so the header lines up
         ItemDirectory.AddChild(hdr);
 
         foreach (var s in summaries)
         {
             var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 4 };
-            row.AddChild(new Label { Text = s.PrototypeName, MinWidth = 120, HorizontalExpand = true });
-            row.AddChild(new Label { Text = s.BestAsk > 0 ? s.BestAsk.ToString() : "-", MinWidth = 36 });
-            row.AddChild(new Label { Text = s.LastSoldPrice > 0 ? s.LastSoldPrice.ToString() : "-", MinWidth = 36 });
-            var btn = new Button { Text = "View", MinWidth = 46 };
+            row.AddChild(new Label { Text = s.PrototypeName, MinWidth = 60, HorizontalExpand = true, ClipText = true, ToolTip = s.PrototypeName });
+            row.AddChild(Cell(s.BestAsk > 0 ? s.BestAsk.ToString() : "-", DirAskWidth));
+            row.AddChild(Cell(s.LastSoldPrice > 0 ? s.LastSoldPrice.ToString() : "-", DirLastWidth));
+            var btn = new Button { Text = "View", SetWidth = DirViewWidth }; // #Cythisiax Fixed - set width to match the header
             MarketUiStyles.ApplyActionButton(btn);
             btn.OnPressed += _ => OnViewRequest?.Invoke(s.PrototypeId);
             row.AddChild(btn);
             ItemDirectory.AddChild(row);
         }
+    }
+
+    // #Cythisiax Added - column widths the headers and rows share, so everything stays lined up
+    private const float DirAskWidth = 44f;
+    private const float DirLastWidth = 44f;
+    private const float DirViewWidth = 44f;
+    private const float BookWhereWidth = 140f;
+    private const float BookQtyWidth = 40f;
+    private const float BookCapsWidth = 56f;
+    private const float BookEndsWidth = 60f;
+    private const float BookAmountWidth = 38f;
+    private const float BookBuyWidth = 45f;
+
+    // #Cythisiax Added - one table cell with a set width. Text that doesn't fit gets cut short instead of pushing the next column over
+    private static Label Cell(string text, float width, bool header = false)
+    {
+        var label = new Label { Text = text, SetWidth = width, ClipText = true };
+        if (header)
+            label.StyleClasses.Add("LabelSubText");
+        return label;
     }
 
     public void UpdateOrderBook(OrderBookEntry? book, string terminalLocation)
@@ -130,35 +154,40 @@ public sealed partial class MarketWindow : DefaultWindow
         DetailContainer.AddChild(new Label { Text = book.PrototypeName, StyleClasses = { "LabelHeading" } });
         DetailContainer.AddChild(new Label { Text = book.PrototypeId, StyleClasses = { "LabelSubText" } });
         // #Cythisiax Changed - price guide from recent sales
-        DetailContainer.AddChild(new Label { Text = $"Cheapest now: {(book.BestAsk > 0 ? book.BestAsk + " caps" : "-")}", StyleClasses = { "LabelSubText" } });
-        DetailContainer.AddChild(new Label { Text = $"Last sold: {(book.LastSoldPrice > 0 ? book.LastSoldPrice + " caps" : "-")}", StyleClasses = { "LabelSubText" } });
-        DetailContainer.AddChild(new Label { Text = book.SalesCount > 0 ? $"14 day average: {book.AveragePrice} caps from {book.SalesCount} sales" : "No sales in the last 14 days", StyleClasses = { "LabelSubText" } });
-        DetailContainer.AddChild(new Label { Text = "Items listed in another town ship as a parcel. A courier brings it here.", StyleClasses = { "LabelSubText" } });
+        AddDetailLine($"Cheapest now: {(book.BestAsk > 0 ? book.BestAsk + " caps" : "-")}");
+        AddDetailLine($"Last sold: {(book.LastSoldPrice > 0 ? book.LastSoldPrice + " caps" : "-")}");
+        AddDetailLine(book.SalesCount > 0 ? $"14 day average: {book.AveragePrice} caps from {book.SalesCount} sales" : "No sales in the last 14 days");
+        AddDetailLine("Items listed in another town ship as a parcel. A courier brings it here.");
 
         OrderBookContainer.AddChild(new Label { Text = $"{book.PrototypeName} Listings", StyleClasses = { "LabelHeading" }, Margin = new Thickness(0, 0, 0, 4) });
 
         var sellHeader = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 4 };
-        sellHeader.AddChild(new Label { Text = "Seller", MinWidth = 120, HorizontalExpand = true, StyleClasses = { "LabelSubText" } });
-        sellHeader.AddChild(new Label { Text = "Where", MinWidth = 100, StyleClasses = { "LabelSubText" } });
-        sellHeader.AddChild(new Label { Text = "Qty", MinWidth = 40, StyleClasses = { "LabelSubText" } });
-        sellHeader.AddChild(new Label { Text = "Caps", MinWidth = 60, StyleClasses = { "LabelSubText" } });
-        sellHeader.AddChild(new Label { Text = "Ends", MinWidth = 44, StyleClasses = { "LabelSubText" } });
-        sellHeader.AddChild(new Label { Text = "Buy", MinWidth = 38, StyleClasses = { "LabelSubText" } });
+        // #Cythisiax Fixed - set widths shared with the rows. Long seller or town names get cut short instead of shoving the numbers over
+        sellHeader.AddChild(new Label { Text = "Seller", MinWidth = 80, HorizontalExpand = true, ClipText = true, StyleClasses = { "LabelSubText" } });
+        sellHeader.AddChild(Cell("Where", BookWhereWidth, true));
+        sellHeader.AddChild(Cell("Qty", BookQtyWidth, true));
+        sellHeader.AddChild(Cell("Caps", BookCapsWidth, true));
+        sellHeader.AddChild(Cell("Ends", BookEndsWidth, true));
+        sellHeader.AddChild(Cell("Buy", BookAmountWidth + 4 + BookBuyWidth, true)); // covers the amount box and the Buy button
         OrderBookContainer.AddChild(sellHeader);
 
         foreach (var o in book.SellOrders)
         {
             var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 4 };
-            row.AddChild(new Label { Text = o.OwnerName, MinWidth = 120, HorizontalExpand = true });
+            row.AddChild(new Label { Text = o.OwnerName, MinWidth = 80, HorizontalExpand = true, ClipText = true, ToolTip = o.OwnerName }); // #Cythisiax Fixed - cut long names short
             // #Cythisiax Added - where the item is, marked when it would need shipping
             var here = o.Location == terminalLocation;
-            row.AddChild(new Label { Text = here ? o.Location : $"{o.Location} (ships)", MinWidth = 100 });
-            row.AddChild(new Label { Text = (o.Quantity - o.FulfilledQty).ToString(), MinWidth = 40 });
-            row.AddChild(new Label { Text = o.Price.ToString(), MinWidth = 60 });
-            row.AddChild(new Label { Text = $"{o.MinutesLeft}m", MinWidth = 44 });
-            var qty = new LineEdit { Text = "1", MinWidth = 38 };
+            // #Cythisiax Fixed - same set widths as the header so qty, caps and time line up
+            var where = here ? o.Location : $"{o.Location} (ships)";
+            var whereCell = Cell(where, BookWhereWidth);
+            whereCell.ToolTip = where;
+            row.AddChild(whereCell);
+            row.AddChild(Cell((o.Quantity - o.FulfilledQty).ToString(), BookQtyWidth));
+            row.AddChild(Cell(o.Price.ToString(), BookCapsWidth));
+            row.AddChild(Cell(TimeLeft(o.MinutesLeft), BookEndsWidth));
+            var qty = new LineEdit { Text = "1", SetWidth = BookAmountWidth };
             row.AddChild(qty);
-            var buy = new Button { Text = "Buy", MinWidth = 45 };
+            var buy = new Button { Text = "Buy", SetWidth = BookBuyWidth };
             MarketUiStyles.ApplyActionButton(buy);
             var orderId = o.OrderId;
             buy.OnPressed += _ =>
@@ -169,6 +198,24 @@ public sealed partial class MarketWindow : DefaultWindow
             row.AddChild(buy);
             OrderBookContainer.AddChild(row);
         }
+    }
+
+    // #Cythisiax Added - listings can run for days now, so show days and hours instead of a huge minute count
+    private static string TimeLeft(int minutes)
+    {
+        if (minutes >= 1440)
+            return $"{minutes / 1440}d {minutes % 1440 / 60}h";
+        if (minutes >= 60)
+            return $"{minutes / 60}h {minutes % 60}m";
+        return $"{minutes}m";
+    }
+
+    // #Cythisiax Fixed - detail lines wrap inside the side panel instead of running off its edge
+    private void AddDetailLine(string text)
+    {
+        var label = new RichTextLabel { HorizontalExpand = true };
+        label.SetMessage(FormattedMessage.FromUnformatted(text));
+        DetailContainer.AddChild(label);
     }
 
     public void UpdateDepositedItems(List<MarketDepositEntry> items, Action<string>? onWithdraw)
@@ -210,7 +257,7 @@ public sealed partial class MarketWindow : DefaultWindow
         foreach (var o in orders)
         {
             var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 8, Margin = new Thickness(0, 1) };
-            row.AddChild(new Label { Text = $"SELL {o.PrototypeName} x{o.Quantity} for {o.Price} caps each at {o.Location}, {o.FulfilledQty}/{o.Quantity} sold, ends in {o.MinutesLeft}m", HorizontalExpand = true });
+            row.AddChild(new Label { Text = $"SELL {o.PrototypeName} x{o.Quantity} for {o.Price} caps each at {o.Location}, {o.FulfilledQty}/{o.Quantity} sold, ends in {TimeLeft(o.MinutesLeft)}", HorizontalExpand = true });
             var cb = new Button { Text = "Cancel", MinWidth = 60 };
             var oid = o.OrderId;
             cb.OnPressed += _ => OnCancel?.Invoke(oid);
@@ -245,7 +292,10 @@ public sealed partial class MarketWindow : DefaultWindow
         {
             DeliveriesContainer.AddChild(new Label
             {
-                Text = $"{d.Quantity}x {d.ItemName}, {d.From} to {d.To}, pays {d.Fee} caps, waiting {d.MinutesWaiting}m",
+                // #Cythisiax Changed - other people's parcels are sealed, the server doesn't send what's inside
+                Text = d.IsMine
+                    ? $"{d.Quantity}x {d.ItemName}, {d.From} to {d.To}, pays {d.Fee} caps, waiting {d.MinutesWaiting}m"
+                    : $"Sealed parcel, {d.From} to {d.To}, pays {d.Fee} caps, waiting {d.MinutesWaiting}m",
                 Margin = new Thickness(0, 1),
             });
 

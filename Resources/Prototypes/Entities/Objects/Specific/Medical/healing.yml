@@ -31,9 +31,12 @@
   - type: Healing
     damageContainers:
       - Biological
+    # #Cythisiax Fixed - this was "group: Burn: 50" with the begin sound line missing, so the game read no healing at all
+    # and burn gel did nothing on anyone (issue 51). Heals burn the same as brute gel heals brute now
     damage:
-      group:
-        Burn: 50
+      groups:
+        Burn: -40
+    healingBeginSound:
       path: "/Audio/Items/Medical/ointment_begin.ogg"
     healingEndSound:
       path: "/Audio/Items/Medical/ointment_end.ogg"

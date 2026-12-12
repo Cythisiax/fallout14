@@ -4,6 +4,14 @@ concurrency:
 
 on:
   workflow_dispatch:
+    # #Cythisiax Added - stock is the normal engine, browser swaps in our private engine that has the browser game door
+    # hub players get the same game either way, publish again with stock to go back
+    inputs:
+      engine:
+        description: Engine to build with
+        type: choice
+        options: [stock, browser]
+        default: stock
 
 # #Cythisiax Changed - GitHub does the heavy build now so the game box doesn't have to. It packs the linux server and the
 # client, locks them with BUILD_KEY and leaves them on this run for a day. Nothing goes up as a public release.
@@ -27,6 +35,38 @@ jobs:
 
     - name: Engine tags
       run: cd RobustToolbox && git fetch --tags --quiet
+
+    # #Cythisiax Added - remember the normal engine version so the browser engine can be checked against it
+    - name: Remember the normal engine version
+      if: inputs.engine == 'browser'
+      run: grep -o '<Version>[^<]*' RobustToolbox/MSBuild/Robust.Engine.Version.props | cut -d'>' -f2 > stock-engine-version.txt
+
+    # #Cythisiax Added - swaps in the private browser engine, the public repo's engine link never changes
+    # the read only key is used only for our private repo, the public engine pieces still come over normal https
+    - name: Get the browser engine
+      if: inputs.engine == 'browser'
+      env:
+        BROWSER_ENGINE_KEY: ${{ secrets.BROWSER_ENGINE_KEY }}
+      run: |
+        if [ -z "$BROWSER_ENGINE_KEY" ]; then echo "BROWSER_ENGINE_KEY repo secret is missing"; exit 1; fi
+        rm -rf RobustToolbox
+        mkdir -p ~/.ssh && printf '%s\n' "$BROWSER_ENGINE_KEY" > ~/.ssh/browser_engine && chmod 600 ~/.ssh/browser_engine
+        export GIT_SSH_COMMAND="ssh -i ~/.ssh/browser_engine -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+        git config --global url."git@github.com:fallout14/fallout14browser.git".insteadOf https://github.com/fallout14/fallout14browser.git
+        git clone --quiet --branch engine git@github.com:fallout14/fallout14browser.git RobustToolbox
+        cd RobustToolbox && git submodule update --init --recursive --quiet
+        git log -1 --format="browser engine %h %s"
+        rm -f ~/.ssh/browser_engine
+
+    # #Cythisiax Added - hub launchers download the engine by version, so a different version would lock every hub player out
+    - name: Make sure the browser engine has the same version
+      if: inputs.engine == 'browser'
+      run: |
+        ours=$(grep -o '<Version>[^<]*' RobustToolbox/MSBuild/Robust.Engine.Version.props | cut -d'>' -f2)
+        stock=$(cat stock-engine-version.txt)
+        echo "normal engine $stock, browser engine $ours"
+        if [ "$ours" != "$stock" ]; then echo "Engine versions differ, refusing to build"; exit 1; fi
+        cd RobustToolbox && git fetch --tags --quiet || true
 
     - name: Setup .NET
       uses: actions/setup-dotnet@v4

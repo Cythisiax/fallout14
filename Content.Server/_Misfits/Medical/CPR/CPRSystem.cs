@@ -40,6 +40,7 @@ public sealed class CPRSystem : EntitySystem
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly AudioSystem _audio = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly ResuscitationSystem _resuscitation = default!; // #Cythisiax Added - revive only with the player's yes
 
     // How many Asphyxiation damage points to heal when reviving a dead target.
     // Matches smelling salts and defibrillator revival heal for parity.
@@ -162,18 +163,26 @@ public sealed class CPRSystem : EntitySystem
             healSpec.DamageDict.Add("Asphyxiation", -CPRAsphyxiationHeal);
             _damageable.TryChangeDamage(target, healSpec, true, origin: user);
 
-            if (TryComp<MobStateComponent>(target, out var mobState) &&
-                _mobThreshold.TryGetThresholdForState(target, MobState.Dead, out var threshold) &&
-                TryComp<DamageableComponent>(target, out var damageable) &&
-                damageable.TotalDamage < threshold)
+            // #Cythisiax Changed - goes through the consent check instead of flipping the body alive no matter what
+            var result = _resuscitation.ReviveWithConsent(target, user);
+            if (result.Revived)
             {
-                _mobState.ChangeMobState(target, MobState.Critical, mobState, user);
                 _popup.PopupEntity(
                     Loc.GetString("cpr-revive-performer", ("target", target)),
                     user, user, PopupType.Large);
                 _popup.PopupEntity(
                     Loc.GetString("cpr-revive-target", ("user", user)),
                     target, target, PopupType.Large);
+            }
+            else if (result.PromptSent)
+            {
+                // #Cythisiax Added - their spirit is being asked, nothing more to do until they answer
+                _popup.PopupEntity(Loc.GetString("cpr-revive-waiting", ("target", target)), user, user, PopupType.Medium);
+            }
+            else if (!result.HasMindSession && !result.Rotten)
+            {
+                // #Cythisiax Added - nobody is home to come back, so the body stays dead
+                _popup.PopupEntity(Loc.GetString("cpr-revive-no-soul", ("target", target)), user, user, PopupType.Medium);
             }
             else
             {

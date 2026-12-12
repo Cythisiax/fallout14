@@ -1,7 +1,9 @@
 using Content.Shared.DoAfter;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
+using Content.Shared.Humanoid.Prototypes; // #Cythisiax Fixed - SpeciesPrototype for hair limit fix, issue 31
 using Content.Shared.Interaction;
+using Robust.Shared.Prototypes; // #Cythisiax Fixed - IPrototypeManager for hair limit fix, issue 31
 using Content.Shared.UserInterface;
 using Robust.Shared.Serialization;
 using Robust.Shared.Utility;
@@ -12,6 +14,7 @@ public abstract class SharedMagicMirrorSystem : EntitySystem
 {
     [Dependency] private readonly SharedInteractionSystem _interaction = default!;
     [Dependency] protected readonly SharedUserInterfaceSystem UISystem = default!;
+    [Dependency] private readonly IPrototypeManager _proto = default!; // #Cythisiax Fixed - needed to look up species hair limit, issue 31
 
     public override void Initialize()
     {
@@ -51,11 +54,38 @@ public abstract class SharedMagicMirrorSystem : EntitySystem
         UpdateInterface(ent, args.User, ent);
     }
 
+    // #Cythisiax Fixed - hair slot limit was only a running counter that could get stuck at zero (raiders, HARS, scissors) so
+    // adding hair was refused forever, this rebuilds it from the species limit minus the hair actually on the mob, issue 31
+    protected void FixHairPoints(HumanoidAppearanceComponent humanoid, MarkingCategories category)
+    {
+        if (!humanoid.MarkingSet.Points.TryGetValue(category, out var points)
+            || !_proto.TryIndex<SpeciesPrototype>(humanoid.Species, out var species)
+            || !_proto.TryIndex<MarkingPointsPrototype>(species.MarkingPoints, out var limits)
+            || !limits.Points.TryGetValue(category, out var limit))
+            return;
+
+        var used = 0;
+        if (humanoid.MarkingSet.TryGetCategory(category, out var markings))
+        {
+            foreach (var marking in markings)
+            {
+                if (!marking.Forced)
+                    used++;
+            }
+        }
+
+        points.Points = Math.Max(0, limit.Points - used);
+    }
+
     protected void UpdateInterface(EntityUid mirrorUid, EntityUid targetUid, MagicMirrorComponent component)
     {
         if (!TryComp<HumanoidAppearanceComponent>(targetUid, out var humanoid))
             return;
         component.Target ??= targetUid;
+
+        // #Cythisiax Fixed - fix the hair point counter before reading it so a bald mob can add hair back, issue 31
+        FixHairPoints(humanoid, MarkingCategories.Hair);
+        FixHairPoints(humanoid, MarkingCategories.FacialHair);
 
         var hair = humanoid.MarkingSet.TryGetCategory(MarkingCategories.Hair, out var hairMarkings)
             ? new List<Marking>(hairMarkings)

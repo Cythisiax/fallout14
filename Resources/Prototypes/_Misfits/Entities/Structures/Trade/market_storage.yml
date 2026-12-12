@@ -9,7 +9,8 @@
     noRot: true
   - type: Storage
     grid:
-    - 0,0,19,9   # 20x10 grid
+    - 0,0,9,9   # 10x10 grid # #Cythisiax Changed - was 20x10, too big on screen
+    maxItemSize: Ginormous # #Cythisiax Fixed - no limit set meant only normal sized items fit, so weapons bounced out
   - type: UserInterface
     interfaces:
       enum.StorageUiKey.Key:

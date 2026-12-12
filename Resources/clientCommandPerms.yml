@@ -45,6 +45,7 @@
     - surrender
     - group
     - raid
+    - raidjoin # #Cythisiax Fixed - was never allowed for players, so typing it did nothing unless you were an admin
 
 - Flags: DEBUG
   Commands:

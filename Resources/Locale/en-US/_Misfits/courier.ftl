@@ -12,7 +12,8 @@ courier-parcel-name-to = parcel for {$recipient}
 courier-offer-title = Courier Job
 courier-offer-accept = Accept
 courier-offer-decline = Decline
-courier-describe-market = Market parcel. Pick up {$item} at the {$from} terminal and hand it in at the {$to} terminal. Pays {$fee} caps.
+# #Cythisiax Changed - no item name, couriers never know what they carry
+courier-describe-market = Sealed market parcel. Pick it up at the {$from} terminal and hand it in at the {$to} terminal. Pays {$fee} caps.
 courier-describe-personal-offer = {$sender} in {$region} needs something carried. Pays {$fee} caps.
 courier-describe-personal = Pick up from {$sender} in {$from}. Deliver to {$recipient} in {$to}. Pays {$fee} caps once it's in their hands.
 courier-accepted-details = Job accepted. {$details}

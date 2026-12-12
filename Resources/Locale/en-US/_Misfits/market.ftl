@@ -21,7 +21,8 @@ market-storage-full = Your market storage has no room for that.
 market-tab-deliveries = Deliveries
 market-deliveries-hint = Parcels waiting to go between terminals. Pick one up at its starting terminal and use it on the terminal it's addressed to. Couriers keep the 10 percent market cut.
 market-parcel-name = parcel for {$destination}
-market-parcel-examine = Holds [color=yellow]{$item}[/color]. Picked up at {$from}, deliver to [color=yellow]{$to}[/color]. Pays a courier {$fee} caps.
+# #Cythisiax Changed - sealed, examining it no longer says what is inside
+market-parcel-examine = A sealed parcel. Picked up at {$from}, deliver to [color=yellow]{$to}[/color]. Pays a courier {$fee} caps.
 market-parcel-wrong-terminal = This parcel is addressed to {$to}.
 market-parcel-self-wait = No courier yet. You can open it here yourself in {$minutes} minutes.
 market-parcel-delivered = Parcel handed in.

@@ -101,6 +101,7 @@ public sealed class FactionWarSystem : EntitySystem
         "Enclave",
         "Eighties",
         "Rangers", // #Misfits Add - NCR Rangers are their own war faction, separate from the NCR Army.
+        "GreatKhans", // #Cythisiax Added - the Khans hold ground with banners, so they need to raid and be raided too
     };
 
     /// <summary>Jobs that should never be auto-enlisted even if their faction is at war.</summary>
@@ -421,11 +422,22 @@ public sealed class FactionWarSystem : EntitySystem
             if (!TryGetFactionRepresentative(faction, out _, out _, out _))
                 continue;
 
+            // #Cythisiax Added - Rangers and NCR share ground, so they can't raid each other
+            if (requesterFaction != null
+                && TerritorySystem.CanonFaction(requesterFaction) == TerritorySystem.CanonFaction(faction))
+                continue;
+
+            // #Cythisiax Changed - only list factions that have a base on the map, those are the ones that can be raided
+            if (!_territory.HasBase(faction))
+                continue;
+
             data.FactionTargets.Add(new WarTargetInfo
             {
                 Kind = WarTargetKind.Faction,
                 Id = faction,
                 DisplayName = GetFactionDisplayName(faction),
+                // #Cythisiax Added - tell them up front what is still missing, instead of after they press Declare
+                BlockedReason = RaidBlockReason(requesterFaction, faction),
             });
         }
 
@@ -475,7 +487,7 @@ public sealed class FactionWarSystem : EntitySystem
         if (elapsed < WarCooldownAfterRoundStart)
         {
             var remaining = WarCooldownAfterRoundStart - elapsed;
-            data.StatusMessage = $"War declarations are locked for the first 60 minutes. " +
+            data.StatusMessage = $"Raids are locked for the first 60 minutes of the round. " + // #Cythisiax Changed - says raid now
                                  $"{remaining.Minutes}m {remaining.Seconds}s remaining.";
         }
 
@@ -511,14 +523,14 @@ public sealed class FactionWarSystem : EntitySystem
 
         if (player.Status != SessionStatus.InGame || player.AttachedEntity is not { } playerEntity)
         {
-            SendResult(player, false, "You must be in-game to declare war.");
+            SendResult(player, false, "You must be in-game to start a raid."); // #Cythisiax Changed - says raid now
             return;
         }
 
         // #Misfits Fix - Ghosts cannot declare war
         if (HasComp<GhostComponent>(playerEntity))
         {
-            SendResult(player, false, "Ghosts cannot declare war.");
+            SendResult(player, false, "Ghosts cannot start a raid."); // #Cythisiax Changed - says raid now
             return;
         }
 
@@ -528,14 +540,14 @@ public sealed class FactionWarSystem : EntitySystem
             var remaining = WarCooldownAfterRoundStart - elapsed;
             // #Cythisiax Fixed - message said 30 minutes but the cooldown is 60 (WarCooldownAfterRoundStart)
             SendResult(player, false,
-                $"War declarations are locked for the first 60 minutes. {remaining.Minutes}m {remaining.Seconds}s remaining.");
+                $"Raids are locked for the first 60 minutes of the round. {remaining.Minutes}m {remaining.Seconds}s remaining."); // #Cythisiax Changed - says raid now
             return;
         }
 
         var reason = msg.Reason.Trim();
         if (reason.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length < MinReasonWords)
         {
-            SendResult(player, false, $"War reason must be at least {MinReasonWords} words.");
+            SendResult(player, false, $"Your reason must be at least {MinReasonWords} words."); // #Cythisiax Changed - says raid now
             return;
         }
 
@@ -556,7 +568,7 @@ public sealed class FactionWarSystem : EntitySystem
             && _groupSystem.TryGetRaidTargetInfo(targetGroupId, out var targetGroupSnapshot)
             && targetGroupSnapshot.Members.Any(m => m.Entity == playerNetEntity))
         {
-            SendResult(player, false, "You cannot declare war on your own group.");
+            SendResult(player, false, "You can't raid your own group."); // #Cythisiax Changed - says raid now
             return;
         }
 
@@ -568,7 +580,7 @@ public sealed class FactionWarSystem : EntitySystem
 
         if (HasComp<GhostComponent>(targetEntity))
         {
-            SendResult(player, false, "Cannot declare war on ghosts.");
+            SendResult(player, false, "You can't raid ghosts."); // #Cythisiax Changed - says raid now
             return;
         }
 
@@ -576,23 +588,24 @@ public sealed class FactionWarSystem : EntitySystem
 
         if (_warParticipants.ContainsKey(playerNetEntity))
         {
-            SendResult(player, false, "You are already in a war.");
+            SendResult(player, false, "You are already in a raid. Finish it first."); // #Cythisiax Changed - says raid now
             return;
         }
 
         if (_warParticipants.ContainsKey(targetNetEntity))
         {
-            SendResult(player, false, "Target is already in a war.");
+            SendResult(player, false, "They are already in a raid. Wait for it to end."); // #Cythisiax Changed - says raid now
             return;
         }
 
         TryGetAutoEnlistFaction(playerEntity, out var declarerFaction);
 
         // #F14 Add - a raid needs the defender base region contested by this faction first
+        // #Cythisiax Changed - says what is actually missing instead of one vague line
         if (msg.TargetKind == WarTargetKind.Faction
-            && !_territory.CanRaid(declarerFaction ?? string.Empty, msg.TargetId))
+            && RaidBlockReason(declarerFaction, msg.TargetId) is { } blocked)
         {
-            SendResult(player, false, "No contested base to raid. Take a region that borders their base first.");
+            SendResult(player, false, blocked);
             return;
         }
 
@@ -600,7 +613,7 @@ public sealed class FactionWarSystem : EntitySystem
         {
             if (string.Equals(declarerFaction, msg.TargetId, StringComparison.OrdinalIgnoreCase))
             {
-                SendResult(player, false, "Your faction cannot wage war on itself.");
+                SendResult(player, false, "You can't raid your own faction."); // #Cythisiax Changed - says raid now
                 return;
             }
         }
@@ -609,7 +622,7 @@ public sealed class FactionWarSystem : EntitySystem
             && MajorFactions.Contains(msg.TargetId)
             && IsFactionInAnyWar(msg.TargetId))
         {
-            SendResult(player, false, $"{msg.TargetId} is already committed to a war.");
+            SendResult(player, false, $"{GetFactionDisplayName(msg.TargetId)} is already in a raid. Wait for it to end."); // #Cythisiax Changed - says raid now and uses the proper name
             return;
         }
 
@@ -683,13 +696,13 @@ public sealed class FactionWarSystem : EntitySystem
         SendPanelDataToAll();
 
         DispatchWarAnnouncement(
-            $"WAR DECLARED\n" +
-            $"{warEntry.DeclaredByCharacterName} has declared war on {warEntry.DeclaredAgainstCharacterName}!\n" +
+            $"RAID DECLARED\n" + // #Cythisiax Changed - says raid now
+            $"{warEntry.DeclaredByCharacterName} is raiding {warEntry.DeclaredAgainstCharacterName}!\n" +
             $"Reason: \"{reason}\"\n\n" +
-            $"War begins in {FormatDuration(WarPrepDuration)}. Use /raidjoin to pick a side.",
+            $"The raid starts in {FormatDuration(WarPrepDuration)}. Use /raidjoin to pick a side.", // #Cythisiax Changed - says raid now
             Color.OrangeRed);
 
-        SendResult(player, true, $"War declared. Begins in {FormatDuration(WarPrepDuration)}.");
+        SendResult(player, true, $"Raid started. It goes live in {FormatDuration(WarPrepDuration)}."); // #Cythisiax Changed - says raid now
     }
 
     // ── War acceptance/rejection ───────────────────────────────────────────
@@ -2410,6 +2423,15 @@ public sealed class FactionWarSystem : EntitySystem
         return AutoEnlistJobExemptions.Contains(proto.ID);
     }
 
+    // #Cythisiax Added - null when this faction can raid the target faction right now, otherwise a short reason why not
+    private string? RaidBlockReason(string? attacker, string target)
+    {
+        if (string.IsNullOrEmpty(attacker))
+            return Loc.GetString("faction-war-raid-need-faction");
+
+        return _territory.RaidBlockReason(attacker, target);
+    }
+
     private string GetFactionDisplayName(string canonicalFaction)
     {
         return canonicalFaction switch
@@ -2422,6 +2444,7 @@ public sealed class FactionWarSystem : EntitySystem
             "Enclave" => "Enclave",
             "Eighties" => "Eighties",
             "Rangers" => "NCR Rangers", // #Misfits Add
+            "GreatKhans" => "Great Khans", // #Cythisiax Added
             _ => canonicalFaction,
         };
     }

@@ -1,0 +1,3874 @@
+- type: entity
+  abstract: True
+  parent: FoodProduceBase
+  id: RP14FloraProduce
+  name: crop produce base
+  description: Plant produce grown in the wasteland.
+  components:
+  # #Misfits Change: DrainableSolution + SolutionTransfer + DeleteOnSolutionEmpty removed.
+  # FoodProduceBase inherits RefillableSolution(food) from FoodInjectableBase, which made
+  # produce valid solution-transfer targets. Combined with DrainableSolution+SolutionTransfer,
+  # clicking produce A on produce B would pour A's food solution INTO B (Branch 2 of
+  # SolutionTransferSystem), inflate B's volume, then DeleteOnSolutionEmpty would delete A —
+  # exactly the "units merging into produce" behaviour that broke stacking. These components
+  # also prevented proper count-based stacking from working. Stack component (count:1 re-add
+  # via #Misfits Fix below) is the intended stacking mechanism.
+  # NOTE: Produce can no longer be clicked onto the compost box to pour its solution.
+  #       If that feature is needed, it requires a separate implementation that does not
+  #       route through SolutionTransfer on the produce itself.
+  - type: Sprite
+    netsync: false
+    sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi
+    scale: 0.6, 0.6
+  - type: Item
+    sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_crop.rsi
+
+#MARK: Crop Food Categories
+# Categories of Food: Choice Edible, Edible, Edible With Caution, Inedible, Irradiated, Poisonous 
+# Note: For future perk adds. Could Make Specific Variant ReagentIds for Crops that only A Perk Effects and doubles or negates the effects of
+# Note: Could Add Interactivity with Lead Belly (Negate negative effects (rads poison) from non-pure water sources)
+# Note: Herbivore Perk would just whitelist with specific tags of these plants. Would have to add tags to food to fine tweak
+# Note: Additional Decreased Water/Hunger Need Perks Could be Considered As Well (Or Just Double the Amount of Hunger/Water base)
+
+- type: entity
+  abstract: True
+  parent: RP14FloraProduce
+  id: RP14FloraProduceChoiceEdible
+  name: choice edible produce base
+  suffix: Choice Edible
+  description: Plant produce grown in the wasteland.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 3
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: Vitamin
+          Quantity: 1
+        - ReagentId: WaterFiltered
+          Quantity: 1
+
+- type: entity
+  abstract: True
+  parent: RP14FloraProduce
+  id: RP14FloraProduceEdible
+  name: edible produce base
+  suffix: Edible
+  description: Plant produce grown in the wasteland.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 2.5
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: WaterDirty
+          Quantity: 1
+        - ReagentId: N14RadParticleFood
+          Quantity: 0.5
+
+- type: entity
+  abstract: True
+  parent: RP14FloraProduce
+  id: RP14FloraProduceEdibleWithCaution
+  name: edible with caution produce base
+  suffix: Edible With Caution
+  description: Plant produce grown in the wasteland.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 3.5
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: WaterDirty
+          Quantity: 1
+        - ReagentId: N14RadParticleFood
+          Quantity: 1.5
+
+- type: entity
+  abstract: True
+  parent: RP14FloraProduce
+  id: RP14FloraProduceInedible
+  name: inedible produce base
+  suffix: Inedible
+  description: Plant produce grown in the wasteland.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 4
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 0.5
+        - ReagentId: Lead
+          Quantity: 1
+        - ReagentId: N14RadParticleFood
+          Quantity: 2.5
+
+- type: entity
+  abstract: True
+  parent: RP14FloraProduce
+  id: RP14FloraProduceIrradiated
+  name: irradiated produce base
+  suffix: Irradiated
+  description: Plant produce grown in the wasteland.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 4.5
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 0.5
+        - ReagentId: N14RadParticleFood
+          Quantity: 4
+
+- type: entity
+  abstract: True
+  parent: RP14FloraProduce
+  id: RP14FloraProducePoisonous
+  name: crop produce base
+  suffix: Poisonous
+  description: Plant produce grown in the wasteland.
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 6
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 0.5
+        - ReagentId: Lead
+          Quantity: 4
+        - ReagentId: N14RadParticleFood
+          Quantity: 1.5
+
+#- type: entity
+#  abstract: True
+#  parent: RP14FloraProduce
+#  id: RP14FloraProduceFood
+#  name: food produce base
+#  description: Food produce grown in the wastes.
+#  components:
+#  - type: SolutionContainerManager
+#    solutions:
+#      food:
+#        maxVol: 12
+#        reagents:
+#        - ReagentId: Nutriment
+#          Quantity: 5
+#        - ReagentId: Vitamin
+#          Quantity: 5
+#        - ReagentId: WaterFiltered
+#          Quantity: 2
+
+#MARK: Possible Additions
+# Possible Adds: Spore Plant, Wild Punga, Honeycomb
+# Further Customize Food Edibility w/ Effects (ex: Marijuana Plant etc)
+# Note: Need a General Rebalance to Food. To Encourage Cooking, and Cooked Food
+# NOTE: Can consider giving crops expel radioactivity (would need discussion, as potential for griefing/abuse, would need to be extremely minor)
+# Pointlighting color shared with falloutplant.yml. Tweak pointlighting as needed for crop drops.
+
+#MARK: Model
+
+#- type: entity
+#  parent: RP14FloraProduce
+#  id: RP14FloraProducexxx
+#  name: xxx
+#  suffix:
+#  description: A xxx.
+#  components:
+#  - type: Sprite
+#    state: xxx
+#    layers:
+#    - state: xxx
+#      map: ["base"]
+#  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+#  - type: Stack
+#    stackType: stackxxx
+#    count: 1
+#    baseLayer: base
+#    layerStates:
+#    - xxx
+#    - xxxstack
+#  - type: Tag
+#    tags:
+#      - RP14xxxtag
+#      - RP14croptag
+
+#  - type: SolutionContainerManager
+#    solutions:
+#      food:
+#        maxVol: 10
+#        reagents:
+#        - ReagentId: ExtractAgaveNectar
+#          Quantity: 10
+#  - type: Extractable
+#    juiceSolution:
+#      reagents:
+#      - ReagentId: ExtractAgaveNectar
+#        Quantity: 10
+#  - type: Produce
+#    seedId: N14WildAgave
+
+#  - type: PointLight
+#    radius: 1.5 
+#    energy: 0.7 
+#    color: "#2CFA1F"
+#    castShadows: false
+#    netsync: false
+
+#MARK: Surface Wild
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProduceapple
+  name: Apple
+  description: An apple.
+  components:
+  - type: Sprite
+    state: apple
+    layers:
+    - state: apple
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackapple
+    count: 1
+    baseLayer: base
+    layerStates:
+    - apple
+    - applestack
+  - type: Tag
+    tags:
+      - RP14appletag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProduceashblossom
+  name: Ash Blossom
+  description: An ash blossom.
+  components:
+  - type: Sprite
+    state: ashblossom
+    layers:
+    - state: ashblossom
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackashblossom
+    count: 1
+    baseLayer: base
+    layerStates:
+    - ashblossom
+    - ashblossomstack
+  - type: Tag
+    tags:
+      - RP14ashblossomtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProduceashrose
+  name: Ash Rose Blossom
+  description: An ash rose blossom.
+  components:
+  - type: Sprite
+    state: ashrose
+    layers:
+    - state: ashrose
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackashrose
+    count: 1
+    baseLayer: base
+    layerStates:
+    - ashrose
+    - ashrosestack
+  - type: Tag
+    tags:
+      - RP14ashrosetag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProduceaster
+  name: Aster
+  description: An aster.
+  components:
+  - type: Sprite
+    state: aster
+    layers:
+    - state: aster
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackaster
+    count: 1
+    baseLayer: base
+    layerStates:
+    - aster
+    - asterstack
+  - type: Tag
+    tags:
+      - RP14astertag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducebanana
+  name: Banana
+  description: A goldfinger banana.
+  components:
+  - type: Sprite
+    state: banana
+    layers:
+    - state: banana
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackbanana
+    count: 1
+    baseLayer: base
+    layerStates:
+    - banana
+    - bananastack
+  - type: Tag
+    tags:
+      - RP14bananatag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducebananayuccafruit
+  name: Banana Yucca Fruit
+  description: A banana yucca fruit.
+  components:
+  - type: Sprite
+    state: bananayuccafruit
+    layers:
+    - state: bananayuccafruit
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackbananayuccafruit
+    count: 1
+    baseLayer: base
+    layerStates:
+    - bananayuccafruit
+    - bananayuccafruitstack
+  - type: Tag
+    tags:
+      - RP14bananayuccafruittag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducebarrelcactusfruit
+  name: Barrel Cactus Fruit
+  description: A barrel cactus fruit.
+  components:
+  - type: Sprite
+    state: barrelcactusfruit
+    layers:
+    - state: barrelcactusfruit
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackbarrelcactusfruit
+    count: 1
+    baseLayer: base
+    layerStates:
+    - barrelcactusfruit
+    - barrelcactusfruitstack
+  - type: Tag
+    tags:
+      - RP14barrelcactusfruittag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProduceblackberry
+  name: Blackberry
+  description: A blackberry.
+  components:
+  - type: Sprite
+    state: blackberry
+    layers:
+    - state: blackberry
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackblackberry
+    count: 1
+    baseLayer: base
+    layerStates:
+    - blackberry
+    - blackberrystack
+  - type: Tag
+    tags:
+      - RP14blackberrytag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceInedible
+  id: RP14FloraProducebleachdogwoodbark
+  name: Bleach Dogwood Bark
+  description: A bleach dogwood bark.
+  components:
+  - type: Sprite
+    state: bleachdogwoodbark
+    layers:
+    - state: bleachdogwoodbark
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackbleachdogwoodbark
+    count: 1
+    baseLayer: base
+    layerStates:
+    - bleachdogwoodbark
+    - bleachdogwoodbarkstack
+  - type: Tag
+    tags:
+      - RP14bleachdogwoodbarktag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProduceblight
+  name: Blight
+  description: A blight fungus.
+  components:
+  - type: Sprite
+    state: blight
+    layers:
+    - state: blight
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackblight
+    count: 1
+    baseLayer: base
+    layerStates:
+    - blight
+    - blightstack
+  - type: Tag
+    tags:
+      - RP14blighttag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceInedible
+  id: RP14FloraProducebranch
+  name: Branch
+  description: A dead tree branch.
+  components:
+  - type: Sprite
+    state: branch
+    layers:
+    - state: branch
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackbranch
+    count: 1
+    baseLayer: base
+    layerStates:
+    - branch
+    - branchstack
+  - type: Tag
+    tags:
+      - RP14branchtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducebrocflower
+  name: Broc Flower
+  description: A broc flower.
+  components:
+  - type: Sprite
+    state: brocflower
+    layers:
+    - state: brocflower
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackbrocflower
+    count: 1
+    baseLayer: base
+    layerStates:
+    - brocflower
+    - brocflowerstack
+  - type: Tag
+    tags:
+      - RP14brocflowertag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducebuffalogourd
+  name: Buffalo Gourd
+  description: A buffalo gourd.
+  components:
+  - type: Sprite
+    state: buffalogourd
+    layers:
+    - state: buffalogourd
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackbuffalogourd
+    count: 1
+    baseLayer: base
+    layerStates:
+    - buffalogourd
+    - buffalogourdstack
+  - type: Tag
+    tags:
+      - RP14buffalogourdtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducecabbage
+  name: Cabbage
+  description: A cabbage.
+  components:
+  - type: Sprite
+    state: cabbage
+    layers:
+    - state: cabbage
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackcabbage
+    count: 1
+    baseLayer: base
+    layerStates:
+    - cabbage
+    - cabbagestack
+  - type: Tag
+    tags:
+      - RP14cabbagetag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducecarrot
+  name: Carrot
+  description: A carrot tuber.
+  components:
+  - type: Sprite
+    state: carrot
+    layers:
+    - state: carrot
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackcarrot
+    count: 1
+    baseLayer: base
+    layerStates:
+    - carrot
+    - carrotstack
+  - type: Tag
+    tags:
+      - RP14carrottag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducecarrotflower
+  name: Carrot Flower
+  description: A carrot flower.
+  components:
+  - type: Sprite
+    state: carrotflower
+    layers:
+    - state: carrotflower
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackcarrotflower
+    count: 1
+    baseLayer: base
+    layerStates:
+    - carrotflower
+    - carrotflowerstack
+  - type: Tag
+    tags:
+      - RP14carrotflowertag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducecorn
+  name: Corn
+  description: A corn cob.
+  components:
+  - type: Sprite
+    state: corn
+    layers:
+    - state: corn
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackcorn
+    count: 1
+    baseLayer: base
+    layerStates:
+    - corn
+    - cornstack
+  - type: Tag
+    tags:
+      - RP14corntag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducecoyotetobaccoleaves
+  name: Coyote Tobacco Leaves
+  description: Some coyote tobacco leaves.
+  components:
+  - type: Sprite
+    state: coyotetobaccoleaves
+    layers:
+    - state: coyotetobaccoleaves
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackcoyotetobaccoleaves
+    count: 1
+    baseLayer: base
+    layerStates:
+    - coyotetobaccoleaves
+    - coyotetobaccoleavesstack
+  - type: Tag
+    tags:
+      - RP14coyotetobaccoleavestag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducecranberries
+  name: Cranberries
+  description: Some cranberries.
+  components:
+  - type: Sprite
+    state: cranberries
+    layers:
+    - state: cranberries
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackcranberries
+    count: 1
+    baseLayer: base
+    layerStates:
+    - cranberries
+    - cranberriesstack
+  - type: Tag
+    tags:
+      - RP14cranberriestag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducedatefruit
+  name: Date Fruit
+  description: A date fruit.
+  components:
+  - type: Sprite
+    state: datefruit
+    layers:
+    - state: datefruit
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackdatefruit
+    count: 1
+    baseLayer: base
+    layerStates:
+    - datefruit
+    - datefruitstack
+  - type: Tag
+    tags:
+      - RP14datefruittag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProducePoisonous
+  id: RP14FloraProducedaturaflower
+  name: Datura Flower
+  description: A datura flower.
+  components:
+  - type: Sprite
+    state: daturaflower
+    layers:
+    - state: daturaflower
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackdaturaflower
+    count: 1
+    baseLayer: base
+    layerStates:
+    - daturaflower
+    - daturaflowerstack
+  - type: Tag
+    tags:
+      - RP14daturaflowertag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducedaturana
+  name: Daturana
+  description: A daturana root.
+  components:
+  - type: Sprite
+    state: daturana
+    layers:
+    - state: daturana
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackdaturana
+    count: 1
+    baseLayer: base
+    layerStates:
+    - daturana
+    - daturanastack
+  - type: Tag
+    tags:
+      - RP14daturanatag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducefernflower
+  name: Fern Flower
+  description: A fern flower.
+  components:
+  - type: Sprite
+    state: fernflower
+    layers:
+    - state: fernflower
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackfernflower
+    count: 1
+    baseLayer: base
+    layerStates:
+    - fernflower
+    - fernflowerstack
+  - type: Tag
+    tags:
+      - RP14fernflowertag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducefirecap
+  name: Firecap
+  description: A firecap fungus.
+  components:
+  - type: Sprite
+    state: firecap
+    layers:
+    - state: firecap
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackfirecap
+    count: 1
+    baseLayer: base
+    layerStates:
+    - firecap
+    - firecapstack
+  - type: Tag
+    tags:
+      - RP14firecaptag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProduceginsengroot
+  name: Ginseng Root
+  description: A ginseng root.
+  components:
+  - type: Sprite
+    state: ginsengroot
+    layers:
+    - state: ginsengroot
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackginsengroot
+    count: 1
+    baseLayer: base
+    layerStates:
+    - ginsengroot
+    - ginsengrootstack
+  - type: Tag
+    tags:
+      - RP14ginsengroottag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducegourd
+  name: Gourd
+  description: A gourd.
+  components:
+  - type: Sprite
+    state: gourd
+    layers:
+    - state: gourd
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackgourd
+    count: 1
+    baseLayer: base
+    layerStates:
+    - gourd
+    - gourdstack
+  - type: Tag
+    tags:
+      - RP14gourdtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducegourdblossom
+  name: Gourd Blossom
+  description: A gourd blossom.
+  components:
+  - type: Sprite
+    state: gourdblossom
+    layers:
+    - state: gourdblossom
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackgourdblossom
+    count: 1
+    baseLayer: base
+    layerStates:
+    - gourdblossom
+    - gourdblossomstack
+  - type: Tag
+    tags:
+      - RP14gourdblossomtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceInedible
+  id: RP14FloraProducehempfiber
+  name: Hemp Fiber
+  description: Some hemp fiber.
+  components:
+  - type: Sprite
+    state: hempfiber
+    layers:
+    - state: hempfiber
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackhempfiber
+    count: 1
+    baseLayer: base
+    layerStates:
+    - hempfiber
+    - hempfiberstack
+  - type: Tag
+    tags:
+      - RP14hempfibertag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducehoneymesquitepod
+  name: Honey Mesquite Pod
+  description: A honey mesquite pod.
+  components:
+  - type: Sprite
+    state: honeymesquitepod
+    layers:
+    - state: honeymesquitepod
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackhoneymesquitepod
+    count: 1
+    baseLayer: base
+    layerStates:
+    - honeymesquitepod
+    - honeymesquitepodstack
+  - type: Tag
+    tags:
+      - RP14honeymesquitepodtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducehubflower
+  name: Hubflower
+  description: A hubflower.
+  components:
+  - type: Sprite
+    state: hubflower
+    layers:
+    - state: hubflower
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackhubflower
+    count: 1
+    baseLayer: base
+    layerStates:
+    - hubflower
+    - hubflowerstack
+  - type: Tag
+    tags:
+      - RP14hubflowertag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducejalapenopepper
+  name: Jalapeno Pepper
+  description: A jalapeno pepper.
+  components:
+  - type: Sprite
+    state: jalapenopepper
+    layers:
+    - state: jalapenopepper
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackjalapenopepper
+    count: 1
+    baseLayer: base
+    layerStates:
+    - jalapenopepper
+    - jalapenopepperstack
+  - type: Tag
+    tags:
+      - RP14jalapenopeppertag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducejuniperberries
+  name: Juniper Berries
+  description: Some juniper berries.
+  components:
+  - type: Sprite
+    state: juniperberries
+    layers:
+    - state: juniperberries
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackjuniperberries
+    count: 1
+    baseLayer: base
+    layerStates:
+    - juniperberries
+    - juniperberriesstack
+  - type: Tag
+    tags:
+      - RP14juniperberriestag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducemaize
+  name: Maize
+  description: A maize cob.
+  components:
+  - type: Sprite
+    state: maize
+    layers:
+    - state: maize
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackmaize
+    count: 1
+    baseLayer: base
+    layerStates:
+    - maize
+    - maizestack
+  - type: Tag
+    tags:
+      - RP14maizetag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducemarijuanaleaf
+  name: Marijuana Leaf
+  description: A marijuana leaf.
+  components:
+  - type: Sprite
+    state: marijuanaleaf
+    layers:
+    - state: marijuanaleaf
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackmarijuanaleaf
+    count: 1
+    baseLayer: base
+    layerStates:
+    - marijuanaleaf
+    - marijuanaleafstack
+  - type: Tag
+    tags:
+      - RP14marijuanaleaftag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducemegaslothmushroom
+  name: Megasloth Mushroom
+  description: A megasloth mushroom.
+  components:
+  - type: Sprite
+    state: megaslothmushroom
+    layers:
+    - state: megaslothmushroom
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackmegaslothmushroom
+    count: 1
+    baseLayer: base
+    layerStates:
+    - megaslothmushroom
+    - megaslothmushroomstack
+  - type: Tag
+    tags:
+      - RP14megaslothmushroomtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducemelon
+  name: Melon
+  description: A melon.
+  components:
+  - type: Sprite
+    state: melon
+    layers:
+    - state: melon
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackmelon
+    count: 1
+    baseLayer: base
+    layerStates:
+    - melon
+    - melonstack
+  - type: Tag
+    tags:
+      - RP14melontag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducemelonblossom
+  name: Melon Blossom
+  description: A melon blossom.
+  components:
+  - type: Sprite
+    state: melonblossom
+    layers:
+    - state: melonblossom
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackmelonblossom
+    count: 1
+    baseLayer: base
+    layerStates:
+    - melonblossom
+    - melonblossomstack
+  - type: Tag
+    tags:
+      - RP14melonblossomtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducemutfruit
+  name: Mutfruit
+  description: A mutfruit.
+  components:
+  - type: Sprite
+    state: mutfruit
+    layers:
+    - state: mutfruit
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackmutfruit
+    count: 1
+    baseLayer: base
+    layerStates:
+    - mutfruit
+    - mutfruitstack
+  - type: Tag
+    tags:
+      - RP14mutfruittag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducenevadaagavefruit
+  name: Nevada Agave Fruit
+  description: A nevada agave fruit.
+  components:
+  - type: Sprite
+    state: nevadaagavefruit
+    layers:
+    - state: nevadaagavefruit
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stacknevadaagavefruit
+    count: 1
+    baseLayer: base
+    layerStates:
+    - nevadaagavefruit
+    - nevadaagavefruitstack
+  - type: Tag
+    tags:
+      - RP14nevadaagavefruittag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProduceonion
+  name: Onion
+  description: An onion.
+  components:
+  - type: Sprite
+    state: onion
+    layers:
+    - state: onion
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackonion
+    count: 1
+    baseLayer: base
+    layerStates:
+    - onion
+    - onionstack
+  - type: Tag
+    tags:
+      - RP14oniontag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducepear
+  name: Pear
+  description: A pear.
+  components:
+  - type: Sprite
+    state: pear
+    layers:
+    - state: pear
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackpear
+    count: 1
+    baseLayer: base
+    layerStates:
+    - pear
+    - pearstack
+  - type: Tag
+    tags:
+      - RP14peartag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducepinecone
+  name: Pinecone
+  description: A pinecone.
+  components:
+  - type: Sprite
+    state: pinecone
+    layers:
+    - state: pinecone
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackpinecone
+    count: 1
+    baseLayer: base
+    layerStates:
+    - pinecone
+    - pineconestack
+  - type: Tag
+    tags:
+      - RP14pineconetag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducepintobeanpod
+  name: Pinto Bean Pod
+  description: A pinto bean pod.
+  components:
+  - type: Sprite
+    state: pintobeanpod
+    layers:
+    - state: pintobeanpod
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackpintobeanpod
+    count: 1
+    baseLayer: base
+    layerStates:
+    - pintobeanpod
+    - pintobeanpodstack
+  - type: Tag
+    tags:
+      - RP14pintobeanpodtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducepinyonnuts
+  name: Pinyon Nuts
+  description: Some pinyon nuts.
+  components:
+  - type: Sprite
+    state: pinyonnuts
+    layers:
+    - state: pinyonnuts
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackpinyonnuts
+    count: 1
+    baseLayer: base
+    layerStates:
+    - pinyonnuts
+    - pinyonnutsstack
+  - type: Tag
+    tags:
+      - RP14pinyonnutstag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducepotato
+  name: Potato
+  description: A potato.
+  components:
+  - type: Sprite
+    state: potato
+    layers:
+    - state: potato
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackpotato
+    count: 1
+    baseLayer: base
+    layerStates:
+    - potato
+    - potatostack
+  - type: Tag
+    tags:
+      - RP14potatotag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProduceprickeye
+  name: Prickeye
+  description: A prickeye.
+  components:
+  - type: Sprite
+    state: prickeye
+    layers:
+    - state: prickeye
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackprickeye
+    count: 1
+    baseLayer: base
+    layerStates:
+    - prickeye
+    - prickeyestack
+  - type: Tag
+    tags:
+      - RP14prickeyetag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducepricklypearfruit
+  name: Pricklypear Fruit
+  description: A pricklypear fruit.
+  components:
+  - type: Sprite
+    state: pricklypearfruit
+    layers:
+    - state: pricklypearfruit
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackpricklypearfruit
+    count: 1
+    baseLayer: base
+    layerStates:
+    - pricklypearfruit
+    - pricklypearfruitstack
+  - type: Tag
+    tags:
+      - RP14pricklypearfruittag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducepumpkin
+  name: Pumpkin
+  description: A pumpkin.
+  components:
+  - type: Sprite
+    state: pumpkin
+    layers:
+    - state: pumpkin
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackpumpkin
+    count: 1
+    baseLayer: base
+    layerStates:
+    - pumpkin
+    - pumpkinstack
+  - type: Tag
+    tags:
+      - RP14pumpkintag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducepungafruit
+  name: Punga Fruit
+  description: A punga fruit.
+  components:
+  - type: Sprite
+    state: pungafruit
+    layers:
+    - state: pungafruit
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackpungafruit
+    count: 1
+    baseLayer: base
+    layerStates:
+    - pungafruit
+    - pungafruitstack
+  - type: Tag
+    tags:
+      - RP14pungafruittag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducerazorgrain
+  name: Razorgrain Stem
+  description: A razorgrain stem.
+  components:
+  - type: Sprite
+    state: razorgrain
+    layers:
+    - state: razorgrain
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackrazorgrain
+    count: 1
+    baseLayer: base
+    layerStates:
+    - razorgrain
+    - razorgrainstack
+  - type: Tag
+    tags:
+      - RP14razorgraintag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducerhododendronflower
+  name: Rhododendron Flower
+  description: A rhododendron flower.
+  components:
+  - type: Sprite
+    state: rhododendronflower
+    layers:
+    - state: rhododendronflower
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackrhododendronflower
+    count: 1
+    baseLayer: base
+    layerStates:
+    - rhododendronflower
+    - rhododendronflowerstack
+  - type: Tag
+    tags:
+      - RP14rhododendronflowertag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducerice
+  name: Rice
+  description: Some rice.
+  components:
+  - type: Sprite
+    state: rice
+    layers:
+    - state: rice
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackrice
+    count: 1
+    baseLayer: base
+    layerStates:
+    - rice
+    - ricestack
+  - type: Tag
+    tags:
+      - RP14ricetag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducesiltbeans
+  name: Silt Beans
+  description: Some silt beans.
+  components:
+  - type: Sprite
+    state: siltbeans
+    layers:
+    - state: siltbeans
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stacksiltbeans
+    count: 1
+    baseLayer: base
+    layerStates:
+    - siltbeans
+    - siltbeansstack
+  - type: Tag
+    tags:
+      - RP14siltbeanstag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducesootflower
+  name: Soot Flower
+  description: A soot flower.
+  components:
+  - type: Sprite
+    state: sootflower
+    layers:
+    - state: sootflower
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stacksootflower
+    count: 1
+    baseLayer: base
+    layerStates:
+    - sootflower
+    - sootflowerstack
+  - type: Tag
+    tags:
+      - RP14sootflowertag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducetato
+  name: Tato
+  description: A tato.
+  components:
+  - type: Sprite
+    state: tato
+    layers:
+    - state: tato
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stacktato
+    count: 1
+    baseLayer: base
+    layerStates:
+    - tato
+    - tatostack
+  - type: Tag
+    tags:
+      - RP14tatotag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducetatoflower
+  name: Tato Flower
+  description: A tato flower.
+  components:
+  - type: Sprite
+    state: tatoflower
+    layers:
+    - state: tatoflower
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stacktatoflower
+    count: 1
+    baseLayer: base
+    layerStates:
+    - tatoflower
+    - tatoflowerstack
+  - type: Tag
+    tags:
+      - RP14tatoflowertag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducethistle
+  name: Thistle Flower
+  description: A thistle flower.
+  components:
+  - type: Sprite
+    state: thistle
+    layers:
+    - state: thistle
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackthistle
+    count: 1
+    baseLayer: base
+    layerStates:
+    - thistle
+    - thistlestack
+  - type: Tag
+    tags:
+      - RP14thistletag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducetomato
+  name: Tomatoes
+  description: Some tomatoes.
+  components:
+  - type: Sprite
+    state: tomato
+    layers:
+    - state: tomato
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stacktomato
+    count: 1
+    baseLayer: base
+    layerStates:
+    - tomato
+    - tomatostack
+  - type: Tag
+    tags:
+      - RP14tomatotag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProducePoisonous
+  id: RP14FloraProducewhitehorsenettleberries
+  name: White Horsenettle Berries
+  description: Some white horsenettle berries.
+  components:
+  - type: Sprite
+    state: whitehorsenettleberries
+    layers:
+    - state: whitehorsenettleberries
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackwhitehorsenettleberries
+    count: 1
+    baseLayer: base
+    layerStates:
+    - whitehorsenettleberries
+    - whitehorsenettleberriesstack
+  - type: Tag
+    tags:
+      - RP14whitehorsenettleberriestag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducexanderroot
+  name: Xander Root
+  description: A xander root.
+  components:
+  - type: Sprite
+    state: xanderroot
+    layers:
+    - state: xanderroot
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackxanderroot
+    count: 1
+    baseLayer: base
+    layerStates:
+    - xanderroot
+    - xanderrootstack
+  - type: Tag
+    tags:
+      - RP14xanderroottag
+      - RP14croptag
+
+#MARK: Surface Wild Irradiated
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProduceaftershockcorn
+  name: Aftershock Corn
+  description: Irradiated Corn.
+  components:
+  - type: Sprite
+    state: aftershockcorn
+    layers:
+    - state: aftershockcorn
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackaftershockcorn
+    count: 1
+    baseLayer: base
+    layerStates:
+    - aftershockcorn
+    - aftershockcornstack
+  - type: Tag
+    tags:
+      - RP14aftershockcorntag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceIrradiated
+  id: RP14FloraProduceafterwindvine
+  name: Afterwind Vine Blossom
+  description: An afterwind vine blossom.
+  components:
+  - type: Sprite
+    state: afterwindvine
+    layers:
+    - state: afterwindvine
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackafterwindvine
+    count: 1
+    baseLayer: base
+    layerStates:
+    - afterwindvine
+    - afterwindvinestack
+  - type: Tag
+    tags:
+      - RP14afterwindvinetag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProduceblastberry
+  name: Blast Berry
+  description: A blast berry.
+  components:
+  - type: Sprite
+    state: blastberry
+    layers:
+    - state: blastberry
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackblastberry
+    count: 1
+    baseLayer: base
+    layerStates:
+    - blastberry
+    - blastberrystack
+  - type: Tag
+    tags:
+      - RP14blastberrytag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProduceblastcap
+  name: Blastcap
+  description: A blastcap.
+  components:
+  - type: Sprite
+    state: blastcap
+    layers:
+    - state: blastcap
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackblastcap
+    count: 1
+    baseLayer: base
+    layerStates:
+    - blastcap
+    - blastcapstack
+  - type: Tag
+    tags:
+      - RP14blastcaptag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceIrradiated
+  id: RP14FloraProduceboombloom
+  name: Boom Bloom Blossom
+  description: A boom bloom blossom.
+  components:
+  - type: Sprite
+    state: boombloom
+    layers:
+    - state: boombloom
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackboombloom
+    count: 1
+    baseLayer: base
+    layerStates:
+    - boombloom
+    - boombloomstack
+  - type: Tag
+    tags:
+      - RP14boombloomtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducebrightblight
+  name: Bright Blight
+  description: A bright blight.
+  components:
+  - type: Sprite
+    state: brightblight
+    layers:
+    - state: brightblight
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackbrightblight
+    count: 1
+    baseLayer: base
+    layerStates:
+    - brightblight
+    - brightblightstack
+  - type: Tag
+    tags:
+      - RP14brightblighttag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducefissionfruit
+  name: Fission Fruit
+  description: A fission fruit.
+  components:
+  - type: Sprite
+    state: fissionfruit
+    layers:
+    - state: fissionfruit
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackfissionfruit
+    count: 1
+    baseLayer: base
+    layerStates:
+    - fissionfruit
+    - fissionfruitstack
+  - type: Tag
+    tags:
+      - RP14fissionfruittag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceIrradiated
+  id: RP14FloraProduceflashfernflower
+  name: Flash Fern Flower
+  description: A flash fern flower.
+  components:
+  - type: Sprite
+    state: flashfernflower
+    layers:
+    - state: flashfernflower
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackflashfernflower
+    count: 1
+    baseLayer: base
+    layerStates:
+    - flashfernflower
+    - flashfernflowerstack
+  - type: Tag
+    tags:
+      - RP14flashfernflowertag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceIrradiated
+  id: RP14FloraProducegeigerblossom
+  name: Geiger Blossom
+  description: A geiger blossom.
+  components:
+  - type: Sprite
+    state: geigerblossom
+    layers:
+    - state: geigerblossom
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackgeigerblossom
+    count: 1
+    baseLayer: base
+    layerStates:
+    - geigerblossom
+    - geigerblossomstack
+  - type: Tag
+    tags:
+      - RP14geigerblossomtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducegigagrain
+  name: Gigagrain Stem
+  description: A gigagrain stem.
+  components:
+  - type: Sprite
+    state: gigagrain
+    layers:
+    - state: gigagrain
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackgigagrain
+    count: 1
+    baseLayer: base
+    layerStates:
+    - gigagrain
+    - gigagrainstack
+  - type: Tag
+    tags:
+      - RP14gigagraintag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceIrradiated
+  id: RP14FloraProduceirradiatedthistle
+  name: Irradiated Thistle
+  description: An irradiated thistle.
+  components:
+  - type: Sprite
+    state: irradiatedthistle
+    layers:
+    - state: irradiatedthistle
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackirradiatedthistle
+    count: 1
+    baseLayer: base
+    layerStates:
+    - irradiatedthistle
+    - irradiatedthistlestack
+  - type: Tag
+    tags:
+      - RP14irradiatedthistletag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProduceirradiroot
+  name: Irradiroot
+  description: An irradiroot.
+  components:
+  - type: Sprite
+    state: irradiroot
+    layers:
+    - state: irradiroot
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackirradiroot
+    count: 1
+    baseLayer: base
+    layerStates:
+    - irradiroot
+    - irradirootstack
+  - type: Tag
+    tags:
+      - RP14irradiroottag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceIrradiated
+  id: RP14FloraProducemegatonmelonblossom
+  name: Megaton Melon Blossom
+  description: A megaton melon blossom.
+  components:
+  - type: Sprite
+    state: megatonmelonblossom
+    layers:
+    - state: megatonmelonblossom
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackmegatonmelonblossom
+    count: 1
+    baseLayer: base
+    layerStates:
+    - megatonmelonblossom
+    - megatonmelonblossomstack
+  - type: Tag
+    tags:
+      - RP14megatonmelonblossomtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProduceneutronpods
+  name: Neutron Pods
+  description: Some neutron pods.
+  components:
+  - type: Sprite
+    state: neutronpods
+    layers:
+    - state: neutronpods
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackneutronpods
+    count: 1
+    baseLayer: base
+    layerStates:
+    - neutronpods
+    - neutronpodsstack
+  - type: Tag
+    tags:
+      - RP14neutronpodstag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceIrradiated
+  id: RP14FloraProduceradrose
+  name: Rad Rose
+  description: A rad rose.
+  components:
+  - type: Sprite
+    state: radrose
+    layers:
+    - state: radrose
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackradrose
+    count: 1
+    baseLayer: base
+    layerStates:
+    - radrose
+    - radrosestack
+  - type: Tag
+    tags:
+      - RP14radrosetag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceIrradiated
+  id: RP14FloraProduceraydodendronflower
+  name: Raydodendron Flower
+  description: A raydodendron flower.
+  components:
+  - type: Sprite
+    state: raydodendronflower
+    layers:
+    - state: raydodendronflower
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackraydodendronflower
+    count: 1
+    baseLayer: base
+    layerStates:
+    - raydodendronflower
+    - raydodendronflowerstack
+  - type: Tag
+    tags:
+      - RP14raydodendronflowertag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceIrradiated
+  id: RP14FloraProduceredhotbloom
+  name: Red Hot Bloom
+  description: A red hot bloom.
+  components:
+  - type: Sprite
+    state: redhotbloom
+    layers:
+    - state: redhotbloom
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackredhotbloom
+    count: 1
+    baseLayer: base
+    layerStates:
+    - redhotbloom
+    - redhotbloomstack
+  - type: Tag
+    tags:
+      - RP14redhotbloomtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceIrradiated
+  id: RP14FloraProducetoxicsootflower
+  name: Toxic Soot Flower
+  description: A toxic soot flower.
+  components:
+  - type: Sprite
+    state: toxicsootflower
+    layers:
+    - state: toxicsootflower
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stacktoxicsootflower
+    count: 1
+    baseLayer: base
+    layerStates:
+    - toxicsootflower
+    - toxicsootflowerstack
+  - type: Tag
+    tags:
+      - RP14toxicsootflowertag
+      - RP14croptag
+
+#MARK: Surface Wild Bioluminescent
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducebombberries
+  name: Bomb Berries
+  description: Some bomb berries.
+  components:
+  - type: Sprite
+    state: bombberries
+    layers:
+    - state: bombberries
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackbombberries
+    count: 1
+    baseLayer: base
+    layerStates:
+    - bombberries
+    - bombberriesstack
+  - type: Tag
+    tags:
+      - RP14bombberriestag
+      - RP14croptag
+  - type: PointLight
+    radius: 1.5 
+    energy: 0.7 
+    color: "#34bfd7"
+    castShadows: false
+    netsync: false
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducefirecrackerberries
+  name: Firecracker Berries
+  description: Some firecracker berries.
+  components:
+  - type: Sprite
+    state: firecracker berries
+    layers:
+    - state: firecrackerberries
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackfirecrackerberries
+    count: 1
+    baseLayer: base
+    layerStates:
+    - firecrackerberries
+    - firecrackerberriesstack
+  - type: Tag
+    tags:
+      - RP14firecrackerberriestag
+      - RP14croptag
+  - type: PointLight
+    radius: 1.5 
+    energy: 0.7 
+    color: "#992a30"
+    castShadows: false
+    netsync: false
+
+- type: entity
+  parent: RP14FloraProduceIrradiated
+  id: RP14FloraProducegammadogwoodbark
+  name: Gamma Dogwood Bark
+  description: A gamma dogwood bark.
+  components:
+  - type: Sprite
+    state: gammadogwoodbark
+    layers:
+    - state: gammadogwoodbark
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackgammadogwoodbark
+    count: 1
+    baseLayer: base
+    layerStates:
+    - gammadogwoodbark
+    - gammadogwoodbarkstack
+  - type: Tag
+    tags:
+      - RP14gammadogwoodbarktag
+      - RP14croptag
+  - type: PointLight
+    radius: 1.5 
+    energy: 0.7 
+    color: "#6414a0"
+    castShadows: false
+    netsync: false
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducegloamsap
+  name: Gloam Sap
+  description: Some gloam sap.
+  components:
+  - type: Sprite
+    state: gloamsap
+    layers:
+    - state: gloamsap
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackgloamsap
+    count: 1
+    baseLayer: base
+    layerStates:
+    - gloamsap
+    - gloamsapstack
+  - type: Tag
+    tags:
+      - RP14gloamsaptag
+      - RP14croptag
+  - type: PointLight
+    radius: 1.5 
+    energy: 0.7 
+    color: "#41adf8"
+    castShadows: false
+    netsync: false
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProduceglowingresin
+  name: Glowing Resin
+  description: A glowing resin.
+  components:
+  - type: Sprite
+    state: glowingresin
+    layers:
+    - state: glowingresin
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackglowingresin
+    count: 1
+    baseLayer: base
+    layerStates:
+    - glowingresin
+    - glowingresinstack
+  - type: Tag
+    tags:
+      - RP14glowingresintag
+      - RP14croptag
+  - type: PointLight
+    radius: 1.5 
+    energy: 0.7 
+    color: "#a45721"
+    castShadows: false
+    netsync: false
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProduceirradiatedprickeye
+  name: Irradiated Prickeye
+  description: An irradiated prickeye.
+  components:
+  - type: Sprite
+    state: irradiatedprickeye
+    layers:
+    - state: irradiatedprickeye
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackirradiatedprickeye
+    count: 1
+    baseLayer: base
+    layerStates:
+    - irradiatedprickeye
+    - irradiatedprickeyestack
+  - type: Tag
+    tags:
+      - RP14irradiatedprickeyetag
+      - RP14croptag
+  - type: PointLight
+    radius: 1.5 
+    energy: 0.7 
+    color: "#a1c3a6"
+    castShadows: false
+    netsync: false
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducekilotoncreeperberries
+  name: Kiloton Creeper Berries
+  description: Some kiloton creeper berries.
+  components:
+  - type: Sprite
+    state: kilotoncreeperberries
+    layers:
+    - state: kilotoncreeperberries
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackkilotoncreeperberries
+    count: 1
+    baseLayer: base
+    layerStates:
+    - kilotoncreeperberries
+    - kilotoncreeperberriesstack
+  - type: Tag
+    tags:
+      - RP14kilotoncreeperberriestag
+      - RP14croptag
+  - type: PointLight
+    radius: 1.5 
+    energy: 0.7 
+    color: "#50b99e"
+    castShadows: false
+    netsync: false
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducenukaroot
+  name: Nukaroot
+  description: A nukaroot.
+  components:
+  - type: Sprite
+    state: nukaroot
+    layers:
+    - state: nukaroot
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stacknukaroot
+    count: 1
+    baseLayer: base
+    layerStates:
+    - nukaroot
+    - nukarootstack
+  - type: Tag
+    tags:
+      - RP14nukaroottag
+      - RP14croptag
+  - type: PointLight
+    radius: 1.5 
+    energy: 0.7 
+    color: "#a96bb3"
+    castShadows: false
+    netsync: false
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProduceradberry
+  name: Radberry
+  description: A radberry.
+  components:
+  - type: Sprite
+    state: radberry
+    layers:
+    - state: radberry
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackradberry
+    count: 1
+    baseLayer: base
+    layerStates:
+    - radberry
+    - radberrystack
+  - type: Tag
+    tags:
+      - RP14radberrytag
+      - RP14croptag
+  - type: PointLight
+    radius: 1.5 
+    energy: 0.7 
+    color: "#d9c055"
+    castShadows: false
+    netsync: false
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducestarlightberries
+  name: Starlight Berries
+  description: Some starlight berries.
+  components:
+  - type: Sprite
+    state: starlightberries
+    layers:
+    - state: starlightberries
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackstarlightberries
+    count: 1
+    baseLayer: base
+    layerStates:
+    - starlightberries
+    - starlightberriesstack
+  - type: Tag
+    tags:
+      - RP14starlightberriestag
+      - RP14croptag
+  - type: PointLight
+    radius: 1.5 
+    energy: 0.7 
+    color: "#edde28"
+    castShadows: false
+    netsync: false
+
+#MARK: Prewar
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducealoevera
+  name: Aloe Vera
+  description: An aloe vera leaf.
+  components:
+  - type: Sprite
+    state: aloevera
+    layers:
+    - state: aloevera
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackaloevera
+    count: 1
+    baseLayer: base
+    layerStates:
+    - aloevera
+    - aloeverastack
+  - type: Tag
+    tags:
+      - RP14aloeveratag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducecacaopod
+  name: Cacao Pod
+  description: A cacao pod.
+  components:
+  - type: Sprite
+    state: cacaopod
+    layers:
+    - state: cacaopod
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackcacaopod
+    count: 1
+    baseLayer: base
+    layerStates:
+    - cacaopod
+    - cacaopodstack
+  - type: Tag
+    tags:
+      - RP14cacaopodtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducecherries
+  name: Cherries
+  description: Some cherries.
+  components:
+  - type: Sprite
+    state: cherries
+    layers:
+    - state: cherries
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackcherries
+    count: 1
+    baseLayer: base
+    layerStates:
+    - cherries
+    - cherriesstack
+  - type: Tag
+    tags:
+      - RP14cherriestag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducechilipepper
+  name: Chili Pepper
+  description: A chili pepper.
+  components:
+  - type: Sprite
+    state: chilipepper
+    layers:
+    - state: chilipepper
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackchilipepper
+    count: 1
+    baseLayer: base
+    layerStates:
+    - chilipepper
+    - chilipepperstack
+  - type: Tag
+    tags:
+      - RP14chilipeppertag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducecoconut
+  name: Coconut
+  description: A coconut.
+  components:
+  - type: Sprite
+    state: coconut
+    layers:
+    - state: coconut
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackcoconut
+    count: 1
+    baseLayer: base
+    layerStates:
+    - coconut
+    - coconutstack
+  - type: Tag
+    tags:
+      - RP14coconuttag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducecoffeebeans
+  name: Coffee Beans
+  description: Some coffee beans.
+  components:
+  - type: Sprite
+    state: coffeebeans
+    layers:
+    - state: coffeebeans
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackcoffeebeans
+    count: 1
+    baseLayer: base
+    layerStates:
+    - coffeebeans
+    - coffeebeansstack
+  - type: Tag
+    tags:
+      - RP14coffeebeanstag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceInedible
+  id: RP14FloraProducecotton
+  name: Cotton
+  description: A cotton boll.
+  components:
+  - type: Sprite
+    state: cotton
+    layers:
+    - state: cotton
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackcotton
+    count: 1
+    baseLayer: base
+    layerStates:
+    - cotton
+    - cottonstack
+  - type: Tag
+    tags:
+      - RP14cottontag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducegarlic
+  name: Garlic
+  description: A garlic bulb.
+  components:
+  - type: Sprite
+    state: garlic
+    layers:
+    - state: garlic
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackgarlic
+    count: 1
+    baseLayer: base
+    layerStates:
+    - garlic
+    - garlicstack
+  - type: Tag
+    tags:
+      - RP14garlictag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducegrapes
+  name: Grapes
+  description: Some grapes.
+  components:
+  - type: Sprite
+    state: grapes
+    layers:
+    - state: grapes
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackgrapes
+    count: 1
+    baseLayer: base
+    layerStates:
+    - grapes
+    - grapesstack
+  - type: Tag
+    tags:
+      - RP14grapestag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducelemon
+  name: Lemon
+  description: A lemon.
+  components:
+  - type: Sprite
+    state: lemon
+    layers:
+    - state: lemon
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stacklemon
+    count: 1
+    baseLayer: base
+    layerStates:
+    - lemon
+    - lemonstack
+  - type: Tag
+    tags:
+      - RP14lemontag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducelime
+  name: Lime
+  description: A lime.
+  components:
+  - type: Sprite
+    state: lime
+    layers:
+    - state: lime
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stacklime
+    count: 1
+    baseLayer: base
+    layerStates:
+    - lime
+    - limestack
+  - type: Tag
+    tags:
+      - RP14limetag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducemustardflower
+  name: Mustard Flower
+  description: A mustard flower.
+  components:
+  - type: Sprite
+    state: mustardflower
+    layers:
+    - state: mustardflower
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackmustardflower
+    count: 1
+    baseLayer: base
+    layerStates:
+    - mustardflower
+    - mustardflowerstack
+  - type: Tag
+    tags:
+      - RP14mustardflowertag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProduceorange
+  name: Orange
+  description: An orange.
+  components:
+  - type: Sprite
+    state: orange
+    layers:
+    - state: orange
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackorange
+    count: 1
+    baseLayer: base
+    layerStates:
+    - orange
+    - orangestack
+  - type: Tag
+    tags:
+      - RP14orangetag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducepeppercluster
+  name: Pepper Cluster
+  description: A pepper cluster.
+  components:
+  - type: Sprite
+    state: peppercluster
+    layers:
+    - state: peppercluster
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackpeppercluster
+    count: 1
+    baseLayer: base
+    layerStates:
+    - peppercluster
+    - pepperclusterstack
+  - type: Tag
+    tags:
+      - RP14pepperclustertag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducepineapple
+  name: Pineapple
+  description: A pineapple.
+  components:
+  - type: Sprite
+    state: pineapple
+    layers:
+    - state: pineapple
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackpineapple
+    count: 1
+    baseLayer: base
+    layerStates:
+    - pineapple
+    - pineapplestack
+  - type: Tag
+    tags:
+      - RP14pineappletag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducesugarcanestalk
+  name: Sugarcane Stalk
+  description: A sugarcane stalk.
+  components:
+  - type: Sprite
+    state: sugarcanestalk
+    layers:
+    - state: sugarcanestalk
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stacksugarcanestalk
+    count: 1
+    baseLayer: base
+    layerStates:
+    - sugarcanestalk
+    - sugarcanestalkstack
+  - type: Tag
+    tags:
+      - RP14sugarcanestalktag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducetealeaves
+  name: Tea Leaves
+  description: Some tea leaves.
+  components:
+  - type: Sprite
+    state: tealeaves
+    layers:
+    - state: tealeaves
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stacktealeaves
+    count: 1
+    baseLayer: base
+    layerStates:
+    - tealeaves
+    - tealeavesstack
+  - type: Tag
+    tags:
+      - RP14tealeavestag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducewheat
+  name: Wheat Stem
+  description: A wheat stem.
+  components:
+  - type: Sprite
+    state: wheat
+    layers:
+    - state: wheat
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackwheat
+    count: 1
+    baseLayer: base
+    layerStates:
+    - wheat
+    - wheatstack
+  - type: Tag
+    tags:
+      - RP14wheattag
+      - RP14croptag
+
+#MARK: Flowers
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducecandykill
+  name: Candykill Flower
+  description: A candykill flower.
+  components:
+  - type: Sprite
+    state: candykill
+    layers:
+    - state: candykill
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackcandykill
+    count: 1
+    baseLayer: base
+    layerStates:
+    - candykill
+    - candykillstack
+  - type: Tag
+    tags:
+      - RP14candykilltag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducecarnalweeper
+  name: Carnal Weeper Flower
+  description: A carnal weeper flower.
+  components:
+  - type: Sprite
+    state: carnalweeper
+    layers:
+    - state: carnalweeper
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackcarnalweeper
+    count: 1
+    baseLayer: base
+    layerStates:
+    - carnalweeper
+    - carnalweeperstack
+  - type: Tag
+    tags:
+      - RP14carnalweepertag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducecrystalcup
+  name: Crystalcup Flower
+  description: A crystalcup flower.
+  components:
+  - type: Sprite
+    state: crystalcup
+    layers:
+    - state: crystalcup
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackcrystalcup
+    count: 1
+    baseLayer: base
+    layerStates:
+    - crystalcup
+    - crystalcupstack
+  - type: Tag
+    tags:
+      - RP14crystalcuptag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducedaffodil
+  name: Daffodil Flower
+  description: A daffodil flower.
+  components:
+  - type: Sprite
+    state: daffodil
+    layers:
+    - state: daffodil
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackdaffodil
+    count: 1
+    baseLayer: base
+    layerStates:
+    - daffodil
+    - daffodilstack
+  - type: Tag
+    tags:
+      - RP14daffodiltag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProduceembergold
+  name: Embergold Flower
+  description: A embergold flower.
+  components:
+  - type: Sprite
+    state: embergold
+    layers:
+    - state: embergold
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackembergold
+    count: 1
+    baseLayer: base
+    layerStates:
+    - embergold
+    - embergoldstack
+  - type: Tag
+    tags:
+      - RP14embergoldtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducegigablossom
+  name: Gigablossom Flower
+  description: A gigablossom flower.
+  components:
+  - type: Sprite
+    state: gigablossom
+    layers:
+    - state: gigablossom
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackgigablossom
+    count: 1
+    baseLayer: base
+    layerStates:
+    - gigablossom
+    - gigablossomstack
+  - type: Tag
+    tags:
+      - RP14gigablossomtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProduceglorybell
+  name: Glorybell Flower
+  description: A glorybell flower.
+  components:
+  - type: Sprite
+    state: glorybell
+    layers:
+    - state: glorybell
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackglorybell
+    count: 1
+    baseLayer: base
+    layerStates:
+    - glorybell
+    - glorybellstack
+  - type: Tag
+    tags:
+      - RP14glorybelltag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducegreeninvader
+  name: Green Invader Flower
+  description: A green invader flower.
+  components:
+  - type: Sprite
+    state: greeninvader
+    layers:
+    - state: greeninvader
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackgreeninvader
+    count: 1
+    baseLayer: base
+    layerStates:
+    - greeninvader
+    - greeninvaderstack
+  - type: Tag
+    tags:
+      - RP14greeninvadertag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducehollyhock
+  name: Hollyhock Flower
+  description: A hollyhock flower.
+  components:
+  - type: Sprite
+    state: hollyhock
+    layers:
+    - state: hollyhock
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackhollyhock
+    count: 1
+    baseLayer: base
+    layerStates:
+    - hollyhock
+    - hollyhockstack
+  - type: Tag
+    tags:
+      - RP14hollyhocktag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducemarigold
+  name: Marigold Flower
+  description: A marigold flower.
+  components:
+  - type: Sprite
+    state: marigold
+    layers:
+    - state: marigold
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackmarigold
+    count: 1
+    baseLayer: base
+    layerStates:
+    - marigold
+    - marigoldstack
+  - type: Tag
+    tags:
+      - RP14marigoldtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducepansy
+  name: Pansy Flower
+  description: A pansy flower.
+  components:
+  - type: Sprite
+    state: pansy
+    layers:
+    - state: pansy
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackpansy
+    count: 1
+    baseLayer: base
+    layerStates:
+    - pansy
+    - pansystack
+  - type: Tag
+    tags:
+      - RP14pansytag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProduceradlily
+  name: Radlily Flower
+  description: A radlily flower.
+  components:
+  - type: Sprite
+    state: radlily
+    layers:
+    - state: radlily
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackradlily
+    count: 1
+    baseLayer: base
+    layerStates:
+    - radlily
+    - radlilystack
+  - type: Tag
+    tags:
+      - RP14radlilytag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProduceseesprout
+  name: Seesprout Flower
+  description: A seesprout flower.
+  components:
+  - type: Sprite
+    state: seesprout
+    layers:
+    - state: seesprout
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackseesprout
+    count: 1
+    baseLayer: base
+    layerStates:
+    - seesprout
+    - seesproutstack
+  - type: Tag
+    tags:
+      - RP14seesprouttag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducestarlace
+  name: Starlace Flower
+  description: A starlace flower.
+  components:
+  - type: Sprite
+    state: starlace
+    layers:
+    - state: starlace
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackstarlace
+    count: 1
+    baseLayer: base
+    layerStates:
+    - starlace
+    - starlacestack
+  - type: Tag
+    tags:
+      - RP14starlacetag
+      - RP14croptag
+
+#MARK: Cave
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducebrainfungus
+  name: Brain Fungus
+  description: A brain fungus.
+  components:
+  - type: Sprite
+    state: brainfungus
+    layers:
+    - state: brainfungus
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackbrainfungus
+    count: 1
+    baseLayer: base
+    layerStates:
+    - brainfungus
+    - brainfungusstack
+  - type: Tag
+    tags:
+      - RP14brainfungustag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceChoiceEdible
+  id: RP14FloraProducecavefungus
+  name: Cave Fungus
+  description: A cave fungus.
+  components:
+  - type: Sprite
+    state: cavefungus
+    layers:
+    - state: cavefungus
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackcavefungus
+    count: 1
+    baseLayer: base
+    layerStates:
+    - cavefungus
+    - cavefungusstack
+  - type: Tag
+    tags:
+      - RP14cavefungustag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducegutshroom
+  name: Gutshroom
+  description: A gutshroom fungus.
+  components:
+  - type: Sprite
+    state: gutshroom
+    layers:
+    - state: gutshroom
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackgutshroom
+    count: 1
+    baseLayer: base
+    layerStates:
+    - gutshroom
+    - gutshroomstack
+  - type: Tag
+    tags:
+      - RP14gutshroomtag
+      - RP14croptag
+
+#MARK: Cave Irradiated
+
+- type: entity
+  parent: RP14FloraProduceIrradiated
+  id: RP14FloraProduceenlightenedfungus
+  name: Enlightened Fungus
+  description: A enlightened fungus.
+  components:
+  - type: Sprite
+    state: enlightenedfungus
+    layers:
+    - state: enlightenedfungus
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackenlightenedfungus
+    count: 1
+    baseLayer: base
+    layerStates:
+    - enlightenedfungus
+    - enlightenedfungusstack
+  - type: Tag
+    tags:
+      - RP14enlightenedfungustag
+      - RP14croptag
+
+#MARK: Cave Bioluminescent
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducefeverblossom
+  name: Fever Blossom
+  description: A fever blossom.
+  components:
+  - type: Sprite
+    state: feverblossom
+    layers:
+    - state: feverblossom
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackfeverblossom
+    count: 1
+    baseLayer: base
+    layerStates:
+    - feverblossom
+    - feverblossomstack
+  - type: Tag
+    tags:
+      - RP14feverblossomtag
+      - RP14croptag
+  - type: PointLight
+    radius: 1.5 
+    energy: 0.7 
+    color: "#93faf9"
+    castShadows: false
+    netsync: false
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProduceglowingfungus
+  name: Glowing Fungus
+  description: A glowing fungus.
+  components:
+  - type: Sprite
+    state: glowingfungus
+    layers:
+    - state: glowingfungus
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackglowingfungus
+    count: 1
+    baseLayer: base
+    layerStates:
+    - glowingfungus
+    - glowingfungusstack
+  - type: Tag
+    tags:
+      - RP14glowingfungustag
+      - RP14croptag
+  - type: PointLight
+    radius: 1.5 
+    energy: 0.7 
+    color: "#2CFA1F"
+    castShadows: false
+    netsync: false
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducekaleidopore
+  name: Kaleidopore
+  description: A kaleidopore.
+  components:
+  - type: Sprite
+    state: kaleidopore
+    layers:
+    - state: kaleidopore
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackkaleidopore
+    count: 1
+    baseLayer: base
+    layerStates:
+    - kaleidopore
+    - kaleidoporestack
+  - type: Tag
+    tags:
+      - RP14kaleidoporetag
+      - RP14croptag
+  - type: PointLight
+    radius: 1.5 
+    energy: 0.7 
+    color: "#c57295"
+    castShadows: false
+    netsync: false
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducemutantcavefungus
+  name: Mutant Cave Fungus
+  description: A mutant cave fungus.
+  components:
+  - type: Sprite
+    state: mutantcavefungus
+    layers:
+    - state: mutantcavefungus
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackmutantcavefungus
+    count: 1
+    baseLayer: base
+    layerStates:
+    - mutantcavefungus
+    - mutantcavefungusstack
+  - type: Tag
+    tags:
+      - RP14mutantcavefungustag
+      - RP14croptag
+  - type: PointLight
+    radius: 1.5 
+    energy: 0.7 
+    color: "#91b537"
+    castShadows: false
+    netsync: false
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducemutshootfungus
+  name: Mutshoot Fungus
+  description: A mutshoot fungus.
+  components:
+  - type: Sprite
+    state: mutshootfungus
+    layers:
+    - state: mutshootfungus
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackmutshootfungus
+    count: 1
+    baseLayer: base
+    layerStates:
+    - mutshootfungus
+    - mutshootfungusstack
+  - type: Tag
+    tags:
+      - RP14mutshootfungustag
+      - RP14croptag
+  - type: PointLight
+    radius: 1.5 
+    energy: 0.7 
+    color: "#fc792a"
+    castShadows: false
+    netsync: false
+
+#MARK: Aquatic
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProduceblackbloodleaf
+  name: Black Bloodleaf
+  description: A black bloodleaf.
+  components:
+  - type: Sprite
+    state: blackbloodleaf
+    layers:
+    - state: blackbloodleaf
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackblackbloodleaf
+    count: 1
+    baseLayer: base
+    layerStates:
+    - blackbloodleaf
+    - blackbloodleafstack
+  - type: Tag
+    tags:
+      - RP14blackbloodleaftag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducebloodleaf
+  name: Bloodleaf
+  description: A bloodleaf.
+  components:
+  - type: Sprite
+    state: bloodleaf
+    layers:
+    - state: bloodleaf
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackbloodleaf
+    count: 1
+    baseLayer: base
+    layerStates:
+    - bloodleaf
+    - bloodleafstack
+  - type: Tag
+    tags:
+      - RP14bloodleaftag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducemoistradkelppod
+  name: Moist Radkelp Pod
+  description: A moist radkelp pod.
+  components:
+  - type: Sprite
+    state: moistradkelppod
+    layers:
+    - state: moistradkelppod
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackmoistradkelppod
+    count: 1
+    baseLayer: base
+    layerStates:
+    - moistradkelppod
+    - moistradkelppodstack
+  - type: Tag
+    tags:
+      - RP14moistradkelppodtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceInedible
+  id: RP14FloraProduceseaplantbranch
+  name: Sea Plant Branch
+  description: A sea plant branch.
+  components:
+  - type: Sprite
+    state: seaplantbranch
+    layers:
+    - state: seaplantbranch
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackseaplantbranch
+    count: 1
+    baseLayer: base
+    layerStates:
+    - seaplantbranch
+    - seaplantbranchstack
+  - type: Tag
+    tags:
+      - RP14seaplantbranchtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducesnaptailreed
+  name: Snaptail Reed
+  description: A snaptail reed.
+  components:
+  - type: Sprite
+    state: snaptailreed
+    layers:
+    - state: snaptailreed
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stacksnaptailreed
+    count: 1
+    baseLayer: base
+    layerStates:
+    - snaptailreed
+    - snaptailreedstack
+  - type: Tag
+    tags:
+      - RP14snaptailreedtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdible
+  id: RP14FloraProducetarberries
+  name: Tarberries
+  description: Some tarberries.
+  components:
+  - type: Sprite
+    state: tarberries
+    layers:
+    - state: tarberries
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stacktarberries
+    count: 1
+    baseLayer: base
+    layerStates:
+    - tarberries
+    - tarberriesstack
+  - type: Tag
+    tags:
+      - RP14tarberriestag
+      - RP14croptag
+
+#MARK: Aquatic Irradiated
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducecrackletailreed
+  name: Crackletail Reed
+  description: A crackletail reed.
+  components:
+  - type: Sprite
+    state: crackletailreed
+    layers:
+    - state: crackletailreed
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackcrackletailreed
+    count: 1
+    baseLayer: base
+    layerStates:
+    - crackletailreed
+    - crackletailreedstack
+  - type: Tag
+    tags:
+      - RP14crackletailreedtag
+      - RP14croptag
+
+#MARK: Aquatic Bioluminescent
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducehalflifehips
+  name: Half-life Hips Berries
+  description: Some half-life hips berries.
+  components:
+  - type: Sprite
+    state: halflifehips
+    layers:
+    - state: halflifehips
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackhalflifehips
+    count: 1
+    baseLayer: base
+    layerStates:
+    - halflifehips
+    - halflifehipsstack
+  - type: Tag
+    tags:
+      - RP14halflifehipstag
+      - RP14croptag
+  - type: PointLight
+    radius: 1.5 
+    energy: 0.7 
+    color: "#a335dc"
+    castShadows: false
+    netsync: false
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducelureweed
+  name: Lureweed
+  description: A lureweed.
+  components:
+  - type: Sprite
+    state: lureweed
+    layers:
+    - state: lureweed
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stacklureweed
+    count: 1
+    baseLayer: base
+    layerStates:
+    - lureweed
+    - lureweedstack
+  - type: Tag
+    tags:
+      - RP14lureweedtag
+      - RP14croptag
+  - type: PointLight
+    radius: 1.5 
+    energy: 0.7 
+    color: "#fffff4"
+    castShadows: false
+    netsync: false
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducequantumleaf
+  name: Quantumleaf
+  description: A quantumleaf.
+  components:
+  - type: Sprite
+    state: quantumleaf
+    layers:
+    - state: quantumleaf
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackquantumleaf
+    count: 1
+    baseLayer: base
+    layerStates:
+    - quantumleaf
+    - quantumleafstack
+  - type: Tag
+    tags:
+      - RP14quantumleaftag
+      - RP14croptag
+  - type: PointLight
+    radius: 1.5 
+    energy: 0.7 
+    color: "#81e6df"
+    castShadows: false
+    netsync: false
+
+#MARK: Dangerous 
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducecorpseflowerstamen
+  name: Corpse Flower Stamen
+  description: A corpse flower stamen.
+  components:
+  - type: Sprite
+    state: corpseflowerstamen
+    layers:
+    - state: corpseflowerstamen
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackcorpseflowerstamen
+    count: 1
+    baseLayer: base
+    layerStates:
+    - corpseflowerstamen
+    - corpseflowerstamenstack
+  - type: Tag
+    tags:
+      - RP14corpseflowerstamentag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceIrradiated
+  id: RP14FloraProduceirradiatedpitcherplantpod
+  name: Irradiated Pitcher Plant Pod
+  description: An irradiated pitcher plant pod.
+  components:
+  - type: Sprite
+    state: irradiatedpitcherplantpod
+    layers:
+    - state: irradiatedpitcherplantpod
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackirradiatedpitcherplantpod
+    count: 1
+    baseLayer: base
+    layerStates:
+    - irradiatedpitcherplantpod
+    - irradiatedpitcherplantpodstack
+  - type: Tag
+    tags:
+      - RP14irradiatedpitcherplantpodtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceIrradiated
+  id: RP14FloraProducepitcherplantpod
+  name: Pitcher Plant Pod
+  description: A pitcher plant pod.
+  components:
+  - type: Sprite
+    state: pitcherplantpod
+    layers:
+    - state: pitcherplantpod
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackpitcherplantpod
+    count: 1
+    baseLayer: base
+    layerStates:
+    - pitcherplantpod
+    - pitcherplantpodstack
+  - type: Tag
+    tags:
+      - RP14pitcherplantpodtag
+      - RP14croptag
+
+#MARK: Experimental
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProduceexperimentnrt001leaf
+  name: Experiment NRT-001 Leaf
+  description: An experiment NRT-001 leaf.
+  components:
+  - type: Sprite
+    state: experimentnrt001leaf
+    layers:
+    - state: experimentnrt001leaf
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackexperimentnrt001leaf
+    count: 1
+    baseLayer: base
+    layerStates:
+    - experimentnrt001leaf
+    - experimentnrt001leafstack
+  - type: Tag
+    tags:
+      - RP14experimentnrt001leaftag
+      - RP14croptag
+  - type: PointLight
+    radius: 1.5 
+    energy: 0.7 
+    color: "#9cebfb"
+    castShadows: false
+    netsync: false
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducestranglerbloom
+  name: Strangler Bloom
+  description: A strangler bloom.
+  components:
+  - type: Sprite
+    state: stranglerbloom
+    layers:
+    - state: stranglerbloom
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackstranglerbloom
+    count: 1
+    baseLayer: base
+    layerStates:
+    - stranglerbloom
+    - stranglerbloomstack
+  - type: Tag
+    tags:
+      - RP14stranglerbloomtag
+      - RP14croptag
+  - type: PointLight
+    radius: 1.5 
+    energy: 0.7 
+    color: "#fdffb4"
+    castShadows: false
+    netsync: false
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProducestranglerpod
+  name: Strangler Pod
+  description: A strangler pod.
+  components:
+  - type: Sprite
+    state: stranglerpod
+    layers:
+    - state: stranglerpod
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackstranglerpod
+    count: 1
+    baseLayer: base
+    layerStates:
+    - stranglerpod
+    - stranglerpodstack
+  - type: Tag
+    tags:
+      - RP14stranglerpodtag
+      - RP14croptag
+
+- type: entity
+  parent: RP14FloraProduceEdibleWithCaution
+  id: RP14FloraProduceunityrose
+  name: Unity Rose Flower
+  description: A unity rose flower.
+  components:
+  - type: Sprite
+    state: unityrose
+    layers:
+    - state: unityrose
+      map: ["base"]
+  #Misfits Fix: Re-enabled Stack — map entities require StackComponent to deserialize (was commented out but maps still reference it)
+  - type: Stack
+    stackType: stackunityrose
+    count: 1
+    baseLayer: base
+    layerStates:
+    - unityrose
+    - unityrosestack
+  - type: Tag
+    tags:
+      - RP14unityrosetag
+      - RP14croptag

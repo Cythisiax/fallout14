@@ -1,0 +1,2479 @@
+#MARK: Potted Planter Plants
+
+#MARK: To Be Added
+# Consider Potential Future Add of Window/Wall Mount Side Variant of All Plants (A LOT OF WORK if going outside reference ~140 Plant Sprites)
+# Consider Adding Custom Sounds To Throwing and Breaking
+# At this time a nested pointlight system within the maplayers is not possible unless C# is made to point back to the relevant parent plant and take its pointlighting from falloutplants.yml
+
+#MARK: Model
+
+#      xxx:
+#        whitelist:
+#          tags:
+#          - RP14xxxtag
+
+#MARK: Potted Planters
+
+- type: entity
+  parent: BaseItem
+  id: RP14pottedplanterbase
+  name: Potted Plant
+  abstract: true
+  components:
+  - type: Sprite
+    drawdepth: Overdoors
+  - type: InteractionOutline
+  - type: Storage
+    grid:
+    - 0,0,0,1
+    maxItemSize: Small
+    defaultStorageOrientation: Vertical
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+  - type: Item
+    size: Ginormous
+  - type: Anchorable
+
+#MARK: Base Reference
+
+- type: entity
+  parent: RP14pottedplanterbase
+  id: RP14pottedplanterred
+  name: Red Planter Pot
+  description: A red pot for placing crops into.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Structures/Decoration/Planters/fallout_planter.rsi
+    state: planter_empty_red
+    whitelist:
+      tags:
+       - RP14croptag
+  - type: ItemMapper
+    mapLayers:
+      aftershockstalk:
+        whitelist:
+          tags:
+          - RP14aftershockcorntag
+      afterwindvine:
+        whitelist:
+          tags:
+          - RP14afterwindvinetag
+      agaveplant:
+        whitelist:
+          tags:
+          - RP14nevadaagavefruittag
+      aloevera:
+        whitelist:
+          tags:
+          - RP14aloeveratag
+      anglerplant:
+        whitelist:
+          tags:
+          - RP14lureweedtag
+      appletree:
+        whitelist:
+          tags:
+          - RP14appletag
+      ashblossom:
+        whitelist:
+          tags:
+          - RP14ashblossomtag
+      ashrose:
+        whitelist:
+          tags:
+          - RP14ashrosetag
+      aster:
+        whitelist:
+          tags:
+          - RP14astertag
+      bananayucca:
+        whitelist:
+          tags:
+          - RP14bananayuccafruittag
+      barrelcactus:
+        whitelist:
+          tags:
+          - RP14barrelcactusfruittag
+      blackberrybush:
+        whitelist:
+          tags:
+          - RP14blackberrytag
+      blackbloodleaf:
+        whitelist:
+          tags:
+          - RP14blackbloodleaftag
+      blackpepperplant:
+        whitelist:
+          tags:
+          - RP14pepperclustertag
+      blastberry:
+        whitelist:
+          tags:
+          - RP14blastberrytag
+      blastcap:
+        whitelist:
+          tags:
+          - RP14blastcaptag
+      bleachdogwood:
+        whitelist:
+          tags:
+          - RP14bleachdogwoodbarktag
+      blight:
+        whitelist:
+          tags:
+          - RP14blighttag
+      bloodleaf:
+        whitelist:
+          tags:
+          - RP14bloodleaftag
+      bombberry:
+        whitelist:
+          tags:
+          - RP14bombberriestag
+      boombloom:
+        whitelist:
+          tags:
+          - RP14boombloomtag
+      brainfungus:
+        whitelist:
+          tags:
+          - RP14brainfungustag
+      brightblight:
+        whitelist:
+          tags:
+          - RP14brightblighttag
+      brocflower:
+        whitelist:
+          tags:
+          - RP14brocflowertag
+      buffalogourd:
+        whitelist:
+          tags:
+          - RP14buffalogourdtag
+      cabbage:
+        whitelist:
+          tags:
+          - RP14cabbagetag
+      candykill:
+        whitelist:
+          tags:
+          - RP14candykilltag
+      carnalweeper:
+        whitelist:
+          tags:
+          - RP14carnalweepertag
+      carrotflower:
+        whitelist:
+          tags:
+          - RP14carrottag
+          - RP14carrotflowertag
+      cavefungus:
+        whitelist:
+          tags:
+          - RP14cavefungustag
+      cherrytree:
+        whitelist:
+          tags:
+          - RP14cherriestag
+      chilipepperplant:
+        whitelist:
+          tags:
+          - RP14chilipeppertag
+      cocoatree:
+        whitelist:
+          tags:
+          - RP14cacaopodtag
+      coconutpalmtree:
+        whitelist:
+          tags:
+          - RP14coconuttag
+      coffeeplant:
+        whitelist:
+          tags:
+          - RP14coffeebeanstag
+      cornstalk:
+        whitelist:
+          tags:
+          - RP14corntag
+      corpseflower:
+        whitelist:
+          tags:
+          - RP14corpseflowerstamentag
+      cottonplant:
+        whitelist:
+          tags:
+          - RP14cottontag
+      coyotetobaccoplant:
+        whitelist:
+          tags:
+          - RP14coyotetobaccoleavestag
+      crackletailplant:
+        whitelist:
+          tags:
+          - RP14crackletailreedtag
+      cranberry:
+        whitelist:
+          tags:
+          - RP14cranberriestag
+      crystalcup:
+        whitelist:
+          tags:
+          - RP14crystalcuptag
+      daffodil:
+        whitelist:
+          tags:
+          - RP14daffodiltag
+      datepalmtree:
+        whitelist:
+          tags:
+          - RP14datefruittag
+      datura:
+        whitelist:
+          tags:
+          - RP14daturaflowertag
+          - RP14daturanatag
+      deadtree:
+        whitelist:
+          tags:
+          - RP14branchtag
+      embergold:
+        whitelist:
+          tags:
+          - RP14embergoldtag
+      enlightenedfungus:
+        whitelist:
+          tags:
+          - RP14enlightenedfungustag
+      experimentnrt001:
+        whitelist:
+          tags:
+          - RP14experimentnrt001leaftag
+      fern:
+        whitelist:
+          tags:
+          - RP14fernflowertag
+      feverblossom:
+        whitelist:
+          tags:
+          - RP14feverblossomtag
+      firecap:
+        whitelist:
+          tags:
+          - RP14firecaptag
+      firecrackerberry:
+        whitelist:
+          tags:
+          - RP14firecrackerberriestag
+      fissionfruit:
+        whitelist:
+          tags:
+          - RP14fissionfruittag
+      flashfern:
+        whitelist:
+          tags:
+          - RP14flashfernflowertag
+      gammadogwoodtree:
+        whitelist:
+          tags:
+          - RP14gammadogwoodbarktag
+      garlicplant:
+        whitelist:
+          tags:
+          - RP14garlictag
+      geigerblossom:
+        whitelist:
+          tags:
+          - RP14geigerblossomtag
+      giantpitcherplant:
+        whitelist:
+          tags:
+          - RP14pitcherplantpodtag
+      gigablossom:
+        whitelist:
+          tags:
+          - RP14gigablossomtag
+      gigagrain:
+        whitelist:
+          tags:
+          - RP14gigagraintag
+      ginseng:
+        whitelist:
+          tags:
+          - RP14ginsengroottag
+      gloamsaptree:
+        whitelist:
+          tags:
+          - RP14gloamsaptag
+      glorybell:
+        whitelist:
+          tags:
+          - RP14glorybelltag
+      glowingfungus:
+        whitelist:
+          tags:
+          - RP14glowingfungustag
+      glowingresintree:
+        whitelist:
+          tags:
+          - RP14glowingresintag
+      goldfingerbananatree:
+        whitelist:
+          tags:
+          - RP14bananatag
+      gourdvine:
+        whitelist:
+          tags:
+          - RP14gourdtag
+          - RP14gourdblossomtag
+      grapevine:
+        whitelist:
+          tags:
+          - RP14grapestag
+      greeninvader:
+        whitelist:
+          tags:
+          - RP14greeninvadertag
+      gutshroom:
+        whitelist:
+          tags:
+          - RP14gutshroomtag
+      halflifehips:
+        whitelist:
+          tags:
+          - RP14halflifehipstag
+      hollyhock:
+        whitelist:
+          tags:
+          - RP14hollyhocktag
+      honeymesquitetree:
+        whitelist:
+          tags:
+          - RP14honeymesquitepodtag
+      hubflower:
+        whitelist:
+          tags:
+          - RP14hubflowertag
+      irradiatedpitcherplant:
+        whitelist:
+          tags:
+          - RP14irradiatedpitcherplantpodtag
+      irradiatedprickeyeplant:
+        whitelist:
+          tags:
+          - RP14irradiatedprickeyetag
+      irradiatedthistle:
+        whitelist:
+          tags:
+          - RP14irradiatedthistletag
+      irradiroot:
+        whitelist:
+          tags:
+          - RP14irradiroottag
+      jalapenoplant:
+        whitelist:
+          tags:
+          - RP14jalapenopeppertag
+      junipertree:
+        whitelist:
+          tags:
+          - RP14juniperberriestag
+      kaleidopore:
+        whitelist:
+          tags:
+          - RP14kaleidoporetag
+      kilotoncreeper:
+        whitelist:
+          tags:
+          - RP14kilotoncreeperberriestag
+      lemontree:
+        whitelist:
+          tags:
+          - RP14lemontag
+      limetree:
+        whitelist:
+          tags:
+          - RP14limetag
+      maizestalk:
+        whitelist:
+          tags:
+          - RP14maizetag
+      marigold:
+        whitelist:
+          tags:
+          - RP14marigoldtag
+      marijuanaplant:
+        whitelist:
+          tags:
+          - RP14marijuanaleaftag
+      megaslothmushroom:
+        whitelist:
+          tags:
+          - RP14megaslothmushroomtag
+      megatonblossom:
+        whitelist:
+          tags:
+          - RP14megatonmelonblossomtag
+      melon:
+        whitelist:
+          tags:
+          - RP14melontag
+          - RP14melonblossomtag
+      moistradkelp:
+        whitelist:
+          tags:
+          - RP14moistradkelppodtag
+      mustardplant:
+        whitelist:
+          tags:
+          - RP14mustardflowertag
+      mutantcavefungus:
+        whitelist:
+          tags:
+          - RP14mutantcavefungustag
+      mutfruit:
+        whitelist:
+          tags:
+          - RP14mutfruittag
+      mutshootfungus:
+        whitelist:
+          tags:
+          - RP14mutshootfungustag
+      neutronpod:
+        whitelist:
+          tags:
+          - RP14neutronpodstag
+      nukarootplant:
+        whitelist:
+          tags:
+          - RP14nukaroottag
+      onionplant:
+        whitelist:
+          tags:
+          - RP14oniontag
+      orangetree:
+        whitelist:
+          tags:
+          - RP14orangetag
+      pansy:
+        whitelist:
+          tags:
+          - RP14pansytag
+      peartree:
+        whitelist:
+          tags:
+          - RP14peartag
+      pineappleplant:
+        whitelist:
+          tags:
+          - RP14pineappletag
+      pinesapling:
+        whitelist:
+          tags:
+          - RP14pineconetag
+      pintobeanplant:
+        whitelist:
+          tags:
+          - RP14pintobeanpodtag
+      pinyonpine:
+        whitelist:
+          tags:
+          - RP14pinyonnutstag
+      potatoplant:
+        whitelist:
+          tags:
+          - RP14potatotag
+      prickeyeplant:
+        whitelist:
+          tags:
+          - RP14prickeyetag
+      pricklypearcactus:
+        whitelist:
+          tags:
+          - RP14pricklypearfruittag
+      pumpkin:
+        whitelist:
+          tags:
+          - RP14pumpkintag
+      pungafruit:
+        whitelist:
+          tags:
+          - RP14pungafruittag
+      quantumleaf:
+        whitelist:
+          tags:
+          - RP14quantumleaftag
+      radberry:
+        whitelist:
+          tags:
+          - RP14radberrytag
+      radlily:
+        whitelist:
+          tags:
+          - RP14radlilytag
+      radrose:
+        whitelist:
+          tags:
+          - RP14radrosetag
+      raydodendron:
+        whitelist:
+          tags:
+          - RP14raydodendronflowertag
+      razorgrain:
+        whitelist:
+          tags:
+          - RP14razorgraintag
+      redhotbloom:
+        whitelist:
+          tags:
+          - RP14redhotbloomtag
+      rhododendron:
+        whitelist:
+          tags:
+          - RP14rhododendronflowertag
+      riceplant:
+        whitelist:
+          tags:
+          - RP14ricetag
+      seaplant:
+        whitelist:
+          tags:
+          - RP14seaplantbranchtag
+      seesprout:
+        whitelist:
+          tags:
+          - RP14seesprouttag
+      siltbeanplant:
+        whitelist:
+          tags:
+          - RP14siltbeanstag
+      snaptailplant:
+        whitelist:
+          tags:
+          - RP14snaptailreedtag
+      sootflower:
+        whitelist:
+          tags:
+          - RP14sootflowertag
+      starlace:
+        whitelist:
+          tags:
+          - RP14starlacetag
+      starlightcreeper:
+        whitelist:
+          tags:
+          - RP14starlightberriestag
+      stranglerplant:
+        whitelist:
+          tags:
+          - RP14stranglerbloomtag
+          - RP14stranglerpodtag
+      sugarcane:
+        whitelist:
+          tags:
+          - RP14sugarcanestalktag
+      tarberry:
+        whitelist:
+          tags:
+          - RP14tarberriestag
+      tato:
+        whitelist:
+          tags:
+          - RP14tatotag
+          - RP14tatoflowertag
+      teaplant:
+        whitelist:
+          tags:
+          - RP14tealeavestag
+      thistle:
+        whitelist:
+          tags:
+          - RP14thistletag
+      tomatoplant:
+        whitelist:
+          tags:
+          - RP14tomatotag
+      toxicsootflower:
+        whitelist:
+          tags:
+          - RP14toxicsootflowertag
+      unityrose:
+        whitelist:
+          tags:
+          - RP14unityrosetag
+      wheatplant:
+        whitelist:
+          tags:
+          - RP14wheattag
+      whitehorsenettleplant:
+        whitelist:
+          tags:
+          - RP14whitehorsenettleberriestag
+      xanderroot:
+        whitelist:
+          tags:
+          - RP14xanderroottag
+    sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_plant.rsi
+  - type: Appearance
+
+- type: entity
+  parent: RP14pottedplanterred
+  id: RP14pottedplantergreen
+  name: Green Planter Pot
+  description: A green pot for placing crops into.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Structures/Decoration/Planters/fallout_planter.rsi
+    state: planter_empty_green
+
+- type: entity
+  parent: RP14pottedplanterred
+  id: RP14pottedplanterteal
+  name: Teal Planter Pot
+  description: A teal pot for placing crops into.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Structures/Decoration/Planters/fallout_planter.rsi
+    state: planter_empty_teal
+
+- type: entity
+  parent: RP14pottedplanterred
+  id: RP14pottedplanterstone
+  name: Stone Planter Pot
+  description: A stone pot for placing crops into.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Structures/Decoration/Planters/fallout_planter.rsi
+    state: planter_empty_stone
+
+- type: entity
+  parent: RP14pottedplanterred
+  id: RP14pottedplanterwood
+  name: Wood Planter Box
+  description: A wood box for placing crops into.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Structures/Decoration/Planters/fallout_planter.rsi
+    state: planter_empty_wood
+
+- type: entity
+  parent: RP14pottedplanterred
+  id: RP14pottedplanterredclean
+  name: Pristine Red Planter Pot
+  description: A pristine red pot for placing crops into.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Structures/Decoration/Planters/fallout_planter.rsi
+    state: planter_empty_red_clean
+
+- type: entity
+  parent: RP14pottedplanterred
+  id: RP14pottedplantergreenclean
+  name: Pristine Green Planter Pot
+  description: A pristine green pot for placing crops into.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Structures/Decoration/Planters/fallout_planter.rsi
+    state: planter_empty_green_clean
+
+- type: entity
+  parent: RP14pottedplanterred
+  id: RP14pottedplantertealclean
+  name: Pristine Teal Planter Pot
+  description: A pristine teal pot for placing crops into.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Structures/Decoration/Planters/fallout_planter.rsi
+    state: planter_empty_teal_clean
+
+#MARK: Tall Reference
+
+- type: entity
+  parent: RP14pottedplanterbase
+  id: RP14pottedplanterredtall
+  name: Tall Red Planter Pot
+  description: A tall red pot for placing crops into.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Structures/Decoration/Planters/fallout_planter.rsi
+    state: planter_empty_tall_red
+    whitelist:
+      tags:
+       - RP14croptag
+  - type: ItemMapper
+    mapLayers:
+      aftershockstalktall:
+        whitelist:
+          tags:
+          - RP14aftershockcorntag
+      afterwindvinetall:
+        whitelist:
+          tags:
+          - RP14afterwindvinetag
+      agaveplanttall:
+        whitelist:
+          tags:
+          - RP14nevadaagavefruittag
+      aloeveratall:
+        whitelist:
+          tags:
+          - RP14aloeveratag
+      anglerplanttall:
+        whitelist:
+          tags:
+          - RP14lureweedtag
+      appletreetall:
+        whitelist:
+          tags:
+          - RP14appletag
+      ashblossomtall:
+        whitelist:
+          tags:
+          - RP14ashblossomtag
+      ashrosetall:
+        whitelist:
+          tags:
+          - RP14ashrosetag
+      astertall:
+        whitelist:
+          tags:
+          - RP14astertag
+      bananayuccatall:
+        whitelist:
+          tags:
+          - RP14bananayuccafruittag
+      barrelcactustall:
+        whitelist:
+          tags:
+          - RP14barrelcactusfruittag
+      blackberrybushtall:
+        whitelist:
+          tags:
+          - RP14blackberrytag
+      blackbloodleaftall:
+        whitelist:
+          tags:
+          - RP14blackbloodleaftag
+      blackpepperplanttall:
+        whitelist:
+          tags:
+          - RP14pepperclustertag
+      blastberrytall:
+        whitelist:
+          tags:
+          - RP14blastberrytag
+      blastcaptall:
+        whitelist:
+          tags:
+          - RP14blastcaptag
+      bleachdogwoodtall:
+        whitelist:
+          tags:
+          - RP14bleachdogwoodbarktag
+      blighttall:
+        whitelist:
+          tags:
+          - RP14blighttag
+      bloodleaftall:
+        whitelist:
+          tags:
+          - RP14bloodleaftag
+      bombberrytall:
+        whitelist:
+          tags:
+          - RP14bombberriestag
+      boombloomtall:
+        whitelist:
+          tags:
+          - RP14boombloomtag
+      brainfungustall:
+        whitelist:
+          tags:
+          - RP14brainfungustag
+      brightblighttall:
+        whitelist:
+          tags:
+          - RP14brightblighttag
+      brocflowertall:
+        whitelist:
+          tags:
+          - RP14brocflowertag
+      buffalogourdtall:
+        whitelist:
+          tags:
+          - RP14buffalogourdtag
+      cabbagetall:
+        whitelist:
+          tags:
+          - RP14cabbagetag
+      candykilltall:
+        whitelist:
+          tags:
+          - RP14candykilltag
+      carnalweepertall:
+        whitelist:
+          tags:
+          - RP14carnalweepertag
+      carrotflowertall:
+        whitelist:
+          tags:
+          - RP14carrottag
+          - RP14carrotflowertag
+      cavefungustall:
+        whitelist:
+          tags:
+          - RP14cavefungustag
+      cherrytreetall:
+        whitelist:
+          tags:
+          - RP14cherriestag
+      chilipepperplanttall:
+        whitelist:
+          tags:
+          - RP14chilipeppertag
+      cocoatreetall:
+        whitelist:
+          tags:
+          - RP14cacaopodtag
+      coconutpalmtreetall:
+        whitelist:
+          tags:
+          - RP14coconuttag
+      coffeeplanttall:
+        whitelist:
+          tags:
+          - RP14coffeebeanstag
+      cornstalktall:
+        whitelist:
+          tags:
+          - RP14corntag
+      corpseflowertall:
+        whitelist:
+          tags:
+          - RP14corpseflowerstamentag
+      cottonplanttall:
+        whitelist:
+          tags:
+          - RP14cottontag
+      coyotetobaccoplanttall:
+        whitelist:
+          tags:
+          - RP14coyotetobaccoleavestag
+      crackletailplanttall:
+        whitelist:
+          tags:
+          - RP14crackletailreedtag
+      cranberrytall:
+        whitelist:
+          tags:
+          - RP14cranberriestag
+      crystalcuptall:
+        whitelist:
+          tags:
+          - RP14crystalcuptag
+      daffodiltall:
+        whitelist:
+          tags:
+          - RP14daffodiltag
+      datepalmtreetall:
+        whitelist:
+          tags:
+          - RP14datefruittag
+      daturatall:
+        whitelist:
+          tags:
+          - RP14daturaflowertag
+          - RP14daturanatag
+      deadtreetall:
+        whitelist:
+          tags:
+          - RP14branchtag
+      embergoldtall:
+        whitelist:
+          tags:
+          - RP14embergoldtag
+      enlightenedfungustall:
+        whitelist:
+          tags:
+          - RP14enlightenedfungustag
+      experimentnrt001tall:
+        whitelist:
+          tags:
+          - RP14experimentnrt001leaftag
+      ferntall:
+        whitelist:
+          tags:
+          - RP14fernflowertag
+      feverblossomtall:
+        whitelist:
+          tags:
+          - RP14feverblossomtag
+      firecaptall:
+        whitelist:
+          tags:
+          - RP14firecaptag
+      firecrackerberrytall:
+        whitelist:
+          tags:
+          - RP14firecrackerberriestag
+      fissionfruittall:
+        whitelist:
+          tags:
+          - RP14fissionfruittag
+      flashferntall:
+        whitelist:
+          tags:
+          - RP14flashfernflowertag
+      gammadogwoodtreetall:
+        whitelist:
+          tags:
+          - RP14gammadogwoodbarktag
+      garlicplanttall:
+        whitelist:
+          tags:
+          - RP14garlictag
+      geigerblossomtall:
+        whitelist:
+          tags:
+          - RP14geigerblossomtag
+      giantpitcherplanttall:
+        whitelist:
+          tags:
+          - RP14pitcherplantpodtag
+      gigablossomtall:
+        whitelist:
+          tags:
+          - RP14gigablossomtag
+      gigagraintall:
+        whitelist:
+          tags:
+          - RP14gigagraintag
+      ginsengtall:
+        whitelist:
+          tags:
+          - RP14ginsengroottag
+      gloamsaptreetall:
+        whitelist:
+          tags:
+          - RP14gloamsaptag
+      glorybelltall:
+        whitelist:
+          tags:
+          - RP14glorybelltag
+      glowingfungustall:
+        whitelist:
+          tags:
+          - RP14glowingfungustag
+      glowingresintreetall:
+        whitelist:
+          tags:
+          - RP14glowingresintag
+      goldfingerbananatreetall:
+        whitelist:
+          tags:
+          - RP14bananatag
+      gourdvinetall:
+        whitelist:
+          tags:
+          - RP14gourdtag
+          - RP14gourdblossomtag
+      grapevinetall:
+        whitelist:
+          tags:
+          - RP14grapestag
+      greeninvadertall:
+        whitelist:
+          tags:
+          - RP14greeninvadertag
+      gutshroomtall:
+        whitelist:
+          tags:
+          - RP14gutshroomtag
+      halflifehipstall:
+        whitelist:
+          tags:
+          - RP14halflifehipstag
+      hollyhocktall:
+        whitelist:
+          tags:
+          - RP14hollyhocktag
+      honeymesquitetreetall:
+        whitelist:
+          tags:
+          - RP14honeymesquitepodtag
+      hubflowertall:
+        whitelist:
+          tags:
+          - RP14hubflowertag
+      irradiatedpitcherplanttall:
+        whitelist:
+          tags:
+          - RP14irradiatedpitcherplantpodtag
+      irradiatedprickeyeplanttall:
+        whitelist:
+          tags:
+          - RP14irradiatedprickeyetag
+      irradiatedthistletall:
+        whitelist:
+          tags:
+          - RP14irradiatedthistletag
+      irradiroottall:
+        whitelist:
+          tags:
+          - RP14irradiroottag
+      jalapenoplanttall:
+        whitelist:
+          tags:
+          - RP14jalapenopeppertag
+      junipertreetall:
+        whitelist:
+          tags:
+          - RP14juniperberriestag
+      kaleidoporetall:
+        whitelist:
+          tags:
+          - RP14kaleidoporetag
+      kilotoncreepertall:
+        whitelist:
+          tags:
+          - RP14kilotoncreeperberriestag
+      lemontreetall:
+        whitelist:
+          tags:
+          - RP14lemontag
+      limetreetall:
+        whitelist:
+          tags:
+          - RP14limetag
+      maizestalktall:
+        whitelist:
+          tags:
+          - RP14maizetag
+      marigoldtall:
+        whitelist:
+          tags:
+          - RP14marigoldtag
+      marijuanaplanttall:
+        whitelist:
+          tags:
+          - RP14marijuanaleaftag
+      megaslothmushroomtall:
+        whitelist:
+          tags:
+          - RP14megaslothmushroomtag
+      megatonblossomtall:
+        whitelist:
+          tags:
+          - RP14megatonmelonblossomtag
+      melontall:
+        whitelist:
+          tags:
+          - RP14melontag
+          - RP14melonblossomtag
+      moistradkelptall:
+        whitelist:
+          tags:
+          - RP14moistradkelppodtag
+      mustardplanttall:
+        whitelist:
+          tags:
+          - RP14mustardflowertag
+      mutantcavefungustall:
+        whitelist:
+          tags:
+          - RP14mutantcavefungustag
+      mutfruittall:
+        whitelist:
+          tags:
+          - RP14mutfruittag
+      mutshootfungustall:
+        whitelist:
+          tags:
+          - RP14mutshootfungustag
+      neutronpodtall:
+        whitelist:
+          tags:
+          - RP14neutronpodstag
+      nukarootplanttall:
+        whitelist:
+          tags:
+          - RP14nukaroottag
+      onionplanttall:
+        whitelist:
+          tags:
+          - RP14oniontag
+      orangetreetall:
+        whitelist:
+          tags:
+          - RP14orangetag
+      pansytall:
+        whitelist:
+          tags:
+          - RP14pansytag
+      peartreetall:
+        whitelist:
+          tags:
+          - RP14peartag
+      pineappleplanttall:
+        whitelist:
+          tags:
+          - RP14pineappletag
+      pinesaplingtall:
+        whitelist:
+          tags:
+          - RP14pineconetag
+      pintobeanplanttall:
+        whitelist:
+          tags:
+          - RP14pintobeanpodtag
+      pinyonpinetall:
+        whitelist:
+          tags:
+          - RP14pinyonnutstag
+      potatoplanttall:
+        whitelist:
+          tags:
+          - RP14potatotag
+      prickeyeplanttall:
+        whitelist:
+          tags:
+          - RP14prickeyetag
+      pricklypearcactustall:
+        whitelist:
+          tags:
+          - RP14pricklypearfruittag
+      pumpkintall:
+        whitelist:
+          tags:
+          - RP14pumpkintag
+      pungafruittall:
+        whitelist:
+          tags:
+          - RP14pungafruittag
+      quantumleaftall:
+        whitelist:
+          tags:
+          - RP14quantumleaftag
+      radberrytall:
+        whitelist:
+          tags:
+          - RP14radberrytag
+      radlilytall:
+        whitelist:
+          tags:
+          - RP14radlilytag
+      radrosetall:
+        whitelist:
+          tags:
+          - RP14radrosetag
+      raydodendrontall:
+        whitelist:
+          tags:
+          - RP14raydodendronflowertag
+      razorgraintall:
+        whitelist:
+          tags:
+          - RP14razorgraintag
+      redhotbloomtall:
+        whitelist:
+          tags:
+          - RP14redhotbloomtag
+      rhododendrontall:
+        whitelist:
+          tags:
+          - RP14rhododendronflowertag
+      riceplanttall:
+        whitelist:
+          tags:
+          - RP14ricetag
+      seaplanttall:
+        whitelist:
+          tags:
+          - RP14seaplantbranchtag
+      seesprouttall:
+        whitelist:
+          tags:
+          - RP14seesprouttag
+      siltbeanplanttall:
+        whitelist:
+          tags:
+          - RP14siltbeanstag
+      snaptailplanttall:
+        whitelist:
+          tags:
+          - RP14snaptailreedtag
+      sootflowertall:
+        whitelist:
+          tags:
+          - RP14sootflowertag
+      starlacetall:
+        whitelist:
+          tags:
+          - RP14starlacetag
+      starlightcreepertall:
+        whitelist:
+          tags:
+          - RP14starlightberriestag
+      stranglerplanttall:
+        whitelist:
+          tags:
+          - RP14stranglerbloomtag
+          - RP14stranglerpodtag
+      sugarcanetall:
+        whitelist:
+          tags:
+          - RP14sugarcanestalktag
+      tarberrytall:
+        whitelist:
+          tags:
+          - RP14tarberriestag
+      tatotall:
+        whitelist:
+          tags:
+          - RP14tatotag
+          - RP14tatoflowertag
+      teaplanttall:
+        whitelist:
+          tags:
+          - RP14tealeavestag
+      thistletall:
+        whitelist:
+          tags:
+          - RP14thistletag
+      tomatoplanttall:
+        whitelist:
+          tags:
+          - RP14tomatotag
+      toxicsootflowertall:
+        whitelist:
+          tags:
+          - RP14toxicsootflowertag
+      unityrosetall:
+        whitelist:
+          tags:
+          - RP14unityrosetag
+      wheatplanttall:
+        whitelist:
+          tags:
+          - RP14wheattag
+      whitehorsenettleplanttall:
+        whitelist:
+          tags:
+          - RP14whitehorsenettleberriestag
+      xanderroottall:
+        whitelist:
+          tags:
+          - RP14xanderroottag
+    sprite: _ReclamationProject/Objects/Specific/Hydroponics/fallout_plant.rsi
+  - type: Appearance
+
+- type: entity
+  parent: RP14pottedplanterredtall
+  id: RP14pottedplantergreentall
+  name: Tall Green Planter Pot
+  description: A tall green pot for placing crops into.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Structures/Decoration/Planters/fallout_planter.rsi
+    state: planter_empty_tall_green
+
+- type: entity
+  parent: RP14pottedplanterredtall
+  id: RP14pottedplantertealtall
+  name: Tall Teal Planter Pot
+  description: A tall teal pot for placing crops into.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Structures/Decoration/Planters/fallout_planter.rsi
+    state: planter_empty_tall_teal
+
+- type: entity
+  parent: RP14pottedplanterredtall
+  id: RP14pottedplanterstonetall
+  name: Tall Stone Planter Pot
+  description: A tall stone pot for placing crops into.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Structures/Decoration/Planters/fallout_planter.rsi
+    state: planter_empty_tall_stone
+
+- type: entity
+  parent: RP14pottedplanterredtall
+  id: RP14pottedplanterwoodtall
+  name: Tall Wood Planter Box
+  description: A tall wood box for placing crops into.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Structures/Decoration/Planters/fallout_planter.rsi
+    state: planter_empty_tall_wood
+
+- type: entity
+  parent: RP14pottedplanterredtall
+  id: RP14pottedplanterredcleantall
+  name: Pristine Tall Red Planter Pot
+  description: A pristine tall red pot for placing crops into.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Structures/Decoration/Planters/fallout_planter.rsi
+    state: planter_empty_tall_red_clean
+
+- type: entity
+  parent: RP14pottedplanterredtall
+  id: RP14pottedplantergreencleantall
+  name: Pristine Tall Green Planter Pot
+  description: A pristine tall green pot for placing crops into.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Structures/Decoration/Planters/fallout_planter.rsi
+    state: planter_empty_tall_green_clean
+
+- type: entity
+  parent: RP14pottedplanterredtall
+  id: RP14pottedplantertealcleantall
+  name: Pristine Tall Teal Planter Pot
+  description: A pristine tall teal pot for placing crops into.
+  components:
+  - type: Sprite
+    sprite: _ReclamationProject/Structures/Decoration/Planters/fallout_planter.rsi
+    state: planter_empty_tall_teal_clean
+
+#MARK: Randomization Tables
+# Starting with Randomizers for Wild, Irradiated, Prewar (could use change to all prewar historical crops), Flower
+# No logic at this time for Cave Fill, or Aquatic Fill. Can be done manually.
+
+#Wild
+- type: entityTable
+  id: RandomRP14WildCrop
+  table: !type:GroupSelector
+    children:
+    - !type:EntSelector
+      id: RP14FloraProduceapple
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceashblossom
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceashrose
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceaster
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducebanana
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducebananayuccafruit
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducebarrelcactusfruit
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceblackberry
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducebleachdogwoodbark
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceblight
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducebranch
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducebrocflower
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducebuffalogourd
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducecabbage
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducecarrot
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducecarrotflower
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducecorn
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducecoyotetobaccoleaves
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducecranberries
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducedatefruit
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducedaturaflower
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducedaturana
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducefernflower
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducefirecap
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceginsengroot
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducegourd
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducegourdblossom
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducehoneymesquitepod
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducehubflower
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducejalapenopepper
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducejuniperberries
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducemaize
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducemarijuanaleaf
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducemegaslothmushroom
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducemelon
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducemelonblossom
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducemutfruit
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducenevadaagavefruit
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceonion
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducepear
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducepinecone
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducepintobeanpod
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducepinyonnuts
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducepotato
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceprickeye
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducepricklypearfruit
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducepumpkin
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducepungafruit
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducerazorgrain
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducerhododendronflower
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducerice
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducesiltbeans
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducesootflower
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducetato
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducetatoflower
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducethistle
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducetomato
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducewhitehorsenettleberries
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducexanderroot
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducefirecrackerberries
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceglowingresin
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducestarlightberries
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceglowingfungus
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceblackbloodleaf
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducebloodleaf
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducesnaptailreed
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducefeverblossom
+      weight: 1
+
+#Irradiated
+- type: entityTable
+  id: RandomRP14IrradiatedCrop
+  table: !type:GroupSelector
+    children:
+    - !type:EntSelector
+      id: RP14FloraProduceaftershockcorn
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceafterwindvine
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceblastberry
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceblastcap
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceboombloom
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducebrightblight
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducefissionfruit
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceflashfernflower
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducegeigerblossom
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducegigagrain
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceirradiatedthistle
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceirradiroot
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducemegatonmelonblossom
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceneutronpods
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceradrose
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceraydodendronflower
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceredhotbloom
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducetoxicsootflower
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducebombberries
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducegammadogwoodbark
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducegloamsap
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceirradiatedprickeye
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducekilotoncreeperberries
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducenukaroot
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceradberry
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducemutshootfungus
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducecrackletailreed
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducequantumleaf
+      weight: 1
+
+#Prewar
+- type: entityTable
+  id: RandomRP14PrewarCrop
+  table: !type:GroupSelector
+    children:
+    - !type:EntSelector
+      id: RP14FloraProducealoevera
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducecacaopod
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducecherries
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducechilipepper
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducecoconut
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducecoffeebeans
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducecotton
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducegarlic
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducegrapes
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducelemon
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducelime
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducemustardflower
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceorange
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducepeppercluster
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducepineapple
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducesugarcanestalk
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducetealeaves
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducewheat
+      weight: 1
+
+#Flower
+- type: entityTable
+  id: RandomRP14FlowerCrop
+  table: !type:GroupSelector
+    children:
+    - !type:EntSelector
+      id: RP14FloraProducecandykill
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducecarnalweeper
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducecrystalcup
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducedaffodil
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceembergold
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducegigablossom
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceglorybell
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducegreeninvader
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducehollyhock
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducemarigold
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducepansy
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceradlily
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProduceseesprout
+      weight: 1
+    - !type:EntSelector
+      id: RP14FloraProducestarlace
+      weight: 1
+
+#MARK: Randomized Potted Plants
+
+#Wild
+#Standard Reference
+- type: entity
+  parent: RP14pottedplanterred
+  id: RandomWildRP14pottedplanterred
+  name: Random Potted Plant Red
+  suffix: Wild
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14WildCrop
+
+- type: entity
+  parent: RP14pottedplantergreen
+  id: RandomWildRP14pottedplantergreen
+  name: Random Potted Plant Green
+  suffix: Wild
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14WildCrop
+
+- type: entity
+  parent: RP14pottedplanterteal
+  id: RandomWildRP14pottedplanterteal
+  name: Random Potted Plant Teal
+  suffix: Wild
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14WildCrop
+
+- type: entity
+  parent: RP14pottedplanterstone
+  id: RandomWildRP14pottedplanterstone
+  name: Random Potted Plant Stone
+  suffix: Wild
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14WildCrop
+
+- type: entity
+  parent: RP14pottedplanterwood
+  id: RandomWildRP14pottedplanterwood
+  name: Random Potted Plant Wood
+  suffix: Wild
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14WildCrop
+
+- type: entity
+  parent: RP14pottedplanterredclean
+  id: RandomWildRP14pottedplanterredclean
+  name: Random Potted Plant Pristine Red
+  suffix: Wild
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14WildCrop
+
+- type: entity
+  parent: RP14pottedplantergreenclean
+  id: RandomWildRP14pottedplantergreenclean
+  name: Random Potted Plant Pristine Green
+  suffix: Wild
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14WildCrop
+
+- type: entity
+  parent: RP14pottedplantertealclean
+  id: RandomWildRP14pottedplantertealclean
+  name: Random Potted Plant Pristine Teal
+  suffix: Wild
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14WildCrop
+
+#Tall Reference
+- type: entity
+  parent: RP14pottedplanterredtall
+  id: RandomWildRP14pottedplanterredtall
+  name: Random Tall Potted Plant Red
+  suffix: Wild
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14WildCrop
+
+- type: entity
+  parent: RP14pottedplantergreentall
+  id: RandomWildRP14pottedplantergreentall
+  name: Random Tall Potted Plant Green
+  suffix: Wild
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14WildCrop
+
+- type: entity
+  parent: RP14pottedplantertealtall
+  id: RandomWildRP14pottedplantertealtall
+  name: Random Tall Potted Plant Teal
+  suffix: Wild
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14WildCrop
+
+- type: entity
+  parent: RP14pottedplanterstonetall
+  id: RandomWildRP14pottedplanterstonetall
+  name: Random Tall Potted Plant Stone
+  suffix: Wild
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14WildCrop
+
+- type: entity
+  parent: RP14pottedplanterwoodtall
+  id: RandomWildRP14pottedplanterwoodtall
+  name: Random Tall Potted Plant Wood
+  suffix: Wild
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14WildCrop
+
+- type: entity
+  parent: RP14pottedplanterredcleantall
+  id: RandomWildRP14pottedplanterredcleantall
+  name: Random Tall Potted Plant Pristine Red
+  suffix: Wild
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14WildCrop
+
+- type: entity
+  parent: RP14pottedplantergreencleantall
+  id: RandomWildRP14pottedplantergreencleantall
+  name: Random Tall Potted Plant Pristine Green
+  suffix: Wild
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14WildCrop
+
+- type: entity
+  parent: RP14pottedplantertealcleantall
+  id: RandomWildRP14pottedplantertealcleantall
+  name: Random Tall Potted Plant Pristine Teal
+  suffix: Wild
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14WildCrop
+
+#Irradiated
+#Standard Reference
+- type: entity
+  parent: RP14pottedplanterred
+  id: RandomIrradiatedRP14pottedplanterred
+  name: Random Potted Plant Red
+  suffix: Irradiated
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14IrradiatedCrop
+
+- type: entity
+  parent: RP14pottedplantergreen
+  id: RandomIrradiatedRP14pottedplantergreen
+  name: Random Potted Plant Green
+  suffix: Irradiated
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14IrradiatedCrop
+
+- type: entity
+  parent: RP14pottedplanterteal
+  id: RandomIrradiatedRP14pottedplanterteal
+  name: Random Potted Plant Teal
+  suffix: Irradiated
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14IrradiatedCrop
+
+- type: entity
+  parent: RP14pottedplanterstone
+  id: RandomIrradiatedRP14pottedplanterstone
+  name: Random Potted Plant Stone
+  suffix: Irradiated
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14IrradiatedCrop
+
+- type: entity
+  parent: RP14pottedplanterwood
+  id: RandomIrradiatedRP14pottedplanterwood
+  name: Random Potted Plant Wood
+  suffix: Irradiated
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14IrradiatedCrop
+
+- type: entity
+  parent: RP14pottedplanterredclean
+  id: RandomIrradiatedRP14pottedplanterredclean
+  name: Random Potted Plant Pristine Red
+  suffix: Irradiated
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14IrradiatedCrop
+
+- type: entity
+  parent: RP14pottedplantergreenclean
+  id: RandomIrradiatedRP14pottedplantergreenclean
+  name: Random Potted Plant Pristine Green
+  suffix: Irradiated
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14IrradiatedCrop
+
+- type: entity
+  parent: RP14pottedplantertealclean
+  id: RandomIrradiatedRP14pottedplantertealclean
+  name: Random Potted Plant Pristine Teal
+  suffix: Irradiated
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14IrradiatedCrop
+
+#Tall Reference
+- type: entity
+  parent: RP14pottedplanterredtall
+  id: RandomIrradiatedRP14pottedplanterredtall
+  name: Random Tall Potted Plant Red
+  suffix: Irradiated
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14IrradiatedCrop
+
+- type: entity
+  parent: RP14pottedplantergreentall
+  id: RandomIrradiatedRP14pottedplantergreentall
+  name: Random Tall Potted Plant Green
+  suffix: Irradiated
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14IrradiatedCrop
+
+- type: entity
+  parent: RP14pottedplantertealtall
+  id: RandomIrradiatedRP14pottedplantertealtall
+  name: Random Tall Potted Plant Teal
+  suffix: Irradiated
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14IrradiatedCrop
+
+- type: entity
+  parent: RP14pottedplanterstonetall
+  id: RandomIrradiatedRP14pottedplanterstonetall
+  name: Random Tall Potted Plant Stone
+  suffix: Irradiated
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14IrradiatedCrop
+
+- type: entity
+  parent: RP14pottedplanterwoodtall
+  id: RandomIrradiatedRP14pottedplanterwoodtall
+  name: Random Tall Potted Plant Wood
+  suffix: Irradiated
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14IrradiatedCrop
+
+- type: entity
+  parent: RP14pottedplanterredcleantall
+  id: RandomIrradiatedRP14pottedplanterredcleantall
+  name: Random Tall Potted Plant Pristine Red
+  suffix: Irradiated
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14IrradiatedCrop
+
+- type: entity
+  parent: RP14pottedplantergreencleantall
+  id: RandomIrradiatedRP14pottedplantergreencleantall
+  name: Random Tall Potted Plant Pristine Green
+  suffix: Irradiated
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14IrradiatedCrop
+
+- type: entity
+  parent: RP14pottedplantertealcleantall
+  id: RandomIrradiatedRP14pottedplantertealcleantall
+  name: Random Tall Potted Plant Pristine Teal
+  suffix: Irradiated
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14IrradiatedCrop
+
+#Prewar
+#Standard Reference
+- type: entity
+  parent: RP14pottedplanterred
+  id: RandomPrewarRP14pottedplanterred
+  name: Random Potted Plant Red
+  suffix: Prewar
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14PrewarCrop
+
+- type: entity
+  parent: RP14pottedplantergreen
+  id: RandomPrewarRP14pottedplantergreen
+  name: Random Potted Plant Green
+  suffix: Prewar
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14PrewarCrop
+
+- type: entity
+  parent: RP14pottedplanterteal
+  id: RandomPrewarRP14pottedplanterteal
+  name: Random Potted Plant Teal
+  suffix: Prewar
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14PrewarCrop
+
+- type: entity
+  parent: RP14pottedplanterstone
+  id: RandomPrewarRP14pottedplanterstone
+  name: Random Potted Plant Stone
+  suffix: Prewar
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14PrewarCrop
+
+- type: entity
+  parent: RP14pottedplanterwood
+  id: RandomPrewarRP14pottedplanterwood
+  name: Random Potted Plant Wood
+  suffix: Prewar
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14PrewarCrop
+
+- type: entity
+  parent: RP14pottedplanterredclean
+  id: RandomPrewarRP14pottedplanterredclean
+  name: Random Potted Plant Pristine Red
+  suffix: Prewar
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14PrewarCrop
+
+- type: entity
+  parent: RP14pottedplantergreenclean
+  id: RandomPrewarRP14pottedplantergreenclean
+  name: Random Potted Plant Pristine Green
+  suffix: Prewar
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14PrewarCrop
+
+- type: entity
+  parent: RP14pottedplantertealclean
+  id: RandomPrewarRP14pottedplantertealclean
+  name: Random Potted Plant Pristine Teal
+  suffix: Prewar
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14PrewarCrop
+
+#Tall Reference
+- type: entity
+  parent: RP14pottedplanterredtall
+  id: RandomPrewarRP14pottedplanterredtall
+  name: Random Tall Potted Plant Red
+  suffix: Prewar
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14PrewarCrop
+
+- type: entity
+  parent: RP14pottedplantergreentall
+  id: RandomPrewarRP14pottedplantergreentall
+  name: Random Tall Potted Plant Green
+  suffix: Prewar
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14PrewarCrop
+
+- type: entity
+  parent: RP14pottedplantertealtall
+  id: RandomPrewarRP14pottedplantertealtall
+  name: Random Tall Potted Plant Teal
+  suffix: Prewar
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14PrewarCrop
+
+- type: entity
+  parent: RP14pottedplanterstonetall
+  id: RandomPrewarRP14pottedplanterstonetall
+  name: Random Tall Potted Plant Stone
+  suffix: Prewar
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14PrewarCrop
+
+- type: entity
+  parent: RP14pottedplanterwoodtall
+  id: RandomPrewarRP14pottedplanterwoodtall
+  name: Random Tall Potted Plant Wood
+  suffix: Prewar
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14PrewarCrop
+
+- type: entity
+  parent: RP14pottedplanterredcleantall
+  id: RandomPrewarRP14pottedplanterredcleantall
+  name: Random Tall Potted Plant Pristine Red
+  suffix: Prewar
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14PrewarCrop
+
+- type: entity
+  parent: RP14pottedplantergreencleantall
+  id: RandomPrewarRP14pottedplantergreencleantall
+  name: Random Tall Potted Plant Pristine Green
+  suffix: Prewar
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14PrewarCrop
+
+- type: entity
+  parent: RP14pottedplantertealcleantall
+  id: RandomPrewarRP14pottedplantertealcleantall
+  name: Random Tall Potted Plant Pristine Teal
+  suffix: Prewar
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14PrewarCrop
+
+#Flower
+#Standard Reference
+- type: entity
+  parent: RP14pottedplanterred
+  id: RandomFlowerRP14pottedplanterred
+  name: Random Potted Plant Red
+  suffix: Flower
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14FlowerCrop
+
+- type: entity
+  parent: RP14pottedplantergreen
+  id: RandomFlowerRP14pottedplantergreen
+  name: Random Potted Plant Green
+  suffix: Flower
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14FlowerCrop
+
+- type: entity
+  parent: RP14pottedplanterteal
+  id: RandomFlowerRP14pottedplanterteal
+  name: Random Potted Plant Teal
+  suffix: Flower
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14FlowerCrop
+
+- type: entity
+  parent: RP14pottedplanterstone
+  id: RandomFlowerRP14pottedplanterstone
+  name: Random Potted Plant Stone
+  suffix: Flower
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14FlowerCrop
+
+- type: entity
+  parent: RP14pottedplanterwood
+  id: RandomFlowerRP14pottedplanterwood
+  name: Random Potted Plant Wood
+  suffix: Flower
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14FlowerCrop
+
+- type: entity
+  parent: RP14pottedplanterredclean
+  id: RandomFlowerRP14pottedplanterredclean
+  name: Random Potted Plant Pristine Red
+  suffix: Flower
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14FlowerCrop
+
+- type: entity
+  parent: RP14pottedplantergreenclean
+  id: RandomFlowerRP14pottedplantergreenclean
+  name: Random Potted Plant Pristine Green
+  suffix: Flower
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14FlowerCrop
+
+- type: entity
+  parent: RP14pottedplantertealclean
+  id: RandomFlowerRP14pottedplantertealclean
+  name: Random Potted Plant Pristine Teal
+  suffix: Flower
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14FlowerCrop
+
+#Tall Reference
+- type: entity
+  parent: RP14pottedplanterredtall
+  id: RandomFlowerRP14pottedplanterredtall
+  name: Random Tall Potted Plant Red
+  suffix: Flower
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14FlowerCrop
+
+- type: entity
+  parent: RP14pottedplantergreentall
+  id: RandomFlowerRP14pottedplantergreentall
+  name: Random Tall Potted Plant Green
+  suffix: Flower
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14FlowerCrop
+
+- type: entity
+  parent: RP14pottedplantertealtall
+  id: RandomFlowerRP14pottedplantertealtall
+  name: Random Tall Potted Plant Teal
+  suffix: Flower
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14FlowerCrop
+
+- type: entity
+  parent: RP14pottedplanterstonetall
+  id: RandomFlowerRP14pottedplanterstonetall
+  name: Random Tall Potted Plant Stone
+  suffix: Flower
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14FlowerCrop
+
+- type: entity
+  parent: RP14pottedplanterwoodtall
+  id: RandomFlowerRP14pottedplanterwoodtall
+  name: Random Tall Potted Plant Wood
+  suffix: Flower
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14FlowerCrop
+
+- type: entity
+  parent: RP14pottedplanterredcleantall
+  id: RandomFlowerRP14pottedplanterredcleantall
+  name: Random Tall Potted Plant Pristine Red
+  suffix: Flower
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14FlowerCrop
+
+- type: entity
+  parent: RP14pottedplantergreencleantall
+  id: RandomFlowerRP14pottedplantergreencleantall
+  name: Random Tall Potted Plant Pristine Green
+  suffix: Flower
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14FlowerCrop
+
+- type: entity
+  parent: RP14pottedplantertealcleantall
+  id: RandomFlowerRP14pottedplantertealcleantall
+  name: Random Tall Potted Plant Pristine Teal
+  suffix: Flower
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      storagebase: !type:NestedSelector
+        tableId: RandomRP14FlowerCrop
+
+#MARK: Planters for Crop Growing
+# This will be an area for future addition of specific planters. IE crops should be more functional and growable in the wastes. But their should be limits.
+# Likely a new whitelist will need to be made to account for this. And the basis of how plants work
+# IE this would be plants that can't normally be grown in the wastes/IE pre-war crops. This is an interesting idea. As plants that are mutated can survive everywhere, but pre-war ones are harder to grow as they don't adapt.
+# Add this complexity and discussion into the mix.
+# This is a more simple way to give a reason why crops can't grow on the surface and be lore accurate why planting is a thing a reason to get expensive planters hydroponics as loot. Cool system instead of basic.
+# Discussion: Making basic planting more simple for making visual farm fields maybe. And having hydroponics being a more "niche tech"
+# This would mean making "crop rows" as a sprite that could be used as planters for larp

@@ -249,11 +249,15 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
         var empty = _rooms.Values.Where(r => r.EmptySince is {} since && _time.CurTime - since >= TimeSpan.FromSeconds(10)).ToArray();
         if (empty.Length > 0)
         {
-            if (!SaveAll(includeOccupied: false, only: empty)) return; // #Cythisiax Changed - only the bunkers about to unload
+            // #Cythisiax Changed - only the bunkers about to unload. One that fails to save stays loaded, the rest
+            // still unload, instead of one bad bunker keeping every empty bunker loaded
+            SaveAll(includeOccupied: false, only: empty);
             foreach (var room in empty)
             {
                 // Recheck after saving. Never delete an occupied room or its bodies.
                 if (Occupied(room)) continue;
+                // #Cythisiax Added - never unload a bunker whose save just failed, or everything since its last good save is lost
+                if (_failedSaves.Contains(room)) continue;
                 _rooms.Remove(room.Key);
                 // #Cythisiax Changed - the other floors go with it
                 foreach (var floorMap in room.Maps.ToArray())
@@ -619,6 +623,7 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
     {
         var roomsToSave = (only ?? _rooms.Values).Where(room => _rooms.ContainsValue(room))
             .Where(room => includeOccupied || !Occupied(room)).ToArray();
+        _failedSaves.Clear(); // #Cythisiax Added
         if (roomsToSave.Length == 0) return true;
         try
         {
@@ -633,32 +638,58 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
             _savingMobs = new HashSet<EntityUid>();
             foreach (var room in roomsToSave)
                 _savingMobs.UnionWith(MobsToKeep(room));
+            // #Cythisiax Fixed - each bunker saves on its own now. One bunker that couldn't save used to stop every
+            // other bunker in the same save too, and at round end that meant no bunker kept anything from the round.
+            // A bunker that fails keeps its last good save and stays loaded
             foreach (var room in roomsToSave)
-            // #Cythisiax Changed - every floor saves to its own file, listed under the bunker's key plus the floor
-            foreach (var (manifestKey, saveGrid, worth) in SaveTargets(room))
             {
-                // #Cythisiax Fixed - walk the room instead of every entity in the game
-                var belongings = new List<EntityUid> { saveGrid };
-                CollectRoomEntities(saveGrid, belongings, skipLiving: true);
-                // #Cythisiax Changed - each room you buy adds to how much the bunker can hold
-                if (belongings.Count > MaxEntities * worth) throw new IOException("Bunker entity limit exceeded.");
-                // Autosaving an occupied room must never change weapons being used inside it.
-                // Only abandoned room belongings become decorations after the last occupant leaves.
-                if (!Occupied(room))
-                    foreach (var uid in belongings) _displays.Decommission(uid);
-                EntityManager.CullRemovedComponents();
-                _savingGrid = saveGrid;
-                using var writer = new StringWriter();
-                if (!_loader.TrySaveGrid(saveGrid, writer, new SerializationOptions
-                    { MissingEntityBehaviour = MissingEntityBehaviour.Ignore, ExpectPreInit = false }))
-                    throw new IOException("Bunker serialization failed.");
-                _savingGrid = null;
-                var yaml = writer.ToString();
-                if (Encoding.UTF8.GetByteCount(yaml) > MaxSaveBytes * worth) throw new IOException("Bunker save size limit exceeded.");
-                var filename = room.Key + "_" + Guid.NewGuid().ToString("N") + ".yml";
-                var path = SafeFile(filename);
-                File.WriteAllText(path, yaml, Encoding.UTF8);
-                manifest[manifestKey] = filename;
+                var written = new Dictionary<string, string>();
+                try
+                {
+                    // #Cythisiax Changed - every floor saves to its own file, listed under the bunker's key plus the floor
+                    foreach (var (manifestKey, saveGrid, worth) in SaveTargets(room))
+                    {
+                        // #Cythisiax Fixed - walk the room instead of every entity in the game
+                        var belongings = new List<EntityUid> { saveGrid };
+                        CollectRoomEntities(saveGrid, belongings, skipLiving: true);
+                        // #Cythisiax Changed - each room you buy adds to how much the bunker can hold
+                        if (belongings.Count > MaxEntities * worth) throw new IOException("Bunker entity limit exceeded.");
+                        // Autosaving an occupied room must never change weapons being used inside it.
+                        // Only abandoned room belongings become decorations after the last occupant leaves.
+                        if (!Occupied(room))
+                            foreach (var uid in belongings) _displays.Decommission(uid);
+                        EntityManager.CullRemovedComponents();
+                        _savingGrid = saveGrid;
+                        using var writer = new StringWriter();
+                        // #Cythisiax Fixed - shelves, dressers, boxes and levers pointing at left out stuff crashed the save
+                        var putBack = DropMissingReferences(belongings, saveGrid);
+                        try
+                        {
+                            if (!_loader.TrySaveGrid(saveGrid, writer, new SerializationOptions
+                                { MissingEntityBehaviour = MissingEntityBehaviour.Ignore, ExpectPreInit = false }))
+                                throw new IOException("Bunker serialization failed.");
+                        }
+                        finally { putBack(); }
+                        _savingGrid = null;
+                        var yaml = writer.ToString();
+                        if (Encoding.UTF8.GetByteCount(yaml) > MaxSaveBytes * worth) throw new IOException("Bunker save size limit exceeded.");
+                        var filename = room.Key + "_" + Guid.NewGuid().ToString("N") + ".yml";
+                        var path = SafeFile(filename);
+                        File.WriteAllText(path, yaml, Encoding.UTF8);
+                        written[manifestKey] = filename;
+                    }
+                }
+                catch (Exception e)
+                {
+                    // #Cythisiax Added - only this bunker misses out, and none of its floors change in the list
+                    _failedSaves.Add(room);
+                    Log.Error($"Bunker {room.Key} could not save, it keeps its last good save and stays loaded: {e}");
+                    continue;
+                }
+                finally { _savingGrid = null; }
+
+                foreach (var (manifestKey, filename) in written)
+                    manifest[manifestKey] = filename;
             }
             var target = Path.Combine(Folder, "manifest.json");
             var temporary = Path.Combine(Folder, "manifest.tmp");
@@ -674,11 +705,12 @@ public sealed partial class PersonalBunkerSystem : EntitySystem
                 var name = Path.GetFileName(file);
                 if (!retained.Contains(name) && SafeFile(name) == file) File.Delete(file);
             }
-            return true;
+            return _failedSaves.Count == 0; // #Cythisiax Changed - false if any bunker couldn't save
         }
         catch (Exception e)
         {
             Log.Error($"Bunker save failed; rooms remain loaded and prior manifest is preserved: {e}");
+            _failedSaves.UnionWith(roomsToSave); // #Cythisiax Added - nothing got saved, so none of them may unload
             return false;
         }
         finally { _savingGrid = null; _savingMobs = null; }

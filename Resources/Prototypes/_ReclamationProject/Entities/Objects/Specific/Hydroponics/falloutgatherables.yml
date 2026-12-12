@@ -1,0 +1,2330 @@
+#MARK: Gatherable Harvest
+# Need to Fine Tweak Drop Rates On After Chemical Adds
+# Possible Adds: Wood Drop to Pine Sapling
+# Probability Drop Amounts and Max Amounts Need Fine Tuning and Testing In Practice. Dangerous Plants Will Need Entity Drops Likely.
+# Potential Perk: C# Leading to doubling of the amount dropped in this entity loot table yml. As a "harvest perk"
+
+#MARK: Model
+#- type: entityLootTable
+#  id: xxxharvest
+#  entries:
+#  - id: RP14FloraProducexxx
+#    prob: 0.75
+#    amount: 1
+#    maxAmount: 3
+
+#- type: entityLootTable
+#  id: xxxclusterharvest
+#  entries:
+#  - id: RP14FloraProducexxx
+#    prob: 0.75
+#    amount: 2
+#    maxAmount: 6
+
+#MARK: Surface Wild
+
+- type: entityLootTable
+  id: agaveplantharvest
+  entries:
+  - id: RP14FloraProducenevadaagavefruit
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: agaveplantclusterharvest
+  entries:
+  - id: RP14FloraProducenevadaagavefruit
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: appletreeharvest
+  entries:
+  - id: RP14FloraProduceapple
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: appletreeclusterharvest
+  entries:
+  - id: RP14FloraProduceapple
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: ashblossomharvest
+  entries:
+  - id: RP14FloraProduceashblossom
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: ashblossomclusterharvest
+  entries:
+  - id: RP14FloraProduceashblossom
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: ashroseharvest
+  entries:
+  - id: RP14FloraProduceashrose
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: ashroseclusterharvest
+  entries:
+  - id: RP14FloraProduceashrose
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: asterharvest
+  entries:
+  - id: RP14FloraProduceaster
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: asterclusterharvest
+  entries:
+  - id: RP14FloraProduceaster
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: bananayuccaharvest
+  entries:
+  - id: RP14FloraProducebananayuccafruit
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: bananayuccaclusterharvest
+  entries:
+  - id: RP14FloraProducebananayuccafruit
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: barrelcactusharvest
+  entries:
+  - id: RP14FloraProducebarrelcactusfruit
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: barrelcactusclusterharvest
+  entries:
+  - id: RP14FloraProducebarrelcactusfruit
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: blackberrybushharvest
+  entries:
+  - id: RP14FloraProduceblackberry
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: blackberrybushclusterharvest
+  entries:
+  - id: RP14FloraProduceblackberry
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: bleachdogwoodharvest
+  entries:
+  - id: RP14FloraProducebleachdogwoodbark
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: bleachdogwoodclusterharvest
+  entries:
+  - id: RP14FloraProducebleachdogwoodbark
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: blightharvest
+  entries:
+  - id: RP14FloraProduceblight
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: blightclusterharvest
+  entries:
+  - id: RP14FloraProduceblight
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: brocflowerharvest
+  entries:
+  - id: RP14FloraProducebrocflower
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: brocflowerclusterharvest
+  entries:
+  - id: RP14FloraProducebrocflower
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: buffalogourdharvest
+  entries:
+  - id: RP14FloraProducebuffalogourd
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: buffalogourdclusterharvest
+  entries:
+  - id: RP14FloraProducebuffalogourd
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: cabbageharvest
+  entries:
+  - id: RP14FloraProducecabbage
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: cabbageclusterharvest
+  entries:
+  - id: RP14FloraProducecabbage
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: carrotflowerharvest
+  entries:
+  - id: RP14FloraProducecarrot
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+  - id: RP14FloraProducecarrotflower
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: carrotflowerclusterharvest
+  entries:
+  - id: RP14FloraProducecarrot
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+  - id: RP14FloraProducecarrotflower
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: cornstalkharvest
+  entries:
+  - id: RP14FloraProducecorn
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: cornstalkclusterharvest
+  entries:
+  - id: RP14FloraProducecorn
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: coyotetobaccoplantharvest
+  entries:
+  - id: RP14FloraProducecoyotetobaccoleaves
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: coyotetobaccoplantclusterharvest
+  entries:
+  - id: RP14FloraProducecoyotetobaccoleaves
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: cranberryharvest
+  entries:
+  - id: RP14FloraProducecranberries
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: cranberryclusterharvest
+  entries:
+  - id: RP14FloraProducecranberries
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: datepalmtreeharvest
+  entries:
+  - id: RP14FloraProducedatefruit
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: datepalmtreeclusterharvest
+  entries:
+  - id: RP14FloraProducedatefruit
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: daturaharvest
+  entries:
+  - id: RP14FloraProducedaturaflower
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+  - id: RP14FloraProducedaturana
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: daturaclusterharvest
+  entries:
+  - id: RP14FloraProducedaturaflower
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+  - id: RP14FloraProducedaturana
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: deadtreeharvest
+  entries:
+  - id: RP14FloraProducebranch
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: deadtreeclusterharvest
+  entries:
+  - id: RP14FloraProducebranch
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: fernharvest
+  entries:
+  - id: RP14FloraProducefernflower
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: fernclusterharvest
+  entries:
+  - id: RP14FloraProducefernflower
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: firecapharvest
+  entries:
+  - id: RP14FloraProducefirecap
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: firecapclusterharvest
+  entries:
+  - id: RP14FloraProducefirecap
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: ginsengharvest
+  entries:
+  - id: RP14FloraProduceginsengroot
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: ginsengclusterharvest
+  entries:
+  - id: RP14FloraProduceginsengroot
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: goldfingerbananatreeharvest
+  entries:
+  - id: RP14FloraProducebanana
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: goldfingerbananatreeclusterharvest
+  entries:
+  - id: RP14FloraProducebanana
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: gourdvineharvest
+  entries:
+  - id: RP14FloraProducegourd
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+  - id: RP14FloraProducegourdblossom
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: gourdvineclusterharvest
+  entries:
+  - id: RP14FloraProducegourd
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+  - id: RP14FloraProducegourdblossom
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: honeymesquitetreeharvest
+  entries:
+  - id: RP14FloraProducehoneymesquitepod
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: honeymesquitetreeclusterharvest
+  entries:
+  - id: RP14FloraProducehoneymesquitepod
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: hubflowerharvest
+  entries:
+  - id: RP14FloraProducehubflower
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: hubflowerclusterharvest
+  entries:
+  - id: RP14FloraProducehubflower
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: jalapenoplantharvest
+  entries:
+  - id: RP14FloraProducejalapenopepper
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: jalapenoplantclusterharvest
+  entries:
+  - id: RP14FloraProducejalapenopepper
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: junipertreeharvest
+  entries:
+  - id: RP14FloraProducejuniperberries
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: junipertreeclusterharvest
+  entries:
+  - id: RP14FloraProducejuniperberries
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: maizestalkharvest
+  entries:
+  - id: RP14FloraProducemaize
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: maizestalkclusterharvest
+  entries:
+  - id: RP14FloraProducemaize
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: marijuanaplantharvest
+  entries:
+  - id: RP14FloraProducehempfiber
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+  - id: RP14FloraProducemarijuanaleaf
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: marijuanaplantclusterharvest
+  entries:
+  - id: RP14FloraProducehempfiber
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+  - id: RP14FloraProducemarijuanaleaf
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: megaslothmushroomharvest
+  entries:
+  - id: RP14FloraProducemegaslothmushroom
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: megaslothmushroomclusterharvest
+  entries:
+  - id: RP14FloraProducemegaslothmushroom
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: melonharvest
+  entries:
+  - id: RP14FloraProducemelon
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+  - id: RP14FloraProducemelonblossom
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: melonclusterharvest
+  entries:
+  - id: RP14FloraProducemelon
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+  - id: RP14FloraProducemelonblossom
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: mutfruitharvest
+  entries:
+  - id: RP14FloraProducemutfruit
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: mutfruitclusterharvest
+  entries:
+  - id: RP14FloraProducemutfruit
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: onionplantharvest
+  entries:
+  - id: RP14FloraProduceonion
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: onionplantclusterharvest
+  entries:
+  - id: RP14FloraProduceonion
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: peartreeharvest
+  entries:
+  - id: RP14FloraProducepear
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: peartreeclusterharvest
+  entries:
+  - id: RP14FloraProducepear
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: pinesaplingharvest
+  entries:
+  - id: RP14FloraProducepinecone
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+# Possibly Add Wood Drop
+
+- type: entityLootTable
+  id: pinesaplingclusterharvest
+  entries:
+  - id: RP14FloraProducepinecone
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+# Possibly Add Wood Drop
+
+- type: entityLootTable
+  id: pintobeanplantharvest
+  entries:
+  - id: RP14FloraProducepintobeanpod
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: pintobeanplantclusterharvest
+  entries:
+  - id: RP14FloraProducepintobeanpod
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: pinyonpineharvest
+  entries:
+  - id: RP14FloraProducepinyonnuts
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: pinyonpineclusterharvest
+  entries:
+  - id: RP14FloraProducepinyonnuts
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: potatoplantharvest
+  entries:
+  - id: RP14FloraProducepotato
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: potatoplantclusterharvest
+  entries:
+  - id: RP14FloraProducepotato
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: prickeyeplantharvest
+  entries:
+  - id: RP14FloraProduceprickeye
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: prickeyeplantclusterharvest
+  entries:
+  - id: RP14FloraProduceprickeye
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: pricklypearcactusharvest
+  entries:
+  - id: RP14FloraProducepricklypearfruit
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: pricklypearcactusclusterharvest
+  entries:
+  - id: RP14FloraProducepricklypearfruit
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: pumpkinharvest
+  entries:
+  - id: RP14FloraProducepumpkin
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: pumpkinclusterharvest
+  entries:
+  - id: RP14FloraProducepumpkin
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: pungafruitharvest
+  entries:
+  - id: RP14FloraProducepungafruit
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: pungafruitclusterharvest
+  entries:
+  - id: RP14FloraProducepungafruit
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: razorgrainharvest
+  entries:
+  - id: RP14FloraProducerazorgrain
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: razorgrainclusterharvest
+  entries:
+  - id: RP14FloraProducerazorgrain
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: rhododendronharvest
+  entries:
+  - id: RP14FloraProducerhododendronflower
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: rhododendronclusterharvest
+  entries:
+  - id: RP14FloraProducerhododendronflower
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: riceplantharvest
+  entries:
+  - id: RP14FloraProducerice
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: riceplantclusterharvest
+  entries:
+  - id: RP14FloraProducerice
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: siltbeanplantharvest
+  entries:
+  - id: RP14FloraProducesiltbeans
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: siltbeanplantclusterharvest
+  entries:
+  - id: RP14FloraProducesiltbeans
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: sootflowerharvest
+  entries:
+  - id: RP14FloraProducesootflower
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: sootflowerclusterharvest
+  entries:
+  - id: RP14FloraProducesootflower
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: tatoharvest
+  entries:
+  - id: RP14FloraProducetato
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+  - id: RP14FloraProducetatoflower
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: tatoclusterharvest
+  entries:
+  - id: RP14FloraProducetato
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+  - id: RP14FloraProducetatoflower
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: thistleharvest
+  entries:
+  - id: RP14FloraProducethistle
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: thistleclusterharvest
+  entries:
+  - id: RP14FloraProducethistle
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: tomatoplantharvest
+  entries:
+  - id: RP14FloraProducetomato
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: tomatoplantclusterharvest
+  entries:
+  - id: RP14FloraProducetomato
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: whitehorsenettleplantharvest
+  entries:
+  - id: RP14FloraProducewhitehorsenettleberries
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: whitehorsenettleplantclusterharvest
+  entries:
+  - id: RP14FloraProducewhitehorsenettleberries
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: xanderrootharvest
+  entries:
+  - id: RP14FloraProducexanderroot
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: xanderrootclusterharvest
+  entries:
+  - id: RP14FloraProducexanderroot
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+#MARK: Surface Wild Irradiated
+
+- type: entityLootTable
+  id: aftershockstalkharvest
+  entries:
+  - id: RP14FloraProduceaftershockcorn
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: aftershockstalkclusterharvest
+  entries:
+  - id: RP14FloraProduceaftershockcorn
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: afterwindvineharvest
+  entries:
+  - id: RP14FloraProduceafterwindvine
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: afterwindvineclusterharvest
+  entries:
+  - id: RP14FloraProduceafterwindvine
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: blastberryharvest
+  entries:
+  - id: RP14FloraProduceblastberry
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: blastberryclusterharvest
+  entries:
+  - id: RP14FloraProduceblastberry
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: blastcapharvest
+  entries:
+  - id: RP14FloraProduceblastcap
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: blastcapclusterharvest
+  entries:
+  - id: RP14FloraProduceblastcap
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: boombloomharvest
+  entries:
+  - id: RP14FloraProduceboombloom
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: boombloomclusterharvest
+  entries:
+  - id: RP14FloraProduceboombloom
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: brightblightharvest
+  entries:
+  - id: RP14FloraProducebrightblight
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: brightblightclusterharvest
+  entries:
+  - id: RP14FloraProducebrightblight
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: fissionfruitharvest
+  entries:
+  - id: RP14FloraProducefissionfruit
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: fissionfruitclusterharvest
+  entries:
+  - id: RP14FloraProducefissionfruit
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: flashfernharvest
+  entries:
+  - id: RP14FloraProduceflashfernflower
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: flashfernclusterharvest
+  entries:
+  - id: RP14FloraProduceflashfernflower
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: geigerblossomharvest
+  entries:
+  - id: RP14FloraProducegeigerblossom
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: geigerblossomclusterharvest
+  entries:
+  - id: RP14FloraProducegeigerblossom
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: gigagrainharvest
+  entries:
+  - id: RP14FloraProducegigagrain
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: gigagrainclusterharvest
+  entries:
+  - id: RP14FloraProducegigagrain
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: irradiatedthistleharvest
+  entries:
+  - id: RP14FloraProduceirradiatedthistle
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: irradiatedthistleclusterharvest
+  entries:
+  - id: RP14FloraProduceirradiatedthistle
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: irradirootharvest
+  entries:
+  - id: RP14FloraProduceirradiroot
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: irradirootclusterharvest
+  entries:
+  - id: RP14FloraProduceirradiroot
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: megatonblossomharvest
+  entries:
+  - id: RP14FloraProducemegatonmelonblossom
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: megatonblossomclusterharvest
+  entries:
+  - id: RP14FloraProducemegatonmelonblossom
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: neutronpodharvest
+  entries:
+  - id: RP14FloraProduceneutronpods
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: neutronpodclusterharvest
+  entries:
+  - id: RP14FloraProduceneutronpods
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: radroseharvest
+  entries:
+  - id: RP14FloraProduceradrose
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: radroseclusterharvest
+  entries:
+  - id: RP14FloraProduceradrose
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: raydodendronharvest
+  entries:
+  - id: RP14FloraProduceraydodendronflower
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: raydodendronclusterharvest
+  entries:
+  - id: RP14FloraProduceraydodendronflower
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: redhotbloomharvest
+  entries:
+  - id: RP14FloraProduceredhotbloom
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: redhotbloomclusterharvest
+  entries:
+  - id: RP14FloraProduceredhotbloom
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: toxicsootflowerharvest
+  entries:
+  - id: RP14FloraProducetoxicsootflower
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: toxicsootflowerclusterharvest
+  entries:
+  - id: RP14FloraProducetoxicsootflower
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+#MARK: Surface Wild Bioluminescent
+
+- type: entityLootTable
+  id: bombberryharvest
+  entries:
+  - id: RP14FloraProducebombberries
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: bombberryclusterharvest
+  entries:
+  - id: RP14FloraProducebombberries
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: firecrackerberryharvest
+  entries:
+  - id: RP14FloraProducefirecrackerberries
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: firecrackerberryclusterharvest
+  entries:
+  - id: RP14FloraProducefirecrackerberries
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: gammadogwoodtreeharvest
+  entries:
+  - id: RP14FloraProducegammadogwoodbark
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: gammadogwoodtreeclusterharvest
+  entries:
+  - id: RP14FloraProducegammadogwoodbark
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: gloamsaptreeharvest
+  entries:
+  - id: RP14FloraProducegloamsap
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: gloamsaptreeclusterharvest
+  entries:
+  - id: RP14FloraProducegloamsap
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: glowingresintreeharvest
+  entries:
+  - id: RP14FloraProduceglowingresin
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: glowingresintreeclusterharvest
+  entries:
+  - id: RP14FloraProduceglowingresin
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: irradiatedprickeyeplantharvest
+  entries:
+  - id: RP14FloraProduceirradiatedprickeye
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: irradiatedprickeyeplantclusterharvest
+  entries:
+  - id: RP14FloraProduceirradiatedprickeye
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: kilotoncreeperharvest
+  entries:
+  - id: RP14FloraProducekilotoncreeperberries
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: kilotoncreeperclusterharvest
+  entries:
+  - id: RP14FloraProducekilotoncreeperberries
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: nukarootplantharvest
+  entries:
+  - id: RP14FloraProducenukaroot
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: nukarootplantclusterharvest
+  entries:
+  - id: RP14FloraProducenukaroot
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: radberryharvest
+  entries:
+  - id: RP14FloraProduceradberry
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: radberryclusterharvest
+  entries:
+  - id: RP14FloraProduceradberry
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: starlightcreeperharvest
+  entries:
+  - id: RP14FloraProducestarlightberries
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: starlightcreeperclusterharvest
+  entries:
+  - id: RP14FloraProducestarlightberries
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+#MARK: Prewar
+
+- type: entityLootTable
+  id: aloeveraharvest
+  entries:
+  - id: RP14FloraProducealoevera
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: aloeveraclusterharvest
+  entries:
+  - id: RP14FloraProducealoevera
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: blackpepperplantharvest
+  entries:
+  - id: RP14FloraProducepeppercluster
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: blackpepperplantclusterharvest
+  entries:
+  - id: RP14FloraProducepeppercluster
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: cherrytreeharvest
+  entries:
+  - id: RP14FloraProducecherries
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: cherrytreeclusterharvest
+  entries:
+  - id: RP14FloraProducecherries
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: chilipepperplantharvest
+  entries:
+  - id: RP14FloraProducechilipepper
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: chilipepperplantclusterharvest
+  entries:
+  - id: RP14FloraProducechilipepper
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: cocoatreeharvest
+  entries:
+  - id: RP14FloraProducecacaopod
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: cocoatreeclusterharvest
+  entries:
+  - id: RP14FloraProducecacaopod
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: coconutpalmtreeharvest
+  entries:
+  - id: RP14FloraProducecoconut
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: coconutpalmtreeclusterharvest
+  entries:
+  - id: RP14FloraProducecoconut
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: coffeeplantharvest
+  entries:
+  - id: RP14FloraProducecoffeebeans
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: coffeeplantclusterharvest
+  entries:
+  - id: RP14FloraProducecoffeebeans
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: cottonplantharvest
+  entries:
+  - id: RP14FloraProducecotton
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: cottonplantclusterharvest
+  entries:
+  - id: RP14FloraProducecotton
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: garlicplantharvest
+  entries:
+  - id: RP14FloraProducegarlic
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: garlicplantclusterharvest
+  entries:
+  - id: RP14FloraProducegarlic
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: grapevineharvest
+  entries:
+  - id: RP14FloraProducegrapes
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: grapevineclusterharvest
+  entries:
+  - id: RP14FloraProducegrapes
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: lemontreeharvest
+  entries:
+  - id: RP14FloraProducelemon
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: lemontreeclusterharvest
+  entries:
+  - id: RP14FloraProducelemon
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: limetreeharvest
+  entries:
+  - id: RP14FloraProducelime
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: limetreeclusterharvest
+  entries:
+  - id: RP14FloraProducelime
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: mustardplantharvest
+  entries:
+  - id: RP14FloraProducemustardflower
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: mustardplantclusterharvest
+  entries:
+  - id: RP14FloraProducemustardflower
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: orangetreeharvest
+  entries:
+  - id: RP14FloraProduceorange
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: orangetreeclusterharvest
+  entries:
+  - id: RP14FloraProduceorange
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: pineappleplantharvest
+  entries:
+  - id: RP14FloraProducepineapple
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: pineappleplantclusterharvest
+  entries:
+  - id: RP14FloraProducepineapple
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: sugarcaneharvest
+  entries:
+  - id: RP14FloraProducesugarcanestalk
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: sugarcaneclusterharvest
+  entries:
+  - id: RP14FloraProducesugarcanestalk
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: teaplantharvest
+  entries:
+  - id: RP14FloraProducetealeaves
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: teaplantclusterharvest
+  entries:
+  - id: RP14FloraProducetealeaves
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: wheatplantharvest
+  entries:
+  - id: RP14FloraProducewheat
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: wheatplantclusterharvest
+  entries:
+  - id: RP14FloraProducewheat
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+#MARK: Flowers
+
+- type: entityLootTable
+  id: candykillharvest
+  entries:
+  - id: RP14FloraProducecandykill
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: candykillclusterharvest
+  entries:
+  - id: RP14FloraProducecandykill
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: carnalweeperharvest
+  entries:
+  - id: RP14FloraProducecarnalweeper
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: carnalweeperclusterharvest
+  entries:
+  - id: RP14FloraProducecarnalweeper
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: crystalcupharvest
+  entries:
+  - id: RP14FloraProducecrystalcup
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: crystalcupclusterharvest
+  entries:
+  - id: RP14FloraProducecrystalcup
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: daffodilharvest
+  entries:
+  - id: RP14FloraProducedaffodil
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: daffodilclusterharvest
+  entries:
+  - id: RP14FloraProducedaffodil
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: embergoldharvest
+  entries:
+  - id: RP14FloraProduceembergold
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: embergoldclusterharvest
+  entries:
+  - id: RP14FloraProduceembergold
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: gigablossomharvest
+  entries:
+  - id: RP14FloraProducegigablossom
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: gigablossomclusterharvest
+  entries:
+  - id: RP14FloraProducegigablossom
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: glorybellharvest
+  entries:
+  - id: RP14FloraProduceglorybell
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: glorybellclusterharvest
+  entries:
+  - id: RP14FloraProduceglorybell
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: greeninvaderharvest
+  entries:
+  - id: RP14FloraProducegreeninvader
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: greeninvaderclusterharvest
+  entries:
+  - id: RP14FloraProducegreeninvader
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: hollyhockharvest
+  entries:
+  - id: RP14FloraProducehollyhock
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: hollyhockclusterharvest
+  entries:
+  - id: RP14FloraProducehollyhock
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: marigoldharvest
+  entries:
+  - id: RP14FloraProducemarigold
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: marigoldclusterharvest
+  entries:
+  - id: RP14FloraProducemarigold
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: pansyharvest
+  entries:
+  - id: RP14FloraProducepansy
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: pansyclusterharvest
+  entries:
+  - id: RP14FloraProducepansy
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: radlilyharvest
+  entries:
+  - id: RP14FloraProduceradlily
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: radlilyclusterharvest
+  entries:
+  - id: RP14FloraProduceradlily
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: seesproutharvest
+  entries:
+  - id: RP14FloraProduceseesprout
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: seesproutclusterharvest
+  entries:
+  - id: RP14FloraProduceseesprout
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: starlaceharvest
+  entries:
+  - id: RP14FloraProducestarlace
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: starlaceclusterharvest
+  entries:
+  - id: RP14FloraProducestarlace
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+#MARK: Cave
+
+- type: entityLootTable
+  id: brainfungusharvest
+  entries:
+  - id: RP14FloraProducebrainfungus
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: brainfungusclusterharvest
+  entries:
+  - id: RP14FloraProducebrainfungus
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: cavefungusharvest
+  entries:
+  - id: RP14FloraProducecavefungus
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: cavefungusclusterharvest
+  entries:
+  - id: RP14FloraProducecavefungus
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: gutshroomharvest
+  entries:
+  - id: RP14FloraProducegutshroom
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: gutshroomclusterharvest
+  entries:
+  - id: RP14FloraProducegutshroom
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+#MARK: Cave Irradiated
+
+- type: entityLootTable
+  id: enlightenedfungusharvest
+  entries:
+  - id: RP14FloraProduceenlightenedfungus
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: enlightenedfungusclusterharvest
+  entries:
+  - id: RP14FloraProduceenlightenedfungus
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+#MARK: Cave Bioluminescent
+
+- type: entityLootTable
+  id: feverblossomharvest
+  entries:
+  - id: RP14FloraProducefeverblossom
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: feverblossomclusterharvest
+  entries:
+  - id: RP14FloraProducefeverblossom
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: glowingfungusharvest
+  entries:
+  - id: RP14FloraProduceglowingfungus
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: glowingfungusclusterharvest
+  entries:
+  - id: RP14FloraProduceglowingfungus
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: kaleidoporeharvest
+  entries:
+  - id: RP14FloraProducekaleidopore
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: kaleidoporeclusterharvest
+  entries:
+  - id: RP14FloraProducekaleidopore
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: mutantcavefungusharvest
+  entries:
+  - id: RP14FloraProducemutantcavefungus
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: mutantcavefungusclusterharvest
+  entries:
+  - id: RP14FloraProducemutantcavefungus
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: mutshootfungusharvest
+  entries:
+  - id: RP14FloraProducemutshootfungus
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: mutshootfungusclusterharvest
+  entries:
+  - id: RP14FloraProducemutshootfungus
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+#MARK: Aquatic
+
+- type: entityLootTable
+  id: blackbloodleafharvest
+  entries:
+  - id: RP14FloraProduceblackbloodleaf
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: blackbloodleafclusterharvest
+  entries:
+  - id: RP14FloraProduceblackbloodleaf
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: bloodleafharvest
+  entries:
+  - id: RP14FloraProducebloodleaf
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: bloodleafclusterharvest
+  entries:
+  - id: RP14FloraProducebloodleaf
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: moistradkelpharvest
+  entries:
+  - id: RP14FloraProducemoistradkelppod
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: moistradkelpclusterharvest
+  entries:
+  - id: RP14FloraProducemoistradkelppod
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: seaplantharvest
+  entries:
+  - id: RP14FloraProduceseaplantbranch
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: seaplantclusterharvest
+  entries:
+  - id: RP14FloraProduceseaplantbranch
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: snaptailplantharvest
+  entries:
+  - id: RP14FloraProducesnaptailreed
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: snaptailplantclusterharvest
+  entries:
+  - id: RP14FloraProducesnaptailreed
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: tarberryharvest
+  entries:
+  - id: RP14FloraProducetarberries
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: tarberryclusterharvest
+  entries:
+  - id: RP14FloraProducetarberries
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+#MARK: Aquatic Irradiated
+
+- type: entityLootTable
+  id: crackletailplantharvest
+  entries:
+  - id: RP14FloraProducecrackletailreed
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: crackletailplantclusterharvest
+  entries:
+  - id: RP14FloraProducecrackletailreed
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+#MARK: Aquatic Bioluminescent
+
+- type: entityLootTable
+  id: anglerplantharvest
+  entries:
+  - id: RP14FloraProducelureweed
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: anglerplantclusterharvest
+  entries:
+  - id: RP14FloraProducelureweed
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: halflifehipsharvest
+  entries:
+  - id: RP14FloraProducehalflifehips
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: halflifehipsclusterharvest
+  entries:
+  - id: RP14FloraProducehalflifehips
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: quantumleafharvest
+  entries:
+  - id: RP14FloraProducequantumleaf
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: quantumleafclusterharvest
+  entries:
+  - id: RP14FloraProducequantumleaf
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+#MARK: Dangerous 
+
+- type: entityLootTable
+  id: corpseflowerharvest
+  entries:
+  - id: RP14FloraProducecorpseflowerstamen
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: corpseflowerclusterharvest
+  entries:
+  - id: RP14FloraProducecorpseflowerstamen
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: giantpitcherplantharvest
+  entries:
+  - id: RP14FloraProducepitcherplantpod
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: giantpitcherplantclusterharvest
+  entries:
+  - id: RP14FloraProducepitcherplantpod
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: irradiatedpitcherplantharvest
+  entries:
+  - id: RP14FloraProduceirradiatedpitcherplantpod
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: irradiatedpitcherplantclusterharvest
+  entries:
+  - id: RP14FloraProduceirradiatedpitcherplantpod
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+#MARK: Experimental
+
+- type: entityLootTable
+  id: experimentnrt001harvest
+  entries:
+  - id: RP14FloraProduceexperimentnrt001leaf
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: experimentnrt001clusterharvest
+  entries:
+  - id: RP14FloraProduceexperimentnrt001leaf
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: stranglerplantharvest
+  entries:
+  - id: RP14FloraProducestranglerbloom
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+  - id: RP14FloraProducestranglerpod
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: stranglerplantclusterharvest
+  entries:
+  - id: RP14FloraProducestranglerbloom
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+  - id: RP14FloraProducestranglerpod
+    prob: 0.75
+    amount: 2
+    maxAmount: 6
+
+- type: entityLootTable
+  id: unityroseharvest
+  entries:
+  - id: RP14FloraProduceunityrose
+    prob: 0.75
+    amount: 1
+    maxAmount: 3
+
+- type: entityLootTable
+  id: unityroseclusterharvest
+  entries:
+  - id: RP14FloraProduceunityrose
+    prob: 0.75
+    amount: 2
+    maxAmount: 6

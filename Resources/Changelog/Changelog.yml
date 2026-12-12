@@ -13765,3 +13765,91 @@ Entries:
   id: 6625
   time: '2026-12-11T03:28:56.0000000+00:00'
   url: https://github.com/fallout14/fallout14/pull/54
+- author: Cythisiax
+  changes:
+    - type: Fix
+      message: >-
+        Market storage grid is 10x10 and the market window text no longer runs
+        off the edge
+    - type: Fix
+      message: Bunker shelves, dressers and boxes no longer lose their contents
+  id: 6626
+  time: '2026-12-11T07:05:09.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/65
+- author: Davisrocket
+  changes:
+    - type: Add
+      message: >-
+        Added 139 Fallout Themed Plants, 146 Fallout Themed Plant Drops, 16
+        Fallout Themed Planters with Randomization
+  id: 6627
+  time: '2026-12-11T07:29:01.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/11
+- author: Breadboxyy
+  changes:
+    - type: Tweak
+      message: >-
+        NCR Heavy Trooper Lead's power armor has been turned into salvaged power
+        armor!
+    - type: Fix
+      message: Icons for the helmets of NCR SPA have been fixed!
+  id: 6628
+  time: '2026-12-11T07:29:31.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/13
+- author: Cythisiax
+  changes:
+    - type: Tweak
+      message: >-
+        The /raid panel says raid instead of war and shows one short line on
+        what a faction raid needs.
+    - type: Tweak
+      message: >-
+        Factions you can't raid yet are marked not ready, with a short reason
+        saying what is missing.
+    - type: Fix
+      message: >-
+        NCR Rangers count as NCR for raids, so they can raid and be raided
+        again.
+    - type: Fix
+      message: Great Khans can start raids and be raided once they have a base.
+    - type: Fix
+      message: Factions with no base are no longer listed as raid targets.
+  id: 6629
+  time: '2026-12-11T21:10:24.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/78
+- author: Cythisiax
+  changes:
+    - type: Fix
+      message: Cream can be made by shaking milk or brahmin milk.
+    - type: Fix
+      message: Day and night no longer drift apart between players.
+    - type: Fix
+      message: Goats and bighorners stop smashing glass and fences.
+    - type: Fix
+      message: Securitrons no longer show broken frames when moving sideways.
+    - type: Fix
+      message: >-
+        Loadout bags no longer vanish into the hidden power armor slot, so super
+        mutants keep their duffel and gear.
+    - type: Fix
+      message: Followers Mr Handy can pick the Mr Handy accent.
+    - type: Fix
+      message: Waster burritos accept normal dough slices.
+    - type: Fix
+      message: Scissors can add hair back to bald characters.
+    - type: Tweak
+      message: >-
+        The research alloy step now needs a real metal reagent near the bench,
+        picked per research.
+    - type: Fix
+      message: Market window columns line up with their headers.
+    - type: Tweak
+      message: Couriers no longer know what is inside the parcels they carry.
+    - type: Fix
+      message: >-
+        Clicking no on the return to body prompt now keeps you dead. CPR, the
+        cult rune and psychic healing ask first, and bodies with nobody to come
+        back stay dead.
+  id: 6630
+  time: '2026-12-12T04:23:37.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/83

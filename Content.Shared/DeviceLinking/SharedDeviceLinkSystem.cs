@@ -598,4 +598,32 @@ public abstract class SharedDeviceLinkSystem : EntitySystem
         // NOOP on client for the moment.
     }
     #endregion
+
+    // #Cythisiax Added - lets bunker saves take a link off just for the save and put it straight back after.
+    // The link lists can only be touched from here, so these are the doors in
+
+    /// <summary>Everything this lever or button is wired to.</summary>
+    public EntityUid[] GetLinkedSinks(DeviceLinkSourceComponent source) => source.LinkedPorts.Keys.ToArray();
+
+    /// <summary>Everything wired into this device.</summary>
+    public EntityUid[] GetLinkedSources(DeviceLinkSinkComponent sink) => sink.LinkedSources.ToArray();
+
+    /// <summary>Takes one wire off without any of the usual unlinking side effects, and hands back its ports.</summary>
+    public HashSet<(ProtoId<SourcePortPrototype> source, ProtoId<SinkPortPrototype> sink)>? DetachSinkQuietly(DeviceLinkSourceComponent source, EntityUid sink)
+    {
+        return source.LinkedPorts.Remove(sink, out var ports) ? ports : null;
+    }
+
+    /// <summary>Puts a wire back exactly as it was.</summary>
+    public void ReattachSinkQuietly(DeviceLinkSourceComponent source, EntityUid sink,
+        HashSet<(ProtoId<SourcePortPrototype> source, ProtoId<SinkPortPrototype> sink)> ports)
+    {
+        source.LinkedPorts[sink] = ports;
+    }
+
+    /// <summary>Takes one incoming wire off without any of the usual unlinking side effects.</summary>
+    public bool DetachSourceQuietly(DeviceLinkSinkComponent sink, EntityUid source) => sink.LinkedSources.Remove(source);
+
+    /// <summary>Puts an incoming wire back.</summary>
+    public void ReattachSourceQuietly(DeviceLinkSinkComponent sink, EntityUid source) => sink.LinkedSources.Add(source);
 }

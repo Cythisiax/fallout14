@@ -2,6 +2,10 @@
 
 faction-research-not-researcher = You don't know how to work this bench.
 faction-research-no-item = Put a {$item} on or near the bench first.
+# #Cythisiax Added - alloy reagent strings
+faction-research-no-alloy = Put a beaker or jug with {$amount}u of {$reagent} on or near the bench first.
+faction-research-log-alloy-needs = This research needs {$amount}u of {$reagent} for the alloy.
+faction-research-log-alloy-used = Used {$amount}u of {$reagent}.
 faction-research-slot-holotape = Holotape
 
 faction-research-tape-title = Research record, {$node}

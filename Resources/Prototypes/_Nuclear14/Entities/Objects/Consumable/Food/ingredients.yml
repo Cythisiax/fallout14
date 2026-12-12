@@ -289,6 +289,10 @@
       - dough
   - type: Sprite
     state: dough-slice
+  # #Cythisiax Fixed - tag so waster burrito accepts this and the normal dough slice, issue 44
+  - type: Tag
+    tags:
+    - MisfitsDoughSlice
 
 - type: entity
   name: cornmeal dough

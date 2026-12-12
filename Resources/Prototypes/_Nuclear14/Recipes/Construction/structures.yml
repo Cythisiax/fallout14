@@ -514,7 +514,7 @@
     state: leather_edge  # #Misfits Tweak - leather_wall state doesn't exist, leather_edge is the closest available
   objectType: Structure
   placementMode: SnapgridCenter
-  canRotate: false
+  canRotate: true # #Cythisiax Fixed - tents can face any way now (issue 81)
   canBuildInImpassable: false
   hide: false
   conditions:
@@ -533,7 +533,7 @@
     state: cloth_edge  # #Misfits Tweak - cloth_wall state doesn't exist, cloth_edge is the closest available
   objectType: Structure
   placementMode: SnapgridCenter
-  canRotate: false
+  canRotate: true # #Cythisiax Fixed - tents can face any way now (issue 81)
   canBuildInImpassable: false
   hide: false
   conditions:
@@ -552,7 +552,7 @@
     state: leather_corner
   objectType: Structure
   placementMode: SnapgridCenter
-  canRotate: false
+  canRotate: true # #Cythisiax Fixed - tents can face any way now (issue 81)
   canBuildInImpassable: false
   hide: false
   conditions:
@@ -571,9 +571,46 @@
     state: cloth_corner
   objectType: Structure
   placementMode: SnapgridCenter
-  canRotate: false
+  canRotate: true # #Cythisiax Fixed - tents can face any way now (issue 81)
   canBuildInImpassable: false
   hide: false
+  conditions:
+    - !type:TileNotBlocked
+
+# #Cythisiax Added - tent flaps had no recipe at all, so there was no way to build a door for a tent (issue 81)
+- type: construction
+  name: leather tent flap
+  id: N14TentLeatherFlap
+  graph: N14TentWall
+  startNode: start
+  targetNode: LeatherTentFlap
+  category: construction-category-structures
+  description: A leather flap to get in and out of a tent.
+  icon:
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/tentleather.rsi
+    state: closed
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: true
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  name: cloth tent flap
+  id: N14TentClothFlap
+  graph: N14TentWall
+  startNode: start
+  targetNode: ClothTentFlap
+  category: construction-category-structures
+  description: A cloth flap to get in and out of a tent.
+  icon:
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/tentcloth.rsi
+    state: closed
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: true
+  canBuildInImpassable: false
   conditions:
     - !type:TileNotBlocked
 
