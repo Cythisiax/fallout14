@@ -292,7 +292,10 @@ public sealed partial class MarketWindow : DefaultWindow
         {
             DeliveriesContainer.AddChild(new Label
             {
-                Text = $"{d.Quantity}x {d.ItemName}, {d.From} to {d.To}, pays {d.Fee} caps, waiting {d.MinutesWaiting}m",
+                // #Cythisiax Changed - other people's parcels are sealed, the server doesn't send what's inside
+                Text = d.IsMine
+                    ? $"{d.Quantity}x {d.ItemName}, {d.From} to {d.To}, pays {d.Fee} caps, waiting {d.MinutesWaiting}m"
+                    : $"Sealed parcel, {d.From} to {d.To}, pays {d.Fee} caps, waiting {d.MinutesWaiting}m",
                 Margin = new Thickness(0, 1),
             });
 

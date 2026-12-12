@@ -315,8 +315,9 @@ public sealed class CourierSystem : EntitySystem
     {
         if (mission.IsMarket)
         {
+            // #Cythisiax Changed - couriers never get told what's inside the parcel
             return Loc.GetString("courier-describe-market",
-                ("item", mission.ItemName), ("from", mission.From), ("to", mission.To), ("fee", mission.Fee));
+                ("from", mission.From), ("to", mission.To), ("fee", mission.Fee));
         }
 
         var senderRegion = Exists(mission.SenderEntity) ? RegionOf(mission.SenderEntity) : mission.From;

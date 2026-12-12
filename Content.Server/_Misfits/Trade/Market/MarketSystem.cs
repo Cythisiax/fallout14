@@ -528,7 +528,8 @@ public sealed partial class MarketSystem : EntitySystem // #Cythisiax Changed - 
         {
             var fromName = GetLocation((origin, originComp));
             ShipParcel(purchased, msg.Quantity, order, (origin, originComp), terminal, buyer, buyerId, buyerName, fee);
-            PushFeed($"{buyerName} bought {msg.Quantity}x {order.PrototypeName}, shipping {fromName} to {GetLocation(terminal)}");
+            // #Cythisiax Changed - no route in the public feed, otherwise couriers could match a purchase to the parcel they carry
+            PushFeed($"{buyerName} bought {msg.Quantity}x {order.PrototypeName}");
             SendResult(terminal, msg.Actor,
                 $"Bought {msg.Quantity}x {order.PrototypeName}. It ships from {fromName}, a courier will bring it here.", true);
             RefreshAllMarketStates();
@@ -612,8 +613,8 @@ public sealed partial class MarketSystem : EntitySystem // #Cythisiax Changed - 
     {
         if (!args.IsInDetailsRange)
             return;
-        args.PushMarkup(Loc.GetString("market-parcel-examine",
-            ("item", ent.Comp.ItemName), ("from", ent.Comp.OriginName), ("to", ent.Comp.DestinationName), ("fee", ent.Comp.Fee)));
+        args.PushMarkup(Loc.GetString("market-parcel-examine", // #Cythisiax Changed - no item name, the parcel is sealed
+            ("from", ent.Comp.OriginName), ("to", ent.Comp.DestinationName), ("fee", ent.Comp.Fee)));
     }
 
     private void OnTerminalInteractUsing(Entity<MarketTerminalComponent> terminal, ref InteractUsingEvent args)
@@ -960,15 +961,17 @@ public sealed partial class MarketSystem : EntitySystem // #Cythisiax Changed - 
         {
             if (parcel.Delivered)
                 continue;
+            // #Cythisiax Changed - only the buyer sees what's in their own parcel. Everyone else, couriers included, just sees a sealed parcel
+            var mine = uid != Guid.Empty && parcel.BuyerId == uid;
             state.Deliveries.Add(new MarketDeliveryInfo
             {
-                ItemName = parcel.ItemName,
-                Quantity = parcel.Quantity,
+                ItemName = mine ? parcel.ItemName : string.Empty,
+                Quantity = mine ? parcel.Quantity : 0,
                 From = parcel.OriginName,
                 To = parcel.DestinationName,
                 Fee = parcel.Fee,
                 MinutesWaiting = (int) (now - parcel.CreatedAt).TotalMinutes,
-                IsMine = uid != Guid.Empty && parcel.BuyerId == uid,
+                IsMine = mine,
             });
         }
 
