@@ -13817,3 +13817,39 @@ Entries:
   id: 6629
   time: '2026-12-11T21:10:24.0000000+00:00'
   url: https://github.com/fallout14/fallout14/pull/78
+- author: Cythisiax
+  changes:
+    - type: Fix
+      message: Cream can be made by shaking milk or brahmin milk.
+    - type: Fix
+      message: Day and night no longer drift apart between players.
+    - type: Fix
+      message: Goats and bighorners stop smashing glass and fences.
+    - type: Fix
+      message: Securitrons no longer show broken frames when moving sideways.
+    - type: Fix
+      message: >-
+        Loadout bags no longer vanish into the hidden power armor slot, so super
+        mutants keep their duffel and gear.
+    - type: Fix
+      message: Followers Mr Handy can pick the Mr Handy accent.
+    - type: Fix
+      message: Waster burritos accept normal dough slices.
+    - type: Fix
+      message: Scissors can add hair back to bald characters.
+    - type: Tweak
+      message: >-
+        The research alloy step now needs a real metal reagent near the bench,
+        picked per research.
+    - type: Fix
+      message: Market window columns line up with their headers.
+    - type: Tweak
+      message: Couriers no longer know what is inside the parcels they carry.
+    - type: Fix
+      message: >-
+        Clicking no on the return to body prompt now keeps you dead. CPR, the
+        cult rune and psychic healing ask first, and bodies with nobody to come
+        back stay dead.
+  id: 6630
+  time: '2026-12-12T04:23:37.0000000+00:00'
+  url: https://github.com/fallout14/fallout14/pull/83
