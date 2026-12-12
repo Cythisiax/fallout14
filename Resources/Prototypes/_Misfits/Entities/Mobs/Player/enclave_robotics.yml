@@ -1,0 +1,89 @@
+# #Cythisiax Added - bodies for the Enclave Robotics jobs. Each one reuses an existing robot and only swaps
+# its faction and radio over to the Enclave. The job adds the callsign name and the Enclave door access.
+
+- type: entity
+  parent: N14PlayerSyntheticMrGutsy
+  id: MisfitsPlayerEnclaveMrGutsy
+  name: Enclave Mr. Gutsy
+  suffix: player, Enclave
+  description: A General Atomics Mr. Gutsy pressed into Enclave service, its military programming locked to the chain of command.
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Enclave
+    - PlayerRobot
+  - type: ContainerFill
+    containers:
+      borg_brain:
+        - PositronicBrain
+      borg_module:
+        - BorgModuleTool
+      id:
+        - MisfitsRobotNavCard
+      key_slots:
+        - EncryptionKeyWastelandGlobal
+        - EncryptionKeyPBS
+        - EncryptionKeyEnclave
+
+- type: entity
+  parent: N14PlayerSyntheticSentryBotMinigun
+  id: MisfitsPlayerEnclaveSentryBot
+  name: Enclave sentry bot
+  suffix: player, Enclave
+  description: A heavy sentry bot standing guard for the Enclave, minigun spun up and rockets ready.
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Enclave
+    - PlayerRobot
+    - PlayerSentryBot
+  - type: SentryBotThreatScan # #Cythisiax Added - scan for hidden mobs and show them to nearby Enclave
+  - type: ContainerFill
+    containers:
+      borg_brain:
+        - PositronicBrain
+      borg_module:
+        - BorgModuleTool
+      id:
+        - MisfitsRobotNavCardRobCo
+      key_slots:
+        - EncryptionKeyWastelandGlobal
+        - EncryptionKeyPBS
+        - EncryptionKeyEnclave
+
+# The Enclave eyebot pet already has the black Enclave chassis, laser and radio. Its ghost role shuts itself
+# off the moment the lobby player's mind goes in, and its NPC brain sleeps while a player drives it.
+- type: entity
+  parent: MisfitsMobPetEyebotEnclave
+  id: MisfitsPlayerEnclaveEyebot
+  name: Enclave Eyebot
+  suffix: player, Enclave
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Enclave
+    - PlayerRobot
+
+# #Cythisiax Added - the sleeping Enclave Sentry Bot a flatpack builds. It waits with a ghost role up and its job
+# slot open, and gets handed to whichever player comes first. Job specials never run on this path, so the Enclave
+# door access lives on the body itself.
+- type: entity
+  parent: MisfitsPlayerEnclaveSentryBot
+  id: MisfitsPlayerEnclaveSentryBotBuilt
+  suffix: built from flatpack, Enclave
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Access
+    tags:
+    - Enclave
+    - EnclaveRoleAll
+  - type: GhostRole
+    name: ghost-role-information-enclave-sentrybot-name
+    description: ghost-role-information-enclave-sentrybot-description
+    rules: ghost-role-component-default-rules
+    makeSentient: true
+    allowMovement: true
+  - type: GhostTakeoverAvailable
+  - type: GhostRoleJob
+    job: EnclaveRoboticsSentryBot

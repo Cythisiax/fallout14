@@ -11,6 +11,9 @@ department-FEVMutants-description = Hulking FEV-mutated humanoids, feared and mi
 Enclave = Enclave
 department-Enclave = Enclave
 department-Enclave-description = An isolated Enclave remnant cell relying on strict access control, advanced kit, and technological superiority.
+# #Cythisiax Added - Enclave Robotics department
+department-EnclaveRobotics = Enclave Robotics
+department-EnclaveRobotics-description = The Enclave's own war machines, each one guided by a living mind and loyal to the chain of command.
 
 # #Misfits Add (Phase G) - C-27 Autonomous Unit department locale.
 department-C27Unit = C-27 Autonomous Unit

@@ -1,0 +1,15 @@
+# #Cythisiax Added - weapon heat meter for Sentry Bots
+# Severity 1 is warm, 2 is hot, 3 is overheated. Reuses the temperature alert icons.
+- type: alert
+  id: SentryBotHeat
+  icons:
+  - sprite: /Textures/Interface/Alerts/temperature.rsi
+    state: hot1
+  - sprite: /Textures/Interface/Alerts/temperature.rsi
+    state: hot2
+  - sprite: /Textures/Interface/Alerts/temperature.rsi
+    state: hot3
+  name: alerts-sentrybot-heat-name
+  description: alerts-sentrybot-heat-desc
+  minSeverity: 1
+  maxSeverity: 3

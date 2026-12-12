@@ -13,7 +13,7 @@
   - SyntheticProtectron
   - SyntheticMrGutsy
   - SyntheticRobobrain
-  - SyntheticProtectronTribal
+  #- SyntheticProtectronTribal # #Cythisiax Removed - the Willowers robot is a picker slot in the Tribe now
 
 # #Misfits Change
 - type: department
@@ -58,7 +58,18 @@
   - EnclaveNCO
   - EnclaveEnlisted
   - EnclaveRecruit       # #Misfits Add - hidden job for per-round recruitment playtime tracking
-  - SuperMutantEnclave
+  # - SuperMutantEnclave # #Cythisiax Removed - the Enclave no longer takes super mutants, the job is kept but switched off
+
+# #Cythisiax Added - Enclave Robotics, the Enclave's own playable robots in their own slider under the Enclave
+- type: department
+  id: EnclaveRobotics
+  description: department-EnclaveRobotics-description
+  color: "#3f6f8f"
+  weight: -102
+  uiCategory: MajorFaction
+  roles:
+  - EnclaveRobot # #Cythisiax Edited - the Mr Gutsy and Eyebot are one picker job now
+  - EnclaveRoboticsSentryBot
 
 # #Cythisiax Added - Brotherhood of Steel personal whitelist department.
 # Single-player whitelist postings styled after the Brotherhood faction so they
@@ -117,6 +128,7 @@
   - EightiesPistons     # NCO tier, 3 slots
   - EightiesOilers      # specialist tier, 4 slots
   - EightiesRoadRash    # recruit tier, 4 slots
+  - EightiesRobot       # #Cythisiax Added - the Eighties faction robot slot
 
 # #Misfits Change - White Legs remains defined for compatibility, but Great Khans
 # are now the visible single-role Minor Faction replacement.
@@ -129,4 +141,5 @@
   roles:
   - ChiefKhan # #Cythisiax Added
   - GreatKhan
+  - GreatKhansRobot # #Cythisiax Added - the Great Khans faction robot slot
 

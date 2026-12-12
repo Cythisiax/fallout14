@@ -35,6 +35,9 @@ public sealed partial class StencilOverlay : Overlay
     private readonly ShaderInstance _weatherDrawShader;
     private readonly Content.Client._Misfits.Weather.SnowfallRenderer _snowfall;
     private readonly Content.Client._Misfits.Weather.RainfallRenderer _rainfall; // #Cythisiax Added - rain shader
+    private readonly Content.Client._Misfits.Weather.ParticulateRenderer _particulate; // #Cythisiax Added - ash and mote shader
+    private readonly Content.Client._Misfits.Weather.SandstormRenderer _sandstorm; // #Cythisiax Added - sandstorm shader
+    private readonly Content.Client._Misfits.Weather.HailRenderer _hail; // #Cythisiax Added - hail shader
 
     // #Misfits Fix - Stencil mask throttle: while the view is static the roofed-tile
     // stencil mask only needs rebuilding at 4 Hz to catch tile/roof changes, instead
@@ -54,6 +57,9 @@ public sealed partial class StencilOverlay : Overlay
         _weatherDrawShader = _protoManager.Index<ShaderPrototype>("WeatherDraw").InstanceUnique();
         _snowfall = new Content.Client._Misfits.Weather.SnowfallRenderer();
         _rainfall = new Content.Client._Misfits.Weather.RainfallRenderer(); // #Cythisiax Added - rain shader
+        _particulate = new Content.Client._Misfits.Weather.ParticulateRenderer(); // #Cythisiax Added - ash and mote shader
+        _sandstorm = new Content.Client._Misfits.Weather.SandstormRenderer(); // #Cythisiax Added - sandstorm shader
+        _hail = new Content.Client._Misfits.Weather.HailRenderer(); // #Cythisiax Added - hail shader
     }
 
     protected override void Draw(in OverlayDrawArgs args)

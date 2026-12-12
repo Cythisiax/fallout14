@@ -1,0 +1,5 @@
+# #Cythisiax Added - ash and glowing mote shader used by Fallout and radioactive particles
+- type: shader
+  id: Particulate
+  kind: source
+  path: "/Textures/Shaders/particulate.swsl"

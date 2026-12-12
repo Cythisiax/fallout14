@@ -1,0 +1,17 @@
+# #Cythisiax Added - toggle action for the Sentry Bot brace mode
+# Granted by SentryBotBraceSystem when the SentryBotBrace component is added to the bot.
+
+- type: entity
+  id: ActionSentryBotBrace
+  name: Brace
+  description: Lock your treads in place for steadier aim and tougher plating. Takes 1 second to brace and 2 seconds to release, and you cannot move for either.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    icon:
+      sprite: Interface/Actions/actions_mecha.rsi
+      state: mech_defense_mode_off
+    iconOn:
+      sprite: Interface/Actions/actions_mecha.rsi
+      state: mech_defense_mode_on
+    event: !type:SentryBotBraceToggleEvent

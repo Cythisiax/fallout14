@@ -1,0 +1,5 @@
+# #Cythisiax Added - sandstorm shader with blowing grains, streaks, dust banks and a rolling dust wall
+- type: shader
+  id: Sandstorm
+  kind: source
+  path: "/Textures/Shaders/sandstorm.swsl"

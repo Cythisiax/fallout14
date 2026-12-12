@@ -1,0 +1,44 @@
+# #Cythisiax Added - the robot bodies a faction robot can pick from after spawning
+# Every robot is here except the ZAX models and the Sentry Bot, the Sentry Bot stays Enclave only.
+# The first one on the list is the body they spawn as before they pick.
+# markOffset is where the faction badge sits on that body, in tiles from the middle of the sprite.
+
+- type: robotSlot
+  id: RobotSlotStandard
+  abstract: true
+  markRsi: /Textures/_Misfits/Mobs/Silicon/robot_faction_marks.rsi
+  choices:
+  - species: RobotProtectron
+    markOffset: 0, 0.09375
+  - species: RobotProtectronPolice
+    markOffset: 0, 0.09375
+  - species: RobotProtectronBuilder
+    markOffset: 0, 0.09375
+  - species: RobotProtectronFire
+    markOffset: 0, 0.09375
+  - species: RobotMrHandy
+    markOffset: 0, 0.15625
+  - species: RobotMrGutsy
+    markOffset: 0, 0.15625
+  - species: RobotAssaultron
+    markOffset: 0, 0.09375
+  - species: RobotAssaultronTesla
+    markOffset: 0, 0.09375
+  - species: RobotRobobrain
+    markOffset: 0, 0.09375
+  - species: RobotRobobrainLaser
+    markOffset: 0, 0.09375
+  - species: RobotSecuritron
+    markOffset: 0, 0.1875
+  - species: RobotSecuritronBlue
+    markOffset: 0, 0.1875
+  - species: RobotSecuritronBrown
+    markOffset: 0, 0.1875
+  - species: RobotSecuritronRed
+    markOffset: 0, 0.1875
+  - species: RobotSecuritronYellow
+    markOffset: 0, 0.1875
+  - species: C27
+  - species: C27Integrator
+  - species: C27Assault
+  - species: C27Recon

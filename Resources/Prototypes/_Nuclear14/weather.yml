@@ -19,6 +19,15 @@
   showMessage: true
   sender: weather-announcement
   message: weather-sandstorm-extreme
+  sandstorm: # #Cythisiax Added - drawn with the sandstorm shader
+    density: 1.0
+    grainSize: 1.2
+    wind: 6.0
+    gust: 3.5
+    haze: 0.95
+    wall: 0.8
+    sandColor: "#B07A42"
+    hazeColor: "#5A3C22"
 
 - type: weather
   id: SnowfallHeavyExtreme

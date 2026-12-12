@@ -1,6 +1,6 @@
 // Marker component for player-controlled Sentry Bot chassis.
-// Presence on an entity triggers the SentryBotOverheatSystem to monitor ammo depletion
-// and the SentryBotMissileLauncherSystem to grant the missile launch action.
+// Presence on an entity grants the missile launch action through SentryBotMissileLauncherSystem.
+// #Cythisiax Edited - overheat now lives in the heat gauge system under SentryBot/Heat, which this also switches on.
 
 using Content.Shared.Actions;
 using Robust.Shared.GameObjects;
@@ -17,24 +17,10 @@ namespace Content.Shared._Misfits.Robot;
 [RegisterComponent]
 public sealed partial class SentryBotChassisComponent : Component
 {
-    /// <summary>
-    /// How long (in seconds) the weapon stays locked out after ammo depletes.
-    /// During this period the gun cannot fire and the overheat message is shown.
-    /// </summary>
+    // #Cythisiax Edited - overheat is now a real heat gauge (see SentryBotHeatComponent)
+    // This old value is no longer used but stays so existing prototypes still load.
     [DataField]
     public float OverheatDuration = 5f;
-
-    /// <summary>
-    /// Whether the sentry bot is currently in an overheat cooldown.
-    /// </summary>
-    [ViewVariables]
-    public bool Overheating;
-
-    /// <summary>
-    /// When the current overheat cooldown ends.
-    /// </summary>
-    [ViewVariables]
-    public TimeSpan OverheatEndTime = TimeSpan.Zero;
 
     /// <summary>
     /// Stores the spawned missile launch action entity so the system

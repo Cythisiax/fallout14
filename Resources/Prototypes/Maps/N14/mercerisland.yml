@@ -27,7 +27,8 @@
             Tribal: [ 2, 4 ]
             TribalFarmer: [ 2, 2 ]
             TribalShaman: [ 2, 2 ] # #Misfits Change - renamed from TribalHealer
-            SyntheticProtectronTribal: [1, 1]
+            #SyntheticProtectronTribal: [1, 1] # #Cythisiax Removed - replaced by the Willowers robot slot
+            TribeRobot: [ 2, 2 ] # #Cythisiax Added - two slots for the Willowers robot
             TownMayor: [ 1, 1 ]
             TownSheriff: [ 1, 1 ]
             TownDeputy: [ 2, 2 ]
@@ -35,8 +36,10 @@
             TownMechanic: [ 1, 1 ]
             TownShopkeeper: [ 2, 2 ]
             Townsperson: [ 4, 4 ]
+            TownsfolkRobot: [ 2, 2 ] # #Cythisiax Added - two slots for the town robot job
             NCRVeteranRanger: [ 1, 1 ] #Misfits Change - renamed from RangerVeteran
             NCRFieldRanger: [ 3, 3 ] # #Misfits Fix - renamed from NCRRanger
+            NCRRobot: [ 2, 2 ] # #Cythisiax Added - two slots for the NCR robot job
 #            CaravanLeader: [ 1, 1 ]
 #            CaravanTrader: [ 1, 1 ]
 #            CaravanGuard: [ 2, 2 ]
@@ -45,8 +48,10 @@
             BoSMidKnight: [ 1, 1 ]
             BoSMidScribe: [ 1, 1 ]
             BoSMidSquire: [ 1, 1 ]
+            BoSRobot: [ 2, 2 ] # #Cythisiax Added - two slots for the Brotherhood robot job
             Overseer: [ 1, 1 ]
             VaultDoctor: [ 1, 1 ]
             VaultDweller: [ 3, 3 ]
             VaultEngineer: [ 1, 1 ]
             VaultSecurity: [ 1, 1 ]
+            VaultRobot: [ 2, 2 ] # #Cythisiax Added - two slots for the Vault robot

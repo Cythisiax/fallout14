@@ -4,7 +4,12 @@
 // emote broadcasts. Nearby entities see a "MISSILE LOCK DETECTED" warning popup.
 
 using Content.Server.Chat.Systems;
+using Content.Server.Explosion.EntitySystems; // #Cythisiax Added - detonate at the aimed spot
+using Content.Server._Misfits.Robot.SentryBot.Fuel; // #Cythisiax Added - missiles burn fusion core charge
+using Content.Shared.Mobs.Systems; // #Cythisiax Added - dead or downed bots cannot fire
+using Content.Shared.Standing; // #Cythisiax Added
 using Content.Shared._Misfits.Robot;
+using Content.Shared._Misfits.Robot.SentryBot.Fuel; // #Cythisiax Added - no missiles on an empty fusion core
 using Content.Shared.Actions;
 using Content.Shared.Chat;
 using Content.Shared.Popups;
@@ -26,6 +31,11 @@ public sealed class SentryBotMissileLauncherSystem : EntitySystem
     [Dependency] private readonly SharedMapSystem _mapManager = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
+    // #Cythisiax Added - for the aimed spot blast and the dead or downed checks
+    [Dependency] private readonly ExplosionSystem _explosion = default!;
+    [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly StandingStateSystem _standing = default!;
+    [Dependency] private readonly SentryBotFuelSystem _fuel = default!;
 
     private const string MissilePrototype = "N14ProjectileMissile";
     private const float WarningRange = 6f;
@@ -49,11 +59,15 @@ public sealed class SentryBotMissileLauncherSystem : EntitySystem
         if (args.Handled)
             return;
 
-        args.Handled = true;
+        // #Cythisiax Edited - a wrecked or knocked down bot cannot lock on, and the click does not use up the cooldown
+        if (!CanFire(uid))
+            return;
 
         // Already targeting — ignore duplicate clicks.
         if (comp.IsTargeting)
             return;
+
+        args.Handled = true;
 
         // Enter targeting phase — store the target and start the delay.
         comp.IsTargeting = true;
@@ -92,6 +106,9 @@ public sealed class SentryBotMissileLauncherSystem : EntitySystem
     {
         base.Update(frameTime);
 
+        // #Cythisiax Added - checked every tick, a missile moves 12 tiles a second
+        UpdateGuidedMissiles();
+
         _missileAccumulator += frameTime;
         if (_missileAccumulator < MissileUpdateInterval)
             return;
@@ -109,6 +126,10 @@ public sealed class SentryBotMissileLauncherSystem : EntitySystem
 
             // Targeting delay has elapsed — fire the missile.
             comp.IsTargeting = false;
+
+            // #Cythisiax Added - the bot died or got knocked down during the lock on, so nothing fires
+            if (!CanFire(uid))
+                continue;
 
             var xform = Transform(uid);
             var fromCoords = xform.Coordinates;
@@ -133,6 +154,43 @@ public sealed class SentryBotMissileLauncherSystem : EntitySystem
                           - spawnCoords.ToMapPos(EntityManager, _transform);
 
             _gun.ShootProjectile(missile, direction, userVelocity, uid, uid, MissileSpeed);
+            _fuel.SpendMissile(uid); // #Cythisiax Added
+
+            // #Cythisiax Added - remember how far away the aimed spot was so the missile goes off right there
+            var guided = EnsureComp<SentryBotGuidedMissileComponent>(missile);
+            guided.Map = fromMap.MapId;
+            guided.Start = _transform.GetMapCoordinates(missile).Position;
+            guided.Distance = MathF.Max(1f, direction.Length());
+        }
+    }
+
+    // #Cythisiax Added - true while the bot is alive and standing
+    private bool CanFire(EntityUid uid)
+    {
+        if (TryComp<SentryBotFuelComponent>(uid, out var fuel) && fuel.Empty)
+            return false;
+
+        return _mobState.IsAlive(uid) && !_standing.IsDown(uid);
+    }
+
+    // #Cythisiax Added - any missile that has flown as far as its aimed spot blows up where it is
+    private void UpdateGuidedMissiles()
+    {
+        var query = EntityQueryEnumerator<SentryBotGuidedMissileComponent, TransformComponent>();
+        while (query.MoveNext(out var missile, out var guided, out var xform))
+        {
+            if (TerminatingOrDeleted(missile))
+                continue;
+
+            var pos = _transform.GetMapCoordinates(missile, xform);
+            if (pos.MapId != guided.Map)
+                continue;
+
+            if ((pos.Position - guided.Start).Length() < guided.Distance)
+                continue;
+
+            RemComp<SentryBotGuidedMissileComponent>(missile);
+            _explosion.TriggerExplosive(missile);
         }
     }
 }

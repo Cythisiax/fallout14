@@ -278,7 +278,9 @@ namespace Content.Server.GameTicking
                 spawnPointType = SpawnPointType.Job;
             }
 
-            var mobMaybe = _stationSpawning.SpawnPlayerCharacterOnStation(station, job, character, spawnPointType: spawnPointType);
+            // #Cythisiax Edited - faction robot slots spawn the player as their first robot body instead of their normal character
+            var spawnCharacter = EntityManager.System<Content.Server._Misfits.RobotSlots.RobotSlotSystem>().GetSpawnProfile(jobId, character);
+            var mobMaybe = _stationSpawning.SpawnPlayerCharacterOnStation(station, job, spawnCharacter, spawnPointType: spawnPointType);
             DebugTools.AssertNotNull(mobMaybe);
             var mob = mobMaybe!.Value;
 

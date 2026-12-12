@@ -15,6 +15,21 @@
   chance: 1 # Misfits: reduced from 2
   sender: weather-announcement
   message: weather-radioactive-particles
+  # #Cythisiax Added - glowing green motes drawn with the particulate shader
+  particulate:
+    motes: true
+    density: 0.5
+    size: 1.0
+    fallSpeed: 0.12
+    wind: 1.1
+    gust: 0.9
+    swirl: 0.9
+    haze: 0.22
+    glow: 0.9
+    flicker: 0.8
+    particleColor: "#BFFFB3"
+    glowColor: "#33F24D"
+    hazeColor: "#1F7326"
 
 - type: weather
   id: NCRadioactiveRain
@@ -33,6 +48,18 @@
   chance: 1 # Misfits: reduced from 2
   sender: weather-announcement
   message: weather-radioactive-rain
+  snowAccumulation: -0.0025 # #Cythisiax Added - melts snow like normal rain
+  rainfall: # #Cythisiax Added - drawn with the rain shader, glowing green so it looks hot
+    density: 0.5
+    streakLength: 1.0
+    fallSpeed: 9
+    wind: 0.6
+    gust: 0.5
+    haze: 0.08
+    splash: 0.6
+    glow: 0.6
+    rainColor: "#A8E070"
+    hazeColor: "#3E5A34"
 
 - type: weather
   id: NCRadioactiveStorm
@@ -51,3 +78,24 @@
   chance: 1
   sender: weather-announcement
   message: weather-radioactive-rain
+  snowAccumulation: -0.004 # #Cythisiax Added - melts snow like normal storms
+  rainfall: # #Cythisiax Added - drawn with the rain shader with sickly green lightning
+    density: 0.7
+    streakLength: 1.6
+    fallSpeed: 12
+    wind: 1.6
+    gust: 1.2
+    haze: 0.22
+    splash: 0.9
+    glow: 0.8
+    rainColor: "#A8E070"
+    hazeColor: "#3E5A34"
+    flashColor: "#D6F2B8"
+    lightning: 5
+    thunder:
+      collection: RainThunder
+      params:
+        volume: -4
+  visibilityClearRadius: 8 # #Cythisiax Added - same clear circle around you as the normal thunderstorm
+  visibilityClearBuffer: 2
+

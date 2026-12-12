@@ -12,3 +12,24 @@
     sprite: _Misfits/Objects/Devices/flatpack.rsi
     layers:
     - state: enclave_bunkerhatch
+
+# #Cythisiax Added - Enclave Sentry Bot flatpack. Bought from the Enclave ASRS, built by hand after a Yes or No
+# warning. The built robot opens one Enclave Sentry Bot job slot and a ghost role, first one to use it gets the bot.
+- type: entity
+  parent: BaseItem
+  id: MisfitsFlatpackEnclaveSentryBot
+  name: Enclave sentry bot flatpack
+  description: A heavy crate of pre-war sentry bot parts and a boxed positronic brain, packed flat for shipping. Use it in hand or right click it to put the robot together.
+  components:
+  - type: Item
+    size: Huge
+  - type: Sprite
+    sprite: Objects/Devices/flatpack.rsi
+    layers:
+    - state: base
+    - state: overlay
+      color: "#2d5d91"
+    - state: icon-default
+  - type: SentryBotFlatpack
+  - type: StaticPrice
+    price: 3000

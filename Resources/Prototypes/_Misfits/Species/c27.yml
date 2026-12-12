@@ -122,7 +122,7 @@
 - type: species
   id: C27NCR
   name: species-name-c27-ncr
-  roundStart: true
+  roundStart: false # #Cythisiax Edited - faction robots lose their personal look, this body is only picked inside the faction robot slot now
   order: 5
   whitelistRequired: true
   restrictedCustomization: true
@@ -164,7 +164,7 @@
 - type: species
   id: C27BoS
   name: species-name-c27-bos
-  roundStart: true
+  roundStart: false # #Cythisiax Edited - faction robots lose their personal look, this body is only picked inside the faction robot slot now
   order: 6
   whitelistRequired: true
   restrictedCustomization: true

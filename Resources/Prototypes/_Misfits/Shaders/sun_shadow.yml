@@ -1,0 +1,6 @@
+# #Cythisiax Added - sun shadows and sun tint on the outdoor floor, multiplies over what is already drawn
+# light and blend mode are set at the top of the swsl since source shaders ignore them here
+- type: shader
+  id: SunShadow
+  kind: source
+  path: /Textures/Shaders/sun_shadow.swsl

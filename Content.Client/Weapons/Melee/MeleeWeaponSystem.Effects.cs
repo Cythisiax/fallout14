@@ -239,6 +239,10 @@ public sealed partial class MeleeWeaponSystem
                 targetPos += entRotation.RotateVec(arcComponent.Offset);
             }
 
+            // #Cythisiax Added - world offset for muzzle flashes, does nothing when unset
+            if (arcComponent.WorldOffset != Vector2.Zero)
+                targetPos += arcComponent.WorldOffset;
+
             TransformSystem.SetWorldPosition(xform, targetPos);
         }
     }

@@ -25,8 +25,9 @@
   whitelisted: false # #Cythisiax Edited - open the non-faction Mr. Handy role without a whitelist.
   hideWithoutWhitelist: false # #Cythisiax Edited - keep the open Mr. Handy role visible to all players.
   startingGear: SyntheticGear # #Misfits Fix - triggers EquipIdCard so vault access is applied to nav card
-  access: # #Misfits Add - vault access for vault-assigned robot
-  - VaultDweller
+  # #Cythisiax Removed - this is a wastelander robot now, the vault has its own robot slot
+  #access: # #Misfits Add - vault access for vault-assigned robot
+  #- VaultDweller
   spawnLoadout: false
   applyTraits: true # #Misfits Fix - robot accent perks: apply selected accents at spawn
   requirements: # #Misfits Change: lock to species
@@ -55,8 +56,9 @@
   whitelisted: false # #Cythisiax Edited - open the non-faction Protectron role without a whitelist.
   hideWithoutWhitelist: false # #Cythisiax Edited - keep the open Protectron role visible to all players.
   startingGear: SyntheticGear # #Misfits Fix - triggers EquipIdCard so vault access is applied to nav card
-  access: # #Misfits Add - vault access for vault-assigned robot
-  - VaultDweller
+  # #Cythisiax Removed - this is a wastelander robot now, the vault has its own robot slot
+  #access: # #Misfits Add - vault access for vault-assigned robot
+  #- VaultDweller
   spawnLoadout: false
   applyTraits: true # #Misfits Fix - robot accent perks: apply selected accents at spawn
   requirements: # #Misfits Change: lock to species
@@ -91,8 +93,9 @@
   hideWithoutWhitelist: true # #Misfits Change
   showBorder: true # #Misfits Change - moved from MrHandy; MrGutsy sorts first alphabetically so separator belongs here
   startingGear: SyntheticGear # #Misfits Fix - triggers EquipIdCard so vault access is applied to nav card
-  access: # #Misfits Add - vault access for vault-assigned robot
-  - VaultDweller
+  # #Cythisiax Removed - this is a wastelander robot now, the vault has its own robot slot
+  #access: # #Misfits Add - vault access for vault-assigned robot
+  #- VaultDweller
   spawnLoadout: false
   applyTraits: true # #Misfits Fix - robot accent perks: apply selected accents at spawn
   requirements: # #Misfits Change: lock to species
@@ -229,8 +232,9 @@
   whitelisted: true
   hideWithoutWhitelist: true
   startingGear: SyntheticGear # #Misfits Fix - triggers EquipIdCard so vault access is applied to nav card
-  access: # #Misfits Add - vault access for vault-assigned robot
-  - VaultDweller
+  # #Cythisiax Removed - this is a wastelander robot now, the vault has its own robot slot
+  #access: # #Misfits Add - vault access for vault-assigned robot
+  #- VaultDweller
   spawnLoadout: false
   applyTraits: true # #Misfits Fix - robot accent perks: apply selected accents at spawn
   requirements:
@@ -260,7 +264,7 @@
   icon: JobIconBorg
   supervisors: job-supervisors-tribal
   canBeAntag: false
-  setPreference: true
+  setPreference: false # #Cythisiax Edited - faction robots go through the robot picker slot now, this old job is kept only so saved data still loads
   overrideConsoleVisibility: true
   whitelisted: true
   hideWithoutWhitelist: true

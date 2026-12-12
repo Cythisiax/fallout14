@@ -57,6 +57,7 @@
   - BoSOffDuty                   # Off-duty       | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_off_duty.yml
   #- BoSWashingtonInitiate        # Initiate (old Washington)
   - BoSInitiate                  # Initiate       | _Misfits/Roles/Jobs/BrotherhoodOfSteel/bos_initiate.yml  #Misfits Change /Add/
+  - BoSRobot                     # #Cythisiax Added - Brotherhood of Steel Tool, the faction robot slot
 
 # #Misfits Add - Brotherhood Lancers (aviation): the chapter's aviation branch, styled after the
 # Rangers/MilitaryPolice pattern of a sub-branch with its own department block.
@@ -111,6 +112,7 @@
   - NCRCitizen           # NCR Citizen             | _Misfits/Roles/Jobs/NCR/ncr_citizen.yml # Misfits Add
   - NCRTrader            # NCR Trader              | _Misfits/Roles/Jobs/NCR/ncr_trader.yml # Misfits Add
   - NCRPrisoner           # NCR Prisoner            | _Misfits/Roles/Jobs/NCR/ncr_prisoner.yml
+  - NCRRobot             # #Cythisiax Added - New California Republic Robot, the faction robot slot
   # Special roles outside the visible ladder (hidden from character creation):
   #- NCRMPinvestigator    # NCR MP Investigator     | _Misfits/Roles/Jobs/NCR/ncr_mp_investigator.yml
   # Hidden — kept for compatibility, not visible in character creation:
@@ -160,6 +162,7 @@
   - OSIAgent          # OSI Agent (whitelist-only) | _Misfits/Roles/Jobs/OSI/osi_jobs.yml
   - OSIScientist      # OSI Scientist | _Misfits/Roles/Jobs/OSI/osi_jobs.yml
   - OSIAssistant      # OSI Assistant | _Misfits/Roles/Jobs/OSI/osi_jobs.yml
+  - OSIRobot          # #Cythisiax Added - the OSI faction robot slot
 
 - type: department
   id: Tribe
@@ -174,7 +177,8 @@
   - TribalShaman # #Misfits Change - renamed from TribalHealer
   - TribalFarmer
   - Tribal
-  - SyntheticProtectronTribal # Misfits Change
+  - TribeRobot # #Cythisiax Added - Willowers Robot, the faction robot slot that replaces the Protectron Spirit-Tender
+  #- SyntheticProtectronTribal # #Cythisiax Removed - faction robots all go through the robot picker now
 
 - type: department
   id: Vault
@@ -192,10 +196,12 @@
   - VaultCourier
   - VaultDweller
   # #Misfits Add - vault-assigned robots (showBorder on MrHandy creates the visual separator; hidden without Robots whitelist)
-  - SyntheticMrHandy
-  - SyntheticProtectron
-  - SyntheticMrGutsy
-  - SyntheticRobobrain
+  - VaultRobot # #Cythisiax Added - Vault Dwellers Robot, the faction robot slot
+  # #Cythisiax Removed - the open robot jobs are wastelander robots now, the vault gets the picker slot above
+  #- SyntheticMrHandy
+  #- SyntheticProtectron
+  #- SyntheticMrGutsy
+  #- SyntheticRobobrain
 
 - type: department
   id: Wastelander
@@ -228,6 +234,7 @@
   - TownMechanic
   - Townsperson
   - WastelandFarmer # Forge-Change
+  - TownsfolkRobot # #Cythisiax Added - Townspeople Robot, the faction robot slot
 
 #- type: department #Disabled until roles are implemented.
 #  id: Zetan

@@ -1,0 +1,15 @@
+# #Cythisiax Added - short lived harmless steam cloud for the Sentry Bot vent
+# Stock smoke with no reagents. The Occluder from Smoke blocks sight.
+# Keep this id stable, the smoke shader reads the colour from Sprite color.
+- type: entity
+  parent: Smoke
+  id: SentryBotSteam
+  name: steam
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Effects/chemsmoke.rsi
+    state: chemsmoke
+    color: "#e8eef2cc"
+  - type: TimedDespawn
+    lifetime: 3

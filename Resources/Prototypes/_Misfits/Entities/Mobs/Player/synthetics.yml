@@ -900,15 +900,10 @@
       350: Dead
     allowRevives: true
   - type: Damageable
-    damageContainer: Biological
+    damageContainer: Silicon # #Cythisiax Edited - was Biological, now ignores radiation, poison and cold like every other robot
     damageModifierSet: N14HeavyRobot
-  - type: Armor # #Misfits Add: innate heavy plating on top of HeavyRobot modifier set
-    modifiers:
-      coefficients:
-        Blunt: 0.65
-        Slash: 0.65
-        Piercing: 0.60
-        Heat: 0.60
+  # #Cythisiax Removed - the innate Armor block never did anything, armour only works on worn clothing.
+  # The real plating is the N14HeavyRobot set above plus the reflect and explosion resistance below.
   - type: ExplosionResistance # #Misfits Add: sentry bots shrug off most explosions
     damageCoefficient: 0.50
   - type: Reflect # #Misfits Add: 50% reflect on all projectile types — sentry bot heavy plating
@@ -950,6 +945,17 @@
     count: 30
   - type: SentryBotChassis # #Misfits Add: enables overheat cooldown + missile launch action
     overheatDuration: 5
+  # #Cythisiax Added - Sentry Bot extras, the laser variant inherits all of these
+  - type: SentryBotSpinUp # minigun starts slow and speeds up while held
+    minFireRate: 3
+    maxFireRate: 10
+    spinUpTime: 2
+    windDownTime: 1.5
+  - type: SentryBotBrace # lock the treads for tighter shots and more bounce
+  - type: SentryBotLastStand # badly hurt bot can set its fusion core off early
+  - type: SentryBotFuel # runs on a fusion core, warns when low, slow and unable to fire when empty
+  - type: PowerCellDraw # a full fusion core lasts about 49 minutes
+    drawRate: 1.7
   - type: NpcFactionMember
     factions:
     - Wastelander
@@ -971,11 +977,18 @@
         - EncryptionKeyWastelandGlobal
         # #Cythisiax Fixed - robots could not hear broadcast without the PBS key
         - EncryptionKeyPBS
-  - type: ItemSlots
+  - type: ItemSlots # #Cythisiax Edited - only takes fusion cores now, starts with a full one
     slots:
       cell_slot:
         name: power-cell-slot-component-slot-name-default
-        startingItem: PowerCellHyper
+        startingItem: N14FusionCore
+        whitelistFailPopup: sentrybot-fuel-wrong-item
+        whitelist:
+          requireAll: true
+          components:
+          - Battery
+          tags:
+          - N14FusionCore
   # #Misfits Fix: override base chassis Destructible so the player SentryBot behaves like
   # the NPC variants — the chassis stays in Dead state after the damage threshold fires,
   # then the TriggerOnMobstateChange explosion below destroys it 8 seconds later.
@@ -1009,10 +1022,7 @@
           collection: MetalBreak
       - !type:SpawnEntitiesBehavior
         spawn:
-          PowerCellHyper:
-            min: 1
-            max: 1
-          N14Scrap1:
+          N14Scrap1: # #Cythisiax Removed - the spare PowerCellHyper, the bot runs on a fusion core now
             min: 2
             max: 4
           N14ScrapElectronic1:
@@ -1037,11 +1047,11 @@
       params:
         volume: -2
   - type: ExplodeOnTrigger
-  - type: Explosive
+  - type: Explosive # #Cythisiax Edited - its fusion core going up, so a real blast of about 6 tiles instead of 2
     explosionType: N14DefaultStructural
-    maxIntensity: 4
-    intensitySlope: 4
-    totalIntensity: 24
+    maxIntensity: 25
+    intensitySlope: 3
+    totalIntensity: 800
     canCreateVacuum: false
 
 # ────────────────────────────────────────────────────────
@@ -1074,6 +1084,9 @@
     proto: BulletLaser
     capacity: 20
     count: 20
+  - type: SentryBotSpinUp # #Cythisiax Added - laser has no spin up, fixed at its own rate of 6
+    minFireRate: 6
+    maxFireRate: 6
 
 # ────────────────────────────────────────────────────────
 # Robobrain — Standard variant (base robobrain species default)

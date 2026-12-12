@@ -80,6 +80,8 @@
     solutionId: chamber
     fireCost: 5
     fireTilePrototype: MisfitsTileFire
+    # #Cythisiax Added - visual stream beads so the borg flamer spews fire too
+    projectileProto: FlamerSpew
     range: 6
   - type: SolutionRegeneration
     solution: chamber

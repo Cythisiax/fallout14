@@ -1,0 +1,5 @@
+# #Cythisiax Added - animated flame shader for explosion tile fire
+- type: shader
+  id: TileFire
+  kind: source
+  path: "/Textures/Shaders/tile_fire.swsl"

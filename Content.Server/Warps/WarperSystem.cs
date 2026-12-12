@@ -23,6 +23,7 @@ public sealed class WarperSystem : EntitySystem
 {
     [Dependency] private readonly PopupSystem _popupSystem = default!;
     [Dependency] private readonly SharedMapSystem _mapSystem = default!;
+    [Dependency] private readonly Content.Server._Misfits.Train.SideMapSystem _sideMaps = default!; // #Cythisiax Added - wake napping side maps before warping there
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly NPCSystem _npcSystem = default!;
     [Dependency] private readonly SharedPhysicsSystem _physics = default!;
@@ -112,6 +113,7 @@ public sealed class WarperSystem : EntitySystem
 
         // Check that the destination map is initialized and return unless in aghost mode.
         var destMap = destXform.MapID;
+        _sideMaps.Wake(destMap); // #Cythisiax Added - a side map naps while empty, wake it so the warp goes through
         if (!_mapSystem.MapExists(destMap) || !_mapSystem.IsInitialized(destMap) || _mapSystem.IsPaused(destMap))
         {
             // Normal ghosts cannot interact, so if we're here this is already an admin ghost.

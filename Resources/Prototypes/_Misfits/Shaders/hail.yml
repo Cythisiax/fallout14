@@ -1,0 +1,5 @@
+# #Cythisiax Added - hail shader with ice stones that bounce and skitter on the ground
+- type: shader
+  id: Hail
+  kind: source
+  path: "/Textures/Shaders/hail.swsl"

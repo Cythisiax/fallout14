@@ -180,6 +180,8 @@
   components:
   - type: SpawnPoint
     job_id: BoSInitiate
+    extra_jobs: # #Cythisiax Added - the Brotherhood robot spawns here too so the map did not need touching
+    - BoSRobot
   - type: Sprite
     sprite: Corvax/Markers/jobs.rsi
     layers:
@@ -747,6 +749,8 @@
   components:
   - type: SpawnPoint
     job_id: OSIAssistant
+    extra_jobs: # #Cythisiax Added - the OSI robot spawns here too so the map did not need touching
+    - OSIRobot
   - type: Sprite
     layers:
       - state: green
@@ -834,6 +838,9 @@
   components:
   - type: SpawnPoint
     job_id: EnclaveEnlisted
+    extra_jobs: # #Cythisiax Added - Enclave Robotics robots wake up where the enlisted do
+    - EnclaveRobot # #Cythisiax Edited - the Mr Gutsy and Eyebot are one picker job now
+    - EnclaveRoboticsSentryBot
   - type: Sprite
     layers:
       - state: green
@@ -1034,6 +1041,8 @@
   components:
   - type: SpawnPoint
     job_id: FollowerMrHandy
+    extra_jobs: # #Cythisiax Added - the Followers robot spawns on the old Follower Mr Handy spot
+    - FollowersRobot
 
 - type: entity
   parent: N14SpawnPointFollowers
@@ -1170,6 +1179,8 @@
   components:
   - type: SpawnPoint
     job_id: EightiesRoadRash
+    extra_jobs: # #Cythisiax Added - the Eighties robot spawns here too so the map did not need touching
+    - EightiesRobot
 
 - type: entity
   parent: MisfitsSpawnPointEightiesBase
@@ -1178,6 +1189,8 @@
   components:
   - type: SpawnPoint
     job_id: GreatKhan
+    extra_jobs: # #Cythisiax Added - the Great Khans robot spawns here too so the map did not need touching
+    - GreatKhansRobot
 
 # #Cythisiax Added
 - type: entity
@@ -1329,6 +1342,8 @@
   components:
   - type: SpawnPoint
     job_id: NCRCitizen
+    extra_jobs: # #Cythisiax Added - the NCR robot spawns here too so the map did not need touching
+    - NCRRobot
   - type: Sprite
     sprite: Corvax/Markers/jobs.rsi
     layers:

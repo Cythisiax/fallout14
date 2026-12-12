@@ -1,0 +1,30 @@
+# #Cythisiax Added - the military phonetic alphabet, used for Enclave robot callsigns like 129-TANGO-01
+- type: dataset
+  id: MisfitsPhoneticAlphabet
+  values:
+  - Alpha
+  - Bravo
+  - Charlie
+  - Delta
+  - Echo
+  - Foxtrot
+  - Golf
+  - Hotel
+  - India
+  - Juliett
+  - Kilo
+  - Lima
+  - Mike
+  - November
+  - Oscar
+  - Papa
+  - Quebec
+  - Romeo
+  - Sierra
+  - Tango
+  - Uniform
+  - Victor
+  - Whiskey
+  - Xray
+  - Yankee
+  - Zulu

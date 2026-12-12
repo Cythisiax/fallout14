@@ -78,8 +78,11 @@
   parent: BaseFire
   categories: [ HideSpawnMenu ]
   components:
+  # #Cythisiax Edited - dies about where the fire line ends so the drawn stream matches the flamer range
   - type: TimedDespawn
-    lifetime: 0.5
+    lifetime: 0.18
+  # #Cythisiax Added - drawn as part of one flowing flame stream
+  - type: FlameStreamParticle
   - type: Projectile
     impactEffect: null
     damage: {}

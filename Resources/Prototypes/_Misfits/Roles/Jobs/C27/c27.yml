@@ -20,8 +20,9 @@
   uiCategory: Whitelist
   roles:
   - C27       # #Misfits Change - was the only role; now joined by C27NCR / C27BoS below.
-  - C27NCR    # #Misfits Add - NCR variant role
-  - C27BoS    # #Misfits Add - Brotherhood variant role
+  # #Cythisiax Removed - NCR and Brotherhood C-27s are picked inside the NCR and Brotherhood robot slots now
+  #- C27NCR    # #Misfits Add - NCR variant role
+  #- C27BoS    # #Misfits Add - Brotherhood variant role
   - C27ZAX    # #Misfits Add - Z.A.X chassis variant role
 
 # --- Generic / Unassigned variant ----------------------------------------------------
@@ -65,7 +66,7 @@
   icon: JobIconBorg
   supervisors: job-supervisors-c27
   canBeAntag: false
-  setPreference: true
+  setPreference: false # #Cythisiax Edited - faction C-27s are picked inside the faction robot slots now, this old job is kept only so saved data and whitelists still load
   overrideConsoleVisibility: true
   whitelisted: true # admin job whitelist required (jobwhitelistadd <player> C27NCR)
   hideWithoutWhitelist: true
@@ -109,7 +110,7 @@
   icon: JobIconBorg
   supervisors: job-supervisors-c27
   canBeAntag: false
-  setPreference: true
+  setPreference: false # #Cythisiax Edited - faction C-27s are picked inside the faction robot slots now, this old job is kept only so saved data and whitelists still load
   overrideConsoleVisibility: true
   whitelisted: true # admin job whitelist required (jobwhitelistadd <player> C27BoS)
   hideWithoutWhitelist: true

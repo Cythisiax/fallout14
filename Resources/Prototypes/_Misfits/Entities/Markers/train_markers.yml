@@ -1,0 +1,154 @@
+# #Cythisiax Added - Wendover train route markers.
+#
+# Drop these on the track tile where the middle of the train car should stop.
+# The train drives through them in Order, low to high. A looping train then jumps back to the first one
+# and goes round again, otherwise it turns round and comes back.
+# If the next marker is on another map the train pops straight over there with everyone on board,
+# which is how the east tunnel leads to the Glowing Sea.
+# Copy a marker and change its order or dwell in the map editor to add more stops.
+#
+# Wendover plan, a one way loop heading east the whole time.
+# Spawner at the west bridge, station in the middle, tunnel at the east end.
+# Then the Glowing Sea entry on its west edge, its station in the middle and its exit on the east edge.
+# From the exit it jumps back onto the Wendover bridge, rolls to the station and parks until the round end
+# countdown. It leaves in time to reach the bridge as the round ends, then jumps to the end of round station.
+
+- type: entity
+  parent: MarkerBase
+  id: N14TrainWaypoint
+  name: train waypoint
+  suffix: train passes through
+  description: The train rolls past this spot without stopping.
+  components:
+  - type: Sprite
+    state: blue
+  - type: TrainWaypoint
+    route: Wendover
+    order: 10
+
+- type: entity
+  parent: N14TrainWaypoint
+  id: N14TrainStation
+  name: train station stop
+  suffix: train stops here
+  description: The train parks here for a while so people can get on and off.
+  components:
+  - type: Sprite
+    state: green
+  - type: TrainWaypoint
+    route: Wendover
+    order: 20
+    dwell: 300
+    holdOnReturn: true
+    arriveSound:
+      path: /Audio/Items/airhorn.ogg
+      params:
+        volume: -4
+
+- type: entity
+  parent: N14TrainWaypoint
+  id: N14TrainTunnel
+  name: train tunnel point
+  suffix: train waits in the dark
+  description: The train pauses here out of sight before it jumps to the next map.
+  components:
+  - type: Sprite
+    state: red
+  - type: TrainWaypoint
+    route: Wendover
+    order: 30
+    dwell: 10
+
+# The Glowing Sea markers. All three sit on the same east to west track row.
+# The train comes out at the entry on the west edge, rolls east to the station and waits there,
+# then rolls on east to the exit and jumps home to the Wendover bridge.
+- type: entity
+  parent: N14TrainWaypoint
+  id: N14TrainSeaEntry
+  name: train glowing sea entry
+  suffix: train comes out here
+  description: The train shows up here after going through the Wendover tunnel, then rolls on east.
+  components:
+  - type: Sprite
+    state: blue
+  - type: TrainWaypoint
+    route: Wendover
+    order: 40
+    dwell: 0
+    region: train-region-glowing-sea
+
+# Kept under its old id so the marker already placed on the Glowing Sea keeps working.
+- type: entity
+  parent: N14TrainWaypoint
+  id: N14TrainArrival
+  name: train glowing sea station
+  suffix: train stops here
+  description: The train parks here a long while on the Glowing Sea before it carries on east and heads home.
+  components:
+  - type: Sprite
+    state: green
+  - type: TrainWaypoint
+    route: Wendover
+    order: 45
+    dwell: 1800
+    arriveSound:
+      path: /Audio/Items/airhorn.ogg
+      params:
+        volume: -4
+
+- type: entity
+  parent: N14TrainWaypoint
+  id: N14TrainSeaExit
+  name: train glowing sea exit
+  suffix: train leaves here
+  description: The train jumps from here back onto the Wendover bridge.
+  components:
+  - type: Sprite
+    state: red
+  - type: TrainWaypoint
+    route: Wendover
+    order: 50
+    dwell: 0
+
+# The first marker of the route. The train car gets loaded here a little after the round starts.
+- type: entity
+  parent: N14TrainWaypoint
+  id: N14TrainSpawner
+  name: train spawner
+  suffix: train starts here
+  description: The train car is loaded here at round start, and comes back here from the Glowing Sea.
+  components:
+  - type: Sprite
+    state: red
+  - type: TrainWaypoint
+    route: Wendover
+    order: 0
+    dwell: 30
+    region: train-region-wendover
+    roundEndLaunch: true
+  - type: TrainSpawner
+    gridPath: /Maps/Misfits/Train/wendover_train.yml
+    speed: 10 # twice a normal brahdo
+    acceleration: 1
+    brakeDistance: 50
+    startDelay: 30
+    loop: true
+    departSound:
+      path: /Audio/Items/airhorn.ogg
+      params:
+        volume: -2
+
+# The end of round station, the free for all zone. When the round end screen shows,
+# the train jumps here with everyone on board and stays parked for good.
+- type: entity
+  parent: MarkerBase
+  id: N14TrainRoundEndStation
+  name: train end of round station
+  suffix: train docks here after the round
+  description: The last stop. Where the train ends up once the round is over.
+  components:
+  - type: Sprite
+    state: pink
+  - type: TrainRoundEndDestination
+    route: Wendover
+    region: train-region-end-of-round

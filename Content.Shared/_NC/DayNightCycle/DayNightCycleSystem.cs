@@ -22,23 +22,30 @@ namespace Content.Shared._NC14.DayNightCycle
                 // 4h dawn-to-dawn cycle (0 = dawn/round start, 1 = dawn/round end, darker nights).
                 component.TimeEntries = new List<TimeEntry>
                 {
-                    new() { Time = 0.00f, ColorHex = "#A87A4E" },  // Dawn (round start)
-                    new() { Time = 0.06f, ColorHex = "#CDA06C" },  // Sunrise
-                    new() { Time = 0.15f, ColorHex = "#E2BE89" },  // Early morning
-                    new() { Time = 0.25f, ColorHex = "#EED3A0" },  // Morning
-                    new() { Time = 0.375f, ColorHex = "#F7DDB0" }, // Late morning
-                    new() { Time = 0.50f, ColorHex = "#FAE3B8" },  // Noon (peak)
-                    new() { Time = 0.56f, ColorHex = "#EFD09A" },  // Early afternoon
-                    new() { Time = 0.63f, ColorHex = "#D6AC74" },  // Late afternoon
-                    new() { Time = 0.66f, ColorHex = "#9E6C45" },  // Sunset
-                    new() { Time = 0.71f, ColorHex = "#5C4650" },  // Twilight
-                    new() { Time = 0.75f, ColorHex = "#372C40" },  // Night falls
-                    new() { Time = 0.82f, ColorHex = "#241C30" },  // Night
-                    new() { Time = 0.89f, ColorHex = "#151021" }, // Deep night
-                    new() { Time = 0.94f, ColorHex = "#2B2234" },  // Pre-dawn first light
-                    new() { Time = 0.965f, ColorHex = "#523A3A" },  // Dawn glow
-                    new() { Time = 0.985f, ColorHex = "#7E5C3C" }, // Dawn
-                    new() { Time = 1.00f, ColorHex = "#A87A4E" }   // Full dawn (round end)
+                    // #Cythisiax Edited - fallback now matches the component curve (neutral day, gentle gold, blue hour, cool blue night)
+                    new() { Time = 0.00f, ColorHex = "#9A8A7A" },  // Dawn (round start)
+                    new() { Time = 0.03f, ColorHex = "#D2BC96" },  // Golden hour start
+                    new() { Time = 0.06f, ColorHex = "#D6C09C" },  // Sunrise
+                    new() { Time = 0.10f, ColorHex = "#DDCDB0" },  // Golden hour fade
+                    new() { Time = 0.15f, ColorHex = "#E0DAD0" },  // Early morning
+                    new() { Time = 0.25f, ColorHex = "#EDEAE4" },  // Morning
+                    new() { Time = 0.375f, ColorHex = "#F3F2EE" }, // Late morning
+                    new() { Time = 0.50f, ColorHex = "#F6F6F3" },  // Noon (peak)
+                    new() { Time = 0.56f, ColorHex = "#F1F0EC" },  // Early afternoon
+                    new() { Time = 0.60f, ColorHex = "#E9DEC8" },  // Golden hour start
+                    new() { Time = 0.63f, ColorHex = "#E2CFA8" },  // Late afternoon
+                    new() { Time = 0.66f, ColorHex = "#B09A78" },  // Sunset
+                    new() { Time = 0.68f, ColorHex = "#6E6A7C" },  // Sun just gone
+                    new() { Time = 0.70f, ColorHex = "#435274" },  // Blue hour
+                    new() { Time = 0.73f, ColorHex = "#303C5E" },  // Blue hour fade
+                    new() { Time = 0.75f, ColorHex = "#26304A" },  // Night falls
+                    new() { Time = 0.82f, ColorHex = "#192236" },  // Night
+                    new() { Time = 0.89f, ColorHex = "#0E1423" }, // Deep night
+                    new() { Time = 0.93f, ColorHex = "#1F2A48" },  // Pre-dawn blue hour start
+                    new() { Time = 0.95f, ColorHex = "#34456C" },  // Pre-dawn blue hour
+                    new() { Time = 0.97f, ColorHex = "#566686" },  // Pre-dawn blue fading
+                    new() { Time = 0.985f, ColorHex = "#7E7270" }, // Dawn
+                    new() { Time = 1.00f, ColorHex = "#9A8A7A" }   // Full dawn (round end)
                 };
             }
         }

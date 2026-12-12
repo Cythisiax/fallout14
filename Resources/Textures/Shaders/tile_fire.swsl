@@ -1,0 +1,191 @@
+light_mode unshaded;
+// #Cythisiax Added - animated pixel art flames for explosion tiles (and burning gas), one shader for every lit tile
+// each tile is drawn as one quad that hangs a little past the tile so the flame edges can lick out instead of ending in a square
+// UV is the tile corner in grid space, UV2 is the position inside the tile (0 to 1 is the tile itself, outside that is overhang)
+// the vertex colour carries per tile data. r is the neighbour mask over 255 (N is 1, E is 2, S is 4, W is 8, then corners NE 16, SE 32, SW 64, NW 128), g is the intensity, b is how much fire is left (1 while the blast is live, drops to 0 as it burns down after), a is a random seed
+
+uniform highp vec3 tint;    // soft tint from the explosion type, white means no change
+uniform highp float tintStrength;   // how hard the tint pushes, explosions use a light touch and coloured flamer fire goes all in
+
+const highp float ART = 32.0;
+
+// these three must match the overhang sizes in ExplosionOverlay.cs
+const highp float OVER_SIDE = 0.45;
+const highp float OVER_TOP = 0.8;
+const highp float OVER_BOTTOM = 0.45;
+
+highp float hash12(highp vec2 p) {
+    highp vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+highp float valueNoise(highp vec2 p) {
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    highp float a = hash12(i);
+    highp float b = hash12(i + vec2(1.0, 0.0));
+    highp float c = hash12(i + vec2(0.0, 1.0));
+    highp float d = hash12(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+highp float fbm(highp vec2 p) {
+    highp float v = 0.0;
+    highp float amp = 0.5;
+    for (int i = 0; i < 3; i++) {
+        v += valueNoise(p) * amp;
+        p = p * 2.03 + vec2(1.7, 9.2);
+        amp *= 0.5;
+    }
+    // squash the 0 to 0.875 range back out to roughly 0 to 1
+    return v * 1.14;
+}
+
+void fragment() {
+    // grab the packed per tile data then stop the vertex colour from tinting the result
+    highp vec4 data = MODULATE;
+    MODULATE = vec4(1.0);
+
+    highp vec2 tile = floor(UV + 0.5);
+
+    // snap to the 32 px grid so the pixels match the sprites
+    highp vec2 p = tile + UV2;
+    highp vec2 ps = (floor(p * ART) + 0.5) / ART;
+    highp vec2 fs = ps - tile;
+
+    // neighbour mask, a set bit means a lit tile sits on that side
+    highp float m = floor(data.r * 255.0 + 0.5);
+    highp float nN = mod(m, 2.0);
+    highp float nE = mod(floor(m / 2.0), 2.0);
+    highp float nS = mod(floor(m / 4.0), 2.0);
+    highp float nW = mod(floor(m / 8.0), 2.0);
+    highp float cNE = mod(floor(m / 16.0), 2.0);
+    highp float cSE = mod(floor(m / 32.0), 2.0);
+    highp float cSW = mod(floor(m / 64.0), 2.0);
+    highp float cNW = mod(floor(m / 128.0), 2.0);
+
+    highp float inten = data.g;
+    highp float burn = clamp(data.b, 0.0, 1.0);
+    // cooler and redder as it dies down
+    highp float heat = 0.7 * burn;
+    highp float seed = data.a;
+
+    // the overhang is only for sides with nothing next to them, otherwise the neighbour already covers that spot
+    if (fs.y > 1.0 && nN > 0.5) { discard; }
+    if (fs.y < 0.0 && nS > 0.5) { discard; }
+    if (fs.x > 1.0 && nE > 0.5) { discard; }
+    if (fs.x < 0.0 && nW > 0.5) { discard; }
+
+    // distance inwards from the nearest open edge, negative means out past it
+    // the top is scaled down so flames reach further up, the bottom is scaled up so they barely drop
+    highp float dN = nN > 0.5 ? 9.0 : (1.0 - fs.y) * 0.6;
+    highp float dS = nS > 0.5 ? 9.0 : fs.y * 1.6;
+    highp float dE = nE > 0.5 ? 9.0 : (1.0 - fs.x);
+    highp float dW = nW > 0.5 ? 9.0 : fs.x;
+    highp float d = min(min(dN, dS), min(dE, dW));
+
+    // inside corners, flame on both sides but not on the diagonal, match how the two neighbours fade so there's no notch
+    if (nN > 0.5 && nE > 0.5 && cNE < 0.5) { d = min(d, max(1.0 - fs.x, (1.0 - fs.y) * 0.6)); }
+    if (nS > 0.5 && nE > 0.5 && cSE < 0.5) { d = min(d, max(1.0 - fs.x, fs.y * 1.6)); }
+    if (nS > 0.5 && nW > 0.5 && cSW < 0.5) { d = min(d, max(fs.x, fs.y * 1.6)); }
+    if (nN > 0.5 && nW > 0.5 && cNW < 0.5) { d = min(d, max(fs.x, (1.0 - fs.y) * 0.6)); }
+
+    // tall stretched noise scrolled upward with time, wobbled sideways so tongues sway
+    highp float warp = valueNoise(vec2(ps.x * 1.7, ps.y * 1.2 - TIME * 0.9)) - 0.5;
+    highp float v = fbm(vec2(ps.x * 2.6 + warp * 1.4, ps.y * 1.7 - TIME * 1.9));
+
+    // flicker comes from smooth grid noise that jumps a few times a second so tiles never flicker as blocks
+    highp float flick = valueNoise(ps * 0.9 + floor(TIME * 12.0) * vec2(3.7, 1.3)) - 0.5;
+
+    // shape of the fire, bigger when the blast is stronger
+    highp float s = d * 1.5 + (v - 0.5) * 1.4 + 0.25 + inten * 0.25;
+
+    // burning down, the fire breaks into patches that go out at different times then the last flickers die
+    // the patch noise is in grid space so it stays seamless across tiles
+    if (burn < 0.999) {
+        highp float gone = 1.0 - burn;
+        highp float patchy = valueNoise(ps * 1.3 + vec2(11.0, 5.0)) - 0.5;
+        s = min(s, 0.9 + (v - 0.5) * 0.8) + patchy * 1.3 * gone - gone * 1.45;
+    }
+
+    highp vec4 res = vec4(0.0);
+
+    if (s > 0.0) {
+        // hot in the middle, cooler toward open edges and tips
+        highp float edge = clamp(1.0 - d * 1.7, 0.0, 1.0);
+        highp float L = v * 0.55 + 0.5 - edge * 0.55 + heat * 0.28 + inten * 0.12 + flick * 0.3;
+
+        // quantised colour bands from white yellow down to deep red
+        highp vec3 col;
+        if (L > 0.95) {
+            col = vec3(1.0, 0.96, 0.7);
+        } else if (L > 0.78) {
+            col = vec3(1.0, 0.82, 0.25);
+        } else if (L > 0.58) {
+            col = vec3(1.0, 0.52, 0.08);
+        } else if (L > 0.4) {
+            col = vec3(0.9, 0.28, 0.05);
+        } else if (L > 0.25) {
+            col = vec3(0.6, 0.12, 0.04);
+        } else {
+            col = vec3(0.3, 0.07, 0.04);
+        }
+
+        // full strength keeps the brightness but swaps the hue so green and white fires read right
+        highp float lum = dot(col, vec3(0.3, 0.55, 0.15));
+        highp vec3 hued = mix(vec3(lum * 1.4), tint * (0.35 + lum * 1.3), 0.85);
+        col = mix(col * mix(vec3(1.0), tint, 0.35), hued, clamp(tintStrength - 0.35, 0.0, 1.0) / 0.65);
+
+        highp float a = 1.0;
+        // the very edge of a tongue goes dark and sooty
+        if (s < 0.15) {
+            col = vec3(0.12, 0.06, 0.05);
+            a = 0.85;
+        }
+        res = vec4(col * a, a);
+    } else {
+        // faint wobbly orange band just outside the flames to fake the heat shimmer
+        highp float vh = valueNoise(vec2(ps.x * 3.0 + sin(ps.y * 9.0 + TIME * 3.0) * 0.25, ps.y * 2.5 - TIME * 1.1));
+        highp float hs = d * 1.0 + (vh - 0.5) * 0.9 + 0.55;
+        highp float ha = 0.0;
+        if (hs > 0.25) {
+            ha = 0.12;
+        } else if (hs > 0.08) {
+            ha = 0.07;
+        } else if (hs > 0.0) {
+            ha = 0.035;
+        }
+        // the hot glow dies down with the fire
+        ha *= burn;
+        if (ha > 0.005) {
+            highp vec3 hc = vec3(1.0, 0.55, 0.2);
+            res = vec4(hc * ha, ha);
+        }
+    }
+
+    // a couple of single pixel embers floating up and out, only from tiles open at the top
+    if (nN < 0.5 && burn > 0.1) {
+        highp vec2 cur = floor(fs * ART);
+        for (int i = 0; i < 2; i++) {
+            highp float fi = float(i);
+            highp float h1 = hash12(tile + vec2(fi * 17.3, seed * 31.0));
+            highp float h2 = hash12(tile + vec2(fi * 5.1 + 3.0, seed * 11.0));
+            highp float life = fract(TIME * (0.45 + 0.4 * h2) + h1);
+            highp float ex = 0.1 + 0.8 * h2 + 0.12 * sin(TIME * 3.0 + h1 * 6.28) * life;
+            highp float ey = 0.6 + life * 1.1;
+            highp vec2 ep = floor(vec2(ex, ey) * ART);
+            if (life < 0.85 && abs(cur.x - ep.x) < 0.5 && abs(cur.y - ep.y) < 0.5) {
+                highp vec3 ec = mix(vec3(1.0, 0.8, 0.3), vec3(0.9, 0.25, 0.05), life);
+                res = vec4(ec, 1.0);
+            }
+        }
+    }
+
+    if (res.a <= 0.01) {
+        discard;
+    }
+
+    COLOR = vec4(res.rgb / res.a, res.a);
+}

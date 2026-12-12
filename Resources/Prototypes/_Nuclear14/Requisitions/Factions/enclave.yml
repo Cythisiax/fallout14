@@ -359,6 +359,10 @@
       - cost: 500
         stock: 3
         crate: N14CrateRequisitionsEnclaveHatch
+      # #Cythisiax Added - Enclave Sentry Bot flatpack, building one opens the Sentry Bot job slot
+      - cost: 6000
+        stock: 2
+        crate: N14CrateRequisitionsEnclaveSentryBot
       - cost: 600
         crate: N14CrateRequisitionsEnclaveIndustrialWelders
       - cost: 600
@@ -2422,3 +2426,19 @@
       amount: 1
     - id: VinylPlayerCircuitboard
       amount: 1
+
+# #Cythisiax Added - crate holding the Enclave Sentry Bot flatpack
+- type: entity
+  parent: N14CrateRequisitions
+  id: N14CrateRequisitionsEnclaveSentryBot
+  name: Sentry Bot Flatpack Crate
+  components:
+  - type: Icon
+    sprite: _Nuclear14/Structures/Storage/Crates/crateenclave.rsi
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Crates/crateenclave.rsi
+  - type: RequisitionsCrate
+    reward: 50
+  - type: StorageFill
+    contents:
+    - id: MisfitsFlatpackEnclaveSentryBot

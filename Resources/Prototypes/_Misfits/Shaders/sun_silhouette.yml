@@ -1,0 +1,5 @@
+# #Cythisiax Added - shader that draws sprites into the sun shadow silhouette buffer
+- type: shader
+  id: SunSilhouette
+  kind: source
+  path: /Textures/Shaders/sun_silhouette.swsl

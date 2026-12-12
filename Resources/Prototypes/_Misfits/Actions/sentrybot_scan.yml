@@ -1,0 +1,18 @@
+# #Cythisiax Added - threat scan action for the player Sentry Bot
+# Granted automatically by SentryBotThreatScanSystem when the SentryBotThreatScan component spawns.
+
+- type: entity
+  id: ActionSentryBotThreatScan
+  name: Threat Scan
+  description: Send out a scan pulse that marks hidden or sneaking creatures within 8 tiles for 6 seconds. You and nearby Enclave allies see the marks.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    useDelay: 60
+    raiseOnUser: true
+    itemIconStyle: BigAction
+    icon:
+      sprite: _Nuclear14/Objects/Misc/pipboy.rsi
+      state: pda
+      color: "#FF4444"
+    event: !type:SentryBotThreatScanEvent

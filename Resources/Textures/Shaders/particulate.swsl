@@ -1,0 +1,224 @@
+// #Cythisiax Added - falling ash and drifting glowing motes, one shader for both
+// ash is grey flakes that flip as they fall with a few faint embers, motes are tiny bright cores with a soft halo
+uniform sampler2D MASK_TEXTURE;
+
+uniform highp vec2 eyePos;
+uniform highp vec2 eyePixel;
+uniform highp float pixelsPerTile;
+
+uniform highp float intensity;
+uniform highp float fall;
+uniform highp float drift;
+uniform highp float cloudDrift;
+
+uniform highp float density;
+uniform highp float particleSize;
+uniform highp float swirl;
+uniform highp float haze;
+uniform highp float glow;
+uniform highp float flicker;
+uniform highp float motes;
+uniform highp float embers;
+uniform highp float billow;
+
+uniform highp vec3 particleColor;
+uniform highp vec3 glowColor;
+uniform highp vec3 hazeColor;
+uniform highp vec3 emberColor;
+
+uniform highp float clearRadius;
+uniform highp float clearBuffer;
+
+const highp float ART = 32.0;
+const highp float TAU = 6.2832;
+
+highp float hash12(highp vec2 p) {
+    highp vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+highp vec2 hash22(highp vec2 p) {
+    highp vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.xx + p3.yz) * p3.zy);
+}
+
+highp float valueNoise(highp vec2 p) {
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    highp float a = hash12(i);
+    highp float b = hash12(i + vec2(1.0, 0.0));
+    highp float c = hash12(i + vec2(0.0, 1.0));
+    highp float d = hash12(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+// one depth layer, every cell holds at most one particle and it never leaves its own cell so no neighbour checks are needed
+// returns premultiplied colour
+highp vec4 particleLayer(highp vec2 world, highp float depth, highp float cellTiles, highp float speed,
+                         highp float chance, highp float seed, highp float opacity) {
+    // nearer layers cover less pattern so they look bigger and move faster on screen
+    highp vec2 p = eyePos + (world - eyePos) * depth;
+    highp vec2 u = floor((p + vec2(-drift, fall) * speed) * ART) / ART;
+
+    highp vec2 cellPos = u / cellTiles + seed;
+
+    // every row is shifted a random amount so the cells don't line up in columns
+    highp float row = floor(cellPos.y);
+    cellPos.x += hash12(vec2(row, seed)) * 37.0;
+
+    highp vec2 cell = floor(cellPos);
+    if (hash12(cell * 1.3 + seed) > chance) {
+        return vec4(0.0);
+    }
+
+    highp vec4 r = vec4(hash22(cell + seed * 2.7), hash22(cell * 0.7 + seed * 5.1 + 11.0));
+    highp float e = hash12(cell + vec2(seed * 7.0, 3.0));
+
+    highp float cellPx = cellTiles * ART;
+    highp vec2 local = fract(cellPos) * cellPx;
+    highp float ph = r.z * TAU;
+
+    // centre stays near the middle of the cell, swirl loops it around slowly and never past the cell edge
+    highp vec2 c = (vec2(0.5) + (r.xy - 0.5) * 0.3) * cellPx;
+    highp float dir = step(0.5, e) * 2.0 - 1.0;
+    highp float ang = TIME * (0.25 + 0.5 * r.w) * dir + ph;
+    highp float amp = clamp(swirl, 0.0, 1.0) * 0.14 * cellPx;
+    c += amp * vec2(cos(ang), sin(ang));
+    c.x += amp * 0.5 * sin(ang * 0.5 + ph);
+
+    highp vec2 d = local - c;
+    highp float dist = length(d);
+
+    highp vec3 bodyCol = vec3(0.0);
+    highp float bodyA = 0.0;
+    highp vec3 haloCol = glowColor;
+    highp float haloA = 0.0;
+
+    highp float limit = 0.14 * cellPx;
+
+    if (motes > 0.5) {
+        highp float rad = 0.06 * particleSize * cellPx * (0.6 + 0.8 * r.w);
+        highp float haloR = max(min(rad * 3.0, limit), 1.5);
+        highp float coreR = max(haloR * 0.33, 0.9);
+
+        // each mote twinkles on its own beat
+        highp float beat = 0.5 + 0.5 * sin(TIME * (1.3 + 3.2 * r.w) + ph * 3.0);
+        highp float beat2 = 0.5 + 0.5 * sin(TIME * (0.7 + 1.9 * r.x) + ph);
+        highp float tw = 1.0 - clamp(flicker, 0.0, 1.0) * (0.8 * beat * beat * (0.4 + 0.6 * beat2));
+
+        bodyA = (1.0 - smoothstep(coreR * 0.35, coreR, dist)) * tw;
+        bodyCol = particleColor;
+
+        highp float hs = 1.0 - smoothstep(0.0, haloR, dist);
+        haloA = hs * hs * 0.6 * glow * tw;
+    } else {
+        highp float rad = 0.1 * particleSize * cellPx * (0.6 + 0.8 * r.w);
+        rad = clamp(rad, 1.0, limit);
+
+        if (e > 0.93 && glow > 0.01) {
+            // a faint ember that dims and brightens
+            highp float pulse = 1.0 - clamp(flicker, 0.0, 1.0) * 0.6 * (0.5 + 0.5 * sin(TIME * (1.5 + 3.0 * r.w) + ph));
+            highp float emberR = max(rad * 0.45, 0.8);
+            bodyA = (1.0 - smoothstep(emberR * 0.4, emberR + 0.6, dist)) * pulse;
+            bodyCol = glowColor * (0.8 + 0.4 * pulse);
+
+            highp float hs = 1.0 - smoothstep(0.0, min(rad * 2.4, limit), dist);
+            haloA = hs * hs * 0.45 * glow * pulse;
+        } else {
+            // ash flake, tumbles as it falls and flips by squashing its width
+            highp float spin = (e - 0.5) * 2.0;
+            highp float turn = ph + TIME * spin * 0.8;
+            highp float ca = cos(turn);
+            highp float sa = sin(turn);
+            highp vec2 q = vec2(ca * d.x + sa * d.y, -sa * d.x + ca * d.y);
+
+            highp float flip = abs(cos(TIME * (0.5 + 1.2 * r.w) + r.x * TAU));
+            highp vec2 axes = vec2(rad * mix(0.25, 0.8, flip), rad);
+
+            // two overlapping blobs so it's lumpy and not a clean oval
+            highp float blobA = 1.0 - smoothstep(0.5, 1.0, length(q / axes));
+            highp vec2 q2 = (q - vec2(0.4 * axes.x, 0.35 * axes.y)) / (axes * 0.65);
+            highp float blobB = 1.0 - smoothstep(0.5, 1.0, length(q2));
+            highp float shape = max(blobA, blobB * 0.85);
+
+            // a few brightness steps so it keeps the pixel art feel
+            bodyA = floor(shape * 4.0 + 0.5) / 4.0;
+            bodyCol = particleColor * (0.6 + 0.6 * fract(e * 17.0));
+
+            // some flakes are hot embers, they flicker and cool down to grey over their life
+            if (embers > 0.0 && hash12(cell * 2.1 + vec2(seed * 3.3, 17.0)) < embers) {
+                highp float age = fract(TIME * (0.05 + 0.07 * r.w) + r.z);
+                highp float heat = (1.0 - age) * (1.0 - age);
+                highp float fl = 1.0 - clamp(flicker, 0.0, 1.0) * 0.5 * (0.5 + 0.5 * sin(TIME * (4.0 + 6.0 * r.x) + ph * 3.0));
+                heat *= fl;
+                bodyCol = mix(bodyCol, emberColor * (0.8 + 0.5 * heat), clamp(heat * 1.6, 0.0, 1.0));
+                highp float hs = 1.0 - smoothstep(0.0, min(rad * 2.2, limit), dist);
+                haloCol = emberColor;
+                haloA = hs * hs * 0.5 * heat;
+            }
+        }
+    }
+
+    highp float a = bodyA + haloA * (1.0 - bodyA);
+    highp vec3 rgb = bodyCol * bodyA + haloCol * haloA * (1.0 - bodyA);
+    return vec4(rgb, a) * opacity;
+}
+
+void fragment() {
+    highp vec2 world = eyePos + (FRAGCOORD.xy - eyePixel) / pixelsPerTile;
+
+    // rolling clouds that thicken the haze
+    highp float n = valueNoise(world * 0.1 + vec2(-cloudDrift, fall * 0.03));
+    n = n * 0.65 + valueNoise(world * 0.27 + vec2(-cloudDrift * 1.7, fall * 0.05)) * 0.35;
+    highp float cloud = smoothstep(0.25, 0.8, n);
+
+    highp vec4 far = particleLayer(world, 1.3, 0.55, 0.6, density * 0.6, 13.0, 0.55);
+    highp vec4 mid = particleLayer(world, 1.0, 0.85, 1.0, density * 0.6, 41.0, 0.8);
+    highp vec4 near = particleLayer(world, 0.78, 1.5, 1.5, density * 0.25, 79.0, 1.0);
+
+    // far first then closer layers on top
+    highp vec4 acc = far;
+    acc = mid + acc * (1.0 - mid.a);
+    acc = near + acc * (1.0 - near.a);
+
+    highp float spread;
+    if (clearRadius > 0.0) {
+        highp float dist = length(world - eyePos);
+        spread = smoothstep(clearRadius, clearRadius + max(clearBuffer, 0.5) * 3.0, dist);
+    } else {
+        highp vec2 sc = FRAGCOORD.xy * SCREEN_PIXEL_SIZE - 0.5;
+        spread = clamp(length(sc) * 1.4, 0.0, 1.0);
+    }
+
+    highp float pulse = mix(1.0, 0.7 + 0.3 * sin(TIME * 0.9 + n * 5.0), motes * clamp(flicker, 0.0, 1.0));
+    highp float hazeA = haze * (0.25 + 0.75 * spread) * (0.3 + 0.9 * cloud) * pulse;
+    hazeA = clamp(hazeA, 0.0, 0.85);
+
+    highp vec4 hz = vec4(hazeColor * hazeA, hazeA);
+
+    // big slow soot clouds that roll through, thick and thin patches in a few crisp steps
+    if (billow > 0.0) {
+        highp vec2 bp = world * 0.045 + vec2(-cloudDrift * 0.8, fall * 0.02);
+        highp float b = valueNoise(bp) * 0.55 + valueNoise(bp * 2.1 + 5.3) * 0.3 + valueNoise(bp * 4.3 + vec2(-cloudDrift * 0.5, 9.1)) * 0.15;
+        b += 0.12 * sin(TIME * 0.2 + valueNoise(bp * 0.5) * 6.0);
+        highp float soot = smoothstep(0.38, 0.8, b) * clamp(billow, 0.0, 1.0) * (0.35 + 0.65 * spread);
+        soot = floor(soot * 6.0 + 0.5) / 6.0;
+        highp float sootA = clamp(soot * 0.8, 0.0, 0.85);
+        hz = vec4(hazeColor * 0.2 * sootA, sootA) + hz * (1.0 - sootA);
+    }
+
+    highp vec4 res = acc + hz * (1.0 - acc.a);
+
+    highp vec2 maskUv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp float maskAlpha = texture2D(MASK_TEXTURE, maskUv).a;
+    highp float outA = res.a * (1.0 - maskAlpha) * intensity;
+
+    if (outA <= 0.002) {
+        discard;
+    }
+
+    COLOR = vec4(res.rgb / max(res.a, 0.001), outA);
+}

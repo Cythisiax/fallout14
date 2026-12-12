@@ -77,6 +77,10 @@
       - { id: ClothingBeltMilitary, category: Belt, tier: 1 }
       - { id: ClothingBeltNCRPouches, category: Belt, tier: 1 }
       - { id: ClothingBeltRevolver, category: Belt, tier: 1 }
+    # #Cythisiax Added - tan paint open to every NCR rank instead of only the Requisition Officer, suggestion 114
+    - name: Tier 1 - Paint
+      entries:
+      - { id: SprayPaintDesertTan, category: Utility, tier: 1 }
     - name: Tier 1 - Standard Trooper allocation
       jobs: [ NCRCadet ]
       entries:
@@ -263,7 +267,6 @@
       jobs: [ NCRRO ]
       entries:
       - { id: N14ClothingNeckROmantleNCR, category: Neck, tier: 3 }
-      - { id: SprayPaintDesertTan, category: Utility, tier: 3 }
     replenishment:
     - currency: Bottlecaps
     - currency: NCRDollars

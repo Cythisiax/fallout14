@@ -199,6 +199,13 @@ job-description-bos-eyebot = Serve the Brotherhood of Steel as a loyal robotic c
 job-name-enclave-eyebot = Enclave Eyebot
 job-description-enclave-eyebot = Serve the Enclave as a loyal robotic reconnaissance companion.
 
+# #Cythisiax Added - Enclave Robotics jobs
+# #Cythisiax Edited - the Mr Gutsy and Eyebot are one picker job now
+job-name-enclave-robot = Enclave Robot
+job-description-enclave-robot = A robot in Enclave service. Pick a Mr. Gutsy to guard the base and burn down the enemies of America, or an Eyebot to scout ahead and back up the troops with your laser.
+job-name-enclave-robotics-sentrybot = Enclave Sentry Bot
+job-description-enclave-robotics-sentrybot = A heavy Enclave Sentry Bot. Hold the line for the Enclave with your minigun and rockets.
+
 # #Misfits Add — Squire loadout kit locale for new Misfits_SqrBasic_Set.
 # #Misfits Tweak: Removed rank prefix so the kit name is role-neutral.
 undecided-loadout-category-misfits-sqr-basic-name = Basic Kit

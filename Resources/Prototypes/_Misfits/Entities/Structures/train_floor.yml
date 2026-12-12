@@ -1,0 +1,61 @@
+# #Cythisiax Added - Train car pieces.
+# The floor cover is laid over every tile of the train car. The ground under the train would show through
+# its floor otherwise, since all tiles draw before any entity. It also keeps weather off the riders.
+
+- type: entity
+  id: N14TrainFloorCover
+  name: train floor
+  description: Worn steel decking.
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Misfits/Structures/train_floor.rsi
+    state: floor
+    drawdepth: FloorObjects
+    noRot: true
+  - type: BlockWeather
+  - type: TrainFloorCover
+
+# The train shell can't be broken. Someone smashing a window at full speed would get left behind on the
+# tracks, and a hole in the side would let people climb on while it is moving.
+
+- type: entity
+  parent: N14WallMetalRustSlantedSlanted
+  id: N14TrainWall
+  suffix: train, unbreakable
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Destructible
+    thresholds: []
+
+- type: entity
+  parent: N14WindowSlanted
+  id: N14TrainWindow
+  suffix: train, unbreakable
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Destructible
+    thresholds: []
+
+- type: entity
+  parent: N14DoorMetalReinforced
+  id: N14TrainDoor
+  suffix: train, unbreakable
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Destructible
+    thresholds: []
+
+- type: entity
+  parent: N14DoorRoomRepaired
+  id: N14TrainDoorInner
+  name: compartment door
+  suffix: train, unbreakable
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Destructible
+    thresholds: []

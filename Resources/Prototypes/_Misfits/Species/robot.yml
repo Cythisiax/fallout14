@@ -225,7 +225,7 @@
 - type: species
   id: RobotProtectronTribal
   name: species-name-robot-protectron-tribal
-  roundStart: true
+  roundStart: false # #Cythisiax Edited - faction robots lose their personal look, this body is only picked inside the Willowers robot slot now
   order: 21 # hidden from main selector, used by Robot Model picker
   whitelistRequired: true
   restrictedCustomization: true

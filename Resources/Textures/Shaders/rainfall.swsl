@@ -19,6 +19,10 @@ uniform highp float flash;
 uniform highp vec3 rainColor;
 uniform highp vec3 hazeColor;
 
+// #Cythisiax Added - radioactive look, glow makes the drops shimmer green and flashColor tints the lightning
+uniform highp float glow;
+uniform highp vec3 flashColor;
+
 uniform highp float clearRadius;
 uniform highp float clearBuffer;
 
@@ -101,7 +105,9 @@ highp float splashes(highp vec2 world) {
     highp float radius = 0.5 + age * 3.0;
     highp float ring = 1.0 - step(0.75, abs(length(d) - radius));
     highp float dot0 = (1.0 - step(0.8, length(d))) * (1.0 - step(0.25, age));
-    return max(ring, dot0) * (1.0 - age) * 0.7;
+    // #Cythisiax Added - hot rain splashes fade out slower so they linger a bit
+    highp float fade = mix(1.0 - age, sqrt(1.0 - age), glow * 0.6);
+    return max(ring, dot0) * fade * 0.7;
 }
 
 void fragment() {
@@ -117,7 +123,14 @@ void fragment() {
     highp float near = streakLayer(world, 1.3, 0.8, 2.6, 1.35, 9.0 + streakLength * 10.0, gustDensity * 0.35, 79.0);
     highp float ground = splashes(world);
 
+    // #Cythisiax Added - drops drift between dim and bright green and the odd near drop glints
+    highp float pulse = 0.5 + 0.5 * sin(TIME * 1.1 + world.x * 0.12 + world.y * 0.09);
+    highp float glowAmt = glow * (0.3 + 0.4 * pulse);
+    highp float glint = step(0.94, hash12(floor(world * 2.0) + floor(TIME * 3.0)));
+    near = near * (1.0 + glow * 1.2 * glint);
+
     highp float drops = max(max(far * 0.35, mid * 0.55), max(near * 0.7, ground));
+    drops = min(drops * (1.0 + glowAmt * 0.5), 1.0); // #Cythisiax Added - brighter when glowing
 
     highp float spread;
     if (clearRadius > 0.0) {
@@ -128,14 +141,18 @@ void fragment() {
         spread = clamp(length(sc) * 1.4, 0.0, 1.0);
     }
     highp float hazeA = haze * (0.3 + 0.7 * spread) * (0.5 + sheets);
+    hazeA = hazeA * (1.0 + glow * 0.3 * sin(TIME * 0.5 + world.x * 0.05)); // #Cythisiax Added - haze breathes slowly when glowing
     hazeA = clamp(hazeA, 0.0, 0.8);
 
     highp float outA = drops + hazeA * (1.0 - drops);
-    highp vec3 rgb = (rainColor * drops + hazeColor * hazeA * (1.0 - drops)) / max(outA, 0.001);
+    // #Cythisiax Edited - glow pushes the drop and haze colours brighter, no change when glow is 0
+    highp vec3 litRain = rainColor * (1.0 + glowAmt * 0.8);
+    highp vec3 litHaze = hazeColor * (1.0 + glow * 0.25 * pulse);
+    highp vec3 rgb = (litRain * drops + litHaze * hazeA * (1.0 - drops)) / max(outA, 0.001);
 
     // lightning washes the open sky white for a moment
     highp float flashA = clamp(flash, 0.0, 1.0) * 0.55;
-    rgb = mix(rgb, vec3(0.92, 0.95, 1.0), flashA);
+    rgb = mix(rgb, flashColor, flashA); // #Cythisiax Edited - flash colour comes from the weather so storms can be green
     outA = outA + flashA * (1.0 - outA);
 
     highp vec2 maskUv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;

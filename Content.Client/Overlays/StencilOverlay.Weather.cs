@@ -92,6 +92,27 @@ public sealed partial class StencilOverlay
             return;
         }
 
+        // #Cythisiax Added - ash and radioactive mote weathers draw with the particulate shader
+        if (weatherProto.Particulate is { } particulate)
+        {
+            _particulate.Draw(args, weatherProto, particulate, alpha, _blep!.Texture, invMatrix);
+            return;
+        }
+
+        // #Cythisiax Added - sandstorms draw with the sandstorm shader
+        if (weatherProto.Sandstorm is { } sandstorm)
+        {
+            _sandstorm.Draw(args, weatherProto, sandstorm, alpha, _blep!.Texture, invMatrix);
+            return;
+        }
+
+        // #Cythisiax Added - hail draws with the hail shader
+        if (weatherProto.Hail is { } hail)
+        {
+            _hail.Draw(args, weatherProto, hail, alpha, _blep!.Texture, invMatrix);
+            return;
+        }
+
         var curTime = _timing.RealTime;
         var sprite = _sprite.GetFrame(weatherProto.Sprite, curTime);
 

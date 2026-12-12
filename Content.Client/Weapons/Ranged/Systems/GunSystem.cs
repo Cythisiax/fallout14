@@ -4,6 +4,9 @@ using Content.Shared._Misfits.Weapons.Ranged.Prediction;
 using Content.Client.Animations;
 using Content.Client.Gameplay;
 using Content.Client.Items;
+using Content.Client._Misfits.Weapons.Ranged; // #Cythisiax Added - new shader flash
+using Content.Shared._Misfits.Weapons.Ranged; // #Cythisiax Added - barrel tip table and flash look
+using Content.Shared.Item; // #Cythisiax Added - in hand sprite path
 using Content.Client.Weapons.Ranged.Components;
 using Content.Shared.Camera;
 using Content.Shared.CombatMode;
@@ -58,6 +61,9 @@ public sealed partial class GunSystem : SharedGunSystem
     [Dependency] private PhysicsSystem _physics = default!;
     [Dependency] private MisfitsLagCompensationSystem _lagComp = default!; // #Misfits Add — lag compensation tick stamp
     [Dependency] private ILogManager _logMan = default!;
+    [Dependency] private MuzzleTipSystem _muzzleTip = default!; // #Cythisiax Added - barrel tip lookup shared with the server
+    [Dependency] private MuzzleFlashOverlaySystem _muzzleOverlay = default!; // #Cythisiax Added - new shader flash
+    [Dependency] private GunSwaySystem _gunSway = default!; // #Cythisiax Added - held gun kicks back when it fires
     private readonly HashSet<EntityUid> _lagCompCandidates = [];
     private float _lagCompAabbEnlargement;
     private float _lagCompHitscanSearchPadding;
@@ -413,35 +419,76 @@ public sealed partial class GunSystem : SharedGunSystem
         }
 
         var gunXform = Transform(gunUid);
-        var gridUid = gunXform.GridUid;
-        EntityCoordinates coordinates;
 
-        if (TryComp(gridUid, out MapGridComponent? mapGrid))
+        if (gunXform.MapUid == null)
+            return;
+
+        // #Cythisiax Added - the gun sprite in their hands jumps back and climbs
+        _gunSway.Kick(gunUid);
+
+        // #Cythisiax Edited - flash now comes out the end of the barrel instead of your belly
+        var gunWorldPos = _xform.GetWorldPosition(gunXform);
+        var userWorldPos = tracked != null && Exists(tracked.Value)
+            ? _xform.GetWorldPosition(tracked.Value)
+            : gunWorldPos;
+
+        Vector2 flashPos;
+        Angle flashAngle;
+        float flashScale;
+
+        if (_muzzleTip.TryGetTip(gunUid, message.Angle, _eyeManager.CurrentEye.Rotation, out _, out var tipOffset, out flashAngle, out flashScale))
         {
-            coordinates = new EntityCoordinates(gridUid.Value, _maps.LocalToGrid(gridUid.Value, mapGrid, gunXform.Coordinates));
-        }
-        else if (gunXform.MapUid != null)
-        {
-            coordinates = new EntityCoordinates(gunXform.MapUid.Value, _xform.GetWorldPosition(gunXform));
+            flashPos = userWorldPos + tipOffset;
         }
         else
         {
+            // no barrel data for this gun so guess from the item size
+            var reach = 0.35f;
+
+            if (TryComp(gunUid, out ItemComponent? sizeItem))
+            {
+                reach += sizeItem.Size.Id switch
+                {
+                    "Tiny" => 0f,
+                    "Small" => 0.03f,
+                    "Normal" => 0.08f,
+                    "Large" => 0.12f,
+                    _ => 0.15f,
+                };
+            }
+
+            flashAngle = message.Angle;
+            flashScale = 1f;
+            flashPos = gunWorldPos + message.Angle.ToVec() * reach;
+        }
+
+        var flashCoords = new MapCoordinates(flashPos, gunXform.MapID);
+
+        // new shader flash, it does the drawing itself so no sprite entity needed
+        if (ProtoManager.TryIndex<EntityPrototype>(message.Prototype, out var flashProto) &&
+            flashProto.TryGetComponent<MuzzleFlashLookComponent>(out var flashLook, _factory))
+        {
+            _muzzleOverlay.Spawn(flashCoords, flashAngle, flashLook, flashScale);
+            SetMuzzleLight(gunUid);
             return;
         }
 
-        var ent = Spawn(message.Prototype, coordinates);
-        _xform.SetWorldRotationNoLerp(ent, message.Angle);
+        // old sprite flash, the art has its hot spot about a quarter tile behind the middle so push it forward
+        var spritePos = flashPos + flashAngle.ToVec() * 0.25f;
+        var ent = Spawn(message.Prototype, new MapCoordinates(spritePos, gunXform.MapID));
+        _xform.SetWorldRotationNoLerp(ent, flashAngle);
 
         if (tracked != null)
         {
             var track = EnsureComp<TrackUserComponent>(ent);
             track.User = tracked;
-            track.Offset = Vector2.UnitX / 2f;
+            track.WorldOffset = spritePos - userWorldPos;
         }
 
+        // #Cythisiax Fixed - lifetime was read from the gun, now read from the flash itself
         var lifetime = 0.4f;
 
-        if (TryComp<TimedDespawnComponent>(gunUid, out var despawn))
+        if (TryComp<TimedDespawnComponent>(ent, out var despawn))
         {
             lifetime = despawn.Lifetime;
         }
@@ -466,6 +513,14 @@ public sealed partial class GunSystem : SharedGunSystem
         };
 
         _animPlayer.Play(ent, anim, "muzzle-flash");
+        SetMuzzleLight(gunUid);
+    }
+
+    // #Cythisiax Edited - light now pops on and drops off fast instead of a long soft glow
+    private void SetMuzzleLight(EntityUid gunUid)
+    {
+        const float lightTime = 0.15f;
+
         if (!TryComp(gunUid, out PointLightComponent? light))
         {
             light = (PointLightComponent) _factory.GetComponent(typeof(PointLightComponent));
@@ -474,13 +529,13 @@ public sealed partial class GunSystem : SharedGunSystem
         }
 
         Lights.SetEnabled(gunUid, true, light);
-        Lights.SetRadius(gunUid, 2f, light);
+        Lights.SetRadius(gunUid, 2.5f, light);
         Lights.SetColor(gunUid, Color.FromHex("#cc8e2b"), light);
-        Lights.SetEnergy(gunUid, 5f, light);
+        Lights.SetEnergy(gunUid, 6f, light);
 
         var animTwo = new Animation()
         {
-            Length = TimeSpan.FromSeconds(lifetime),
+            Length = TimeSpan.FromSeconds(lightTime),
             AnimationTracks =
             {
                 new AnimationTrackComponentProperty
@@ -490,8 +545,9 @@ public sealed partial class GunSystem : SharedGunSystem
                     InterpolationMode = AnimationInterpolationMode.Linear,
                     KeyFrames =
                     {
-                        new AnimationTrackProperty.KeyFrame(5f, 0),
-                        new AnimationTrackProperty.KeyFrame(0f, lifetime)
+                        new AnimationTrackProperty.KeyFrame(6f, 0),
+                        new AnimationTrackProperty.KeyFrame(0.8f, 0.08f),
+                        new AnimationTrackProperty.KeyFrame(0f, lightTime)
                     }
                 },
                 new AnimationTrackComponentProperty
@@ -502,7 +558,7 @@ public sealed partial class GunSystem : SharedGunSystem
                     KeyFrames =
                     {
                         new AnimationTrackProperty.KeyFrame(true, 0),
-                        new AnimationTrackProperty.KeyFrame(false, lifetime)
+                        new AnimationTrackProperty.KeyFrame(false, lightTime)
                     }
                 }
             }

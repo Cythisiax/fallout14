@@ -1,0 +1,173 @@
+// #Cythisiax Added - crisp pixel art muzzle flash with a white pop, a few sparks and a thin puff of smoke
+// the quad is drawn in the flash's own frame so x goes forward from the barrel tip, everything is snapped to the 32 px tile grid
+
+uniform highp vec2 quadMin;     // local tile position of the quad's bottom left corner
+uniform highp vec2 quadSize;    // quad size in tiles
+uniform highp vec2 upLocal;     // which way is screen up in the flash's own frame
+
+uniform highp float age;        // seconds since the shot
+uniform highp float seed;       // random per shot
+uniform highp float flashTime;
+uniform highp float smokeTime;
+uniform highp float len;        // flame length in tiles, already scaled
+uniform highp float wid;        // flame width in tiles, already scaled
+uniform highp float scale;
+uniform highp float sparks;
+uniform highp float smoke;
+
+uniform highp vec3 coreColor;
+uniform highp vec3 flameColor;
+uniform highp vec3 smokeColor;
+
+const highp float ART = 32.0;
+const highp float HOT = 0.035;
+
+highp float hash11(highp float x) {
+    highp float p = fract(x * 0.1031);
+    p *= p + 33.33;
+    p *= p + p;
+    return fract(p);
+}
+
+highp float hash12(highp vec2 p) {
+    highp vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+highp float valueNoise(highp vec2 p) {
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    highp float a = hash12(i);
+    highp float b = hash12(i + vec2(1.0, 0.0));
+    highp float c = hash12(i + vec2(0.0, 1.0));
+    highp float d = hash12(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+// narrow at the barrel, fattest a little way out, then tapers to a point
+highp float cone(highp vec2 p, highp float l, highp float w) {
+    if (p.x < 0.0 || p.x > l) {
+        return 0.0;
+    }
+    highp float xn = p.x / l;
+    highp float reach = w * 0.5 * (1.0 - xn) * min(1.0, 0.35 + xn * 3.0);
+    return step(abs(p.y), reach);
+}
+
+// a thin spike shooting out at an angle, used for the jagged petals
+highp float spike(highp vec2 p, highp float ang, highp float l, highp float w) {
+    highp vec2 d = vec2(cos(ang), sin(ang));
+    highp float t = dot(p, d);
+    if (t < 0.0 || t > l) {
+        return 0.0;
+    }
+    highp float side = abs(p.x * d.y - p.y * d.x);
+    return step(side, w * (1.0 - t / l));
+}
+
+void fragment() {
+    // local position in tiles, snapped so the pixels match the sprites
+    highp vec2 raw = quadMin + UV2 * quadSize;
+    highp vec2 p = (floor(raw * ART) + 0.5) / ART;
+
+    highp vec4 res = vec4(0.0);
+
+    // thin grey puff, starts at the tip and drifts forward and up while it grows and fades
+    if (smoke > 0.01 && age < smokeTime) {
+        highp float st = age / smokeTime;
+        highp float ease = 1.0 - (1.0 - st) * (1.0 - st);
+        highp vec2 c = vec2(0.05 + 0.3 * len * ease, 0.0) + upLocal * (0.12 * scale * ease);
+        highp float r = (0.1 + 0.28 * ease) * scale;
+        highp vec2 d = (p - c) / vec2(r * 1.5, r);
+        highp float dist = length(d);
+
+        // noise eats holes in it so it isn't a clean blob
+        highp float n = valueNoise((p + vec2(seed * 3.1, seed * 1.7)) * 7.0);
+        highp float a = (1.0 - dist) + (n - 0.5) * 0.7;
+        a *= smoke * pow(1.0 - st, 1.3) * 0.7;
+        a = floor(clamp(a, 0.0, 0.6) * 4.0) / 4.0;
+
+        highp vec3 sc = smokeColor * (0.85 + 0.3 * n);
+        res = vec4(sc * a, a);
+    }
+
+    if (age < flashTime) {
+        highp float hotEnd = min(HOT, flashTime * 0.5);
+        highp float hot = step(age, hotEnd);
+        highp float k = clamp((age - hotEnd) / max(flashTime - hotEnd, 0.001), 0.0, 1.0);
+
+        // full size for the first frames then it shrinks quickly
+        highp float s = mix(1.0, mix(0.8, 0.1, k), 1.0 - hot);
+
+        highp float l = len * s;
+        highp float w = wid * s;
+
+        // blob right at the tip
+        highp vec2 tipD = (p - vec2(0.03 * scale, 0.0)) / (w * 0.5 + 0.001);
+        highp float tip = step(length(tipD), 0.9);
+
+        highp float outer = max(cone(p, l, w), tip);
+
+        // 2 to 4 jagged petals, random per shot
+        highp float nPet = 2.0 + floor(hash11(seed * 7.7) * 3.0);
+        for (int i = 0; i < 4; i++) {
+            if (float(i) >= nPet) {
+                break;
+            }
+            highp float fi = float(i);
+            highp float ang = (hash11(seed * 13.1 + fi * 5.3) - 0.5) * 1.4;
+            highp float pl = l * (0.4 + 0.45 * hash11(seed * 3.3 + fi * 9.1));
+            outer = max(outer, spike(p, ang, pl, w * 0.22));
+        }
+
+        // hard white pop for the first frames then plain orange sliding to red
+        highp vec3 red = vec3(0.85, 0.18, 0.05);
+        highp vec3 body = mix(flameColor, red, k);
+        highp float inner = max(cone(p, l * 0.55, w * 0.55), step(length(tipD), 0.5));
+        highp vec3 col = body;
+        if (inner > 0.5) {
+            col = mix(flameColor * 1.15, coreColor, hot);
+        }
+
+        highp float fa = outer * (1.0 - k * 0.15);
+
+        // flash sits on top of the smoke
+        res = vec4(col * fa, fa) + res * (1.0 - fa);
+
+        // a few short lived spark streaks flying forward and out
+        if (sparks > 0.5 && age < 0.14) {
+            for (int j = 0; j < 6; j++) {
+                highp float fj = float(j);
+                if (fj >= sparks) {
+                    break;
+                }
+                highp float life = 0.06 + 0.07 * hash11(seed * 5.1 + fj * 3.7);
+                if (age > life) {
+                    continue;
+                }
+                highp float ang = (hash11(seed * 2.9 + fj * 11.3) - 0.5) * 1.6;
+                highp float speed = len * (6.0 + 6.0 * hash11(seed * 8.3 + fj * 1.9));
+                highp vec2 dir = vec2(cos(ang), sin(ang));
+                highp vec2 head = dir * speed * age;
+                highp float tail = len * 0.35;
+
+                highp float t = dot(p - head, dir);
+                highp float side = abs((p - head).x * dir.y - (p - head).y * dir.x);
+                if (t <= 0.0 && t > -tail && side < 0.6 / ART) {
+                    highp float fade = 1.0 - age / life;
+                    highp vec3 sc = mix(flameColor, coreColor, fade);
+                    highp float sa = step(0.2, fade);
+                    res = vec4(sc * sa, sa) + res * (1.0 - sa);
+                }
+            }
+        }
+    }
+
+    if (res.a <= 0.01) {
+        discard;
+    }
+
+    COLOR = vec4(res.rgb / res.a, res.a);
+}

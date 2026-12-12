@@ -30,27 +30,43 @@ namespace Content.Shared._NC14.DayNightCycle
         [AutoNetworkedField]
         public float RoundStartTimeSeconds { get; set; } = 0f;
 
+        // #Cythisiax Added - colour multiplied over the whole cycle so a map can have its own look,
+        // like the green glow over the Glowing Sea. White leaves the normal cycle alone.
+        [DataField("tint")]
+        [AutoNetworkedField]
+        public Color Tint { get; set; } = Color.White;
+
+        // #Cythisiax Edited - sent to players so a map can have its own colours, players work out the light from this list
         [DataField("timeEntries")]
+        [AutoNetworkedField]
         public List<TimeEntry> TimeEntries { get; set; } = new()
         {
             // #Misfits Change - Dawn-to-dawn curve for 4h rounds (0 = round start = dawn, 1 = round end = dawn).
             // #Cythisiax Edited - daytime was amber/piss-yellow all day
             new() { Time = 0.00f, ColorHex = "#9A8A7A" },  // Dawn (round start)
-            new() { Time = 0.06f, ColorHex = "#C8BBAA" },  // Sunrise
+            // #Cythisiax Edited - gentle gold right after sunrise so the morning reads at a glance
+            new() { Time = 0.03f, ColorHex = "#D2BC96" },  // Golden hour start
+            new() { Time = 0.06f, ColorHex = "#D6C09C" },  // Sunrise
+            new() { Time = 0.10f, ColorHex = "#DDCDB0" },  // Golden hour fade
             new() { Time = 0.15f, ColorHex = "#E0DAD0" },  // Early morning
             new() { Time = 0.25f, ColorHex = "#EDEAE4" },  // Morning
             new() { Time = 0.375f, ColorHex = "#F3F2EE" }, // Late morning
             new() { Time = 0.50f, ColorHex = "#F6F6F3" },  // Noon (peak)
             new() { Time = 0.56f, ColorHex = "#F1F0EC" },  // Early afternoon
-            new() { Time = 0.63f, ColorHex = "#E2DCD2" },  // Late afternoon
-            new() { Time = 0.66f, ColorHex = "#A8907A" },  // Sunset (2h 38m)
-            new() { Time = 0.71f, ColorHex = "#5C4650" },  // Twilight
-            new() { Time = 0.75f, ColorHex = "#372C40" },  // Night falls
-            new() { Time = 0.82f, ColorHex = "#241C30" },  // Night
-            new() { Time = 0.89f, ColorHex = "#151021" }, // Deep night
-            new() { Time = 0.94f, ColorHex = "#2B2234" },  // Pre-dawn first light
-            new() { Time = 0.965f, ColorHex = "#523A3A" }, // Dawn glow
-            new() { Time = 0.985f, ColorHex = "#7E6A58" }, // Dawn // #Cythisiax Edited - less orange
+            // #Cythisiax Edited - gentle gold before sunset then a clear blue hour then cool moonlit blue night instead of purple
+            new() { Time = 0.60f, ColorHex = "#E9DEC8" },  // Golden hour start
+            new() { Time = 0.63f, ColorHex = "#E2CFA8" },  // Late afternoon
+            new() { Time = 0.66f, ColorHex = "#B09A78" },  // Sunset (2h 38m)
+            new() { Time = 0.68f, ColorHex = "#6E6A7C" },  // Sun just gone
+            new() { Time = 0.70f, ColorHex = "#435274" },  // Blue hour
+            new() { Time = 0.73f, ColorHex = "#303C5E" },  // Blue hour fade
+            new() { Time = 0.75f, ColorHex = "#26304A" },  // Night falls
+            new() { Time = 0.82f, ColorHex = "#192236" },  // Night
+            new() { Time = 0.89f, ColorHex = "#0E1423" }, // Deep night
+            new() { Time = 0.93f, ColorHex = "#1F2A48" },  // Pre-dawn blue hour start
+            new() { Time = 0.95f, ColorHex = "#34456C" },  // Pre-dawn blue hour
+            new() { Time = 0.97f, ColorHex = "#566686" },  // Pre-dawn blue fading
+            new() { Time = 0.985f, ColorHex = "#7E7270" }, // Dawn // #Cythisiax Edited - less orange
             new() { Time = 1.00f, ColorHex = "#9A8A7A" }   // Full dawn (round end, wraps to start)
         };
     }

@@ -16,6 +16,41 @@ public sealed class DayNightCycleClientSystem : EntitySystem
 {
     [Dependency] private readonly IGameTiming _timing = default!;
 
+    // #Cythisiax Added - other systems (sun shadows) reuse the exact same cycle time
+    /// <summary>
+    /// Works out where the given cycle is right now, 0 to 1. 0 is dawn at round start.
+    /// </summary>
+    public float GetCycleTime(DayNightCycleComponent dayNight)
+    {
+        var cycleDurationSeconds = dayNight.CycleDurationMinutes * 60f;
+
+        // #Misfits Change - Anchor the cycle to the round start time (set server-side on
+        // RoundStartedEvent) so each round begins at cycle time 0 = dawn, and the cycle lines
+        // up exactly with the round (4h cycle = 4h round, round end = dawn again).
+        // Offset by StartOffset afterwards so it still supports a startup phase shift.
+        var elapsedSeconds = (float) _timing.CurTime.TotalSeconds - dayNight.RoundStartTimeSeconds;
+        if (elapsedSeconds < 0f)
+            elapsedSeconds = 0f; // Before the first round start — no offset yet.
+
+        var offsetSeconds = dayNight.StartOffset * cycleDurationSeconds;
+        var rawSeconds = elapsedSeconds + offsetSeconds;
+
+        return (rawSeconds % cycleDurationSeconds) / cycleDurationSeconds;
+    }
+
+    // #Cythisiax Added - gets the cycle time for a map, false when the map has no day night cycle
+    public bool TryGetCycleTime(EntityUid mapUid, out float time)
+    {
+        if (TryComp<DayNightCycleComponent>(mapUid, out var dayNight))
+        {
+            time = GetCycleTime(dayNight);
+            return true;
+        }
+
+        time = 0f;
+        return false;
+    }
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -23,22 +58,13 @@ public sealed class DayNightCycleClientSystem : EntitySystem
         var query = EntityQueryEnumerator<DayNightCycleComponent, MapLightComponent>();
         while (query.MoveNext(out _, out var dayNight, out var mapLight))
         {
-            var cycleDurationSeconds = dayNight.CycleDurationMinutes * 60f;
-
-            // #Misfits Change - Anchor the cycle to the round start time (set server-side on
-            // RoundStartedEvent) so each round begins at cycle time 0 = dawn, and the cycle lines
-            // up exactly with the round (4h cycle = 4h round, round end = dawn again).
-            // Offset by StartOffset afterwards so it still supports a startup phase shift.
-            var elapsedSeconds = (float) _timing.CurTime.TotalSeconds - dayNight.RoundStartTimeSeconds;
-            if (elapsedSeconds < 0f)
-                elapsedSeconds = 0f; // Before the first round start — no offset yet.
-
-            var offsetSeconds = dayNight.StartOffset * cycleDurationSeconds;
-            var rawSeconds = elapsedSeconds + offsetSeconds;
-
-            var cycleTime = (rawSeconds % cycleDurationSeconds) / cycleDurationSeconds;
+            var cycleTime = GetCycleTime(dayNight);
 
             var color = DayNightCycleSystem.GetInterpolatedColor(dayNight, cycleTime);
+
+            // #Cythisiax Added - a map can tint its whole day and night, white means no change
+            var tint = dayNight.Tint;
+            color = new Color(color.R * tint.R, color.G * tint.G, color.B * tint.B);
 
             // Misfits Fix: only write when the color actually changes to avoid redundant
             // state assignments every tick while the map light hasn't visually shifted.

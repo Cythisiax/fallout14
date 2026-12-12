@@ -92,6 +92,8 @@ public sealed partial class RainfallRenderer
         _shader.SetParameter("flash", RainLightning.Flash(_timing.CurTime, look.Lightning));
         _shader.SetParameter("rainColor", new Vector3(look.RainColor.R, look.RainColor.G, look.RainColor.B));
         _shader.SetParameter("hazeColor", new Vector3(look.HazeColor.R, look.HazeColor.G, look.HazeColor.B));
+        _shader.SetParameter("glow", look.Glow); // #Cythisiax Added - radioactive shimmer
+        _shader.SetParameter("flashColor", new Vector3(look.FlashColor.R, look.FlashColor.G, look.FlashColor.B)); // #Cythisiax Added - lightning tint
         _shader.SetParameter("clearRadius", proto.VisibilityClearRadius);
         _shader.SetParameter("clearBuffer", proto.VisibilityClearBuffer);
 

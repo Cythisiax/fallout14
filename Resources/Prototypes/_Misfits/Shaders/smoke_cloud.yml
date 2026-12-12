@@ -1,0 +1,5 @@
+# #Cythisiax Added - soft billowing smoke cloud shader used by the chem smoke overlay
+- type: shader
+  id: SmokeCloud
+  kind: source
+  path: "/Textures/Shaders/smoke_cloud.swsl"

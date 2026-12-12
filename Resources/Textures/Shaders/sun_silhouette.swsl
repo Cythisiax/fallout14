@@ -1,0 +1,23 @@
+light_mode unshaded;
+// #Cythisiax Added - draws a sprite as a flat shadow caster into the silhouette buffer
+// the line above has to live here, the yml light setting only counts for canvas shaders
+// R holds how high each sprite pixel sits above the caster feet line (4 tiles = full), G = 1 marks a caster pixel
+// the world position comes from FRAGCOORD like the other sun shaders so it also holds for a sprite drawn as one quad
+uniform highp vec2 eyePos;
+uniform highp vec2 eyePixel;
+uniform highp float pixelsPerTile;
+uniform highp float feetY;      // world y of this caster feet line in tiles
+
+void fragment() {
+    highp vec4 tex = zTexture(UV);
+    if (tex.a < 0.5) {
+        discard;
+    }
+
+    highp vec2 world = eyePos + (FRAGCOORD.xy - eyePixel) / pixelsPerTile;
+    highp float h = clamp(world.y - feetY, 0.0, 4.0);
+
+    // raw data out, drop the sprite tint so nothing gets mixed in
+    COLOR = vec4(h / 4.0, 1.0, 0.0, 1.0);
+    MODULATE = vec4(1.0);
+}

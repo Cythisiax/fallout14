@@ -20,8 +20,11 @@
         mask:
         - Impassable
         - BulletImpassable
+  # #Cythisiax Edited - no sprite flash, the shader flame stream starts right at the nozzle instead
   - type: Ammo
-    muzzleFlash: FlamerMuzzleFlashEffect
+    muzzleFlash: null
+  # #Cythisiax Added - drawn as part of one flowing flame stream instead of a fireball
+  - type: FlameStreamParticle
   - type: Projectile
     damage:
       types:
@@ -98,8 +101,11 @@
         mask:
         - Impassable
         - BulletImpassable
+  # #Cythisiax Edited - the shader flame stream replaces the sprite flash and fireball
   - type: Ammo
-    muzzleFlash: IncineratorMuzzleFlashEffect
+    muzzleFlash: null
+  - type: FlameStreamParticle
+    width: 1.3
   - type: Projectile
     impactEffect: BulletIncineratorImpactEffect
     damage:

@@ -22,6 +22,9 @@ using Content.Shared._Misfits.CCVar;
 using Content.Shared._Misfits.Random;
 using Content.Shared._Misfits.Weapons;
 using Content.Shared._Misfits.Weapons.Ranged.Prediction;
+using Content.Shared._Misfits.Weapons.Ranged; // #Cythisiax Added - barrel tip lookup
+using Content.Shared.Interaction; // #Cythisiax Added - wall check for the barrel tip
+using Content.Shared.Physics; // #Cythisiax Added - wall check for the barrel tip
 using Content.Shared.Popups;
 using Content.Shared.Projectiles;
 using Content.Shared.Tag;
@@ -78,6 +81,8 @@ public abstract partial class SharedGunSystem : EntitySystem
     [Dependency] protected SharedContainerSystem Containers = default!;
     [Dependency] private SharedGravitySystem _gravity = default!;
     [Dependency] protected SharedPointLightSystem Lights = default!;
+    [Dependency] private MuzzleTipSystem _muzzleTip = default!; // #Cythisiax Added - shots start at the barrel tip
+    [Dependency] private SharedInteractionSystem _muzzleInteraction = default!; // #Cythisiax Added - wall check for the barrel tip
     [Dependency] protected SharedPopupSystem _popup = default!;
     [Dependency] protected SharedPhysicsSystem Physics = default!;
     [Dependency] protected SharedProjectileSystem Projectiles = default!;
@@ -394,6 +399,9 @@ public abstract partial class SharedGunSystem : EntitySystem
         // #Misfits Add: apply per-gun origin offset (e.g. Assaultron head beam)
         if (gun.ShootOffset != Vector2.Zero)
             fromCoordinates = fromCoordinates.Offset(gun.ShootOffset);
+        // #Cythisiax Added - bullets and lasers come out the end of the barrel instead of your belly
+        else if (user != gunUid)
+            fromCoordinates = GetMuzzleCoordinates(user, gunUid, fromCoordinates, toCoordinates.Value);
 
         // Remove ammo
         var ev = new TakeAmmoEvent(shots, new List<(EntityUid? Entity, IShootable Shootable)>(), fromCoordinates, user);
@@ -474,6 +482,35 @@ public abstract partial class SharedGunSystem : EntitySystem
 
         Dirty(gunUid, gun);
         return projectiles;
+    }
+
+    // #Cythisiax Added - moves the shot start to the barrel tip of the held gun
+    // falls back to the old spot if we don't know the gun or a wall sits between you and the tip,
+    // so nobody can poke a barrel through a wall and shoot from the other side
+    private EntityCoordinates GetMuzzleCoordinates(EntityUid user, EntityUid gunUid, EntityCoordinates from, EntityCoordinates to)
+    {
+        var fromMap = _xform.ToMapCoordinates(from);
+        var toMap = _xform.ToMapCoordinates(to);
+
+        if (fromMap.MapId != toMap.MapId || fromMap.MapId == MapId.Nullspace)
+            return from;
+
+        var aim = (toMap.Position - fromMap.Position).ToAngle();
+
+        // the server doesn't know the camera turn so both sides use none, keeps prediction matching
+        if (!_muzzleTip.TryGetTip(gunUid, aim, Angle.Zero, out var holder, out var offset, out _, out _) || holder != user)
+            return from;
+
+        var tip = new MapCoordinates(fromMap.Position + offset, fromMap.MapId);
+
+        if (!_muzzleInteraction.InRangeUnobstructed(fromMap, tip, offset.Length() + 0.05f, CollisionGroup.Impassable,
+                e => e == user || e == gunUid, checkAccess: false))
+        {
+            return from;
+        }
+
+        // offset is in world terms, so go through map coordinates in case the grid is turned
+        return _xform.ToCoordinates((from.EntityId, null), tip);
     }
 
     public void Shoot(

@@ -16,6 +16,14 @@
     tags:
       - HideContextMenu
   - type: AnimationPlayer
+  # #Cythisiax Added - look numbers for the crisp shader muzzle flash, the sprite above stays as a fallback
+  - type: MuzzleFlashLook
+    flashTime: 0.07
+    smokeTime: 0.6
+    length: 0.9
+    width: 0.4
+    sparks: 3
+    smoke: 0.6
 
 # One bullet to bring them all into the darkness and bind them
 - type: entity
@@ -28,9 +36,10 @@
   - type: Clickable
   - type: Sprite
     noRot: false
-    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    # #Cythisiax Edited - thin sleek tracer instead of the big yellow arrow
+    sprite: _Misfits/Objects/Weapons/Guns/Projectiles/tracer.rsi
     layers:
-    - state: bullet
+    - state: tracer
       shader: unshaded
   - type: Physics
     bodyType: Dynamic
@@ -62,6 +71,13 @@
   parent: BaseBullet
   categories: [ HideSpawnMenu ]
   components:
+  # #Cythisiax Added - grenades and missiles keep the chunky old sprite, only plain bullets get the thin tracer
+  - type: Sprite
+    noRot: false
+    sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
+    layers:
+    - state: bullet
+      shader: unshaded
   - type: TriggerOnCollide
     fixtureID: projectile
   - type: Projectile

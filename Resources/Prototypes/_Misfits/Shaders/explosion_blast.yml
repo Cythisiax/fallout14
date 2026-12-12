@@ -1,0 +1,5 @@
+# #Cythisiax Added - shader drawn explosion blast (fireball, shock ring, sparks, smoke)
+- type: shader
+  id: ExplosionBlast
+  kind: source
+  path: "/Textures/Shaders/explosion_blast.swsl"

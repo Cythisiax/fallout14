@@ -1,0 +1,364 @@
+# #Cythisiax Added - one robot job per faction with 2 slots each. Anyone can join, they spawn as a robot
+# and get a popup to pick which robot body they serve in. The bodies are listed in robot_slot_choices.yml.
+# Gear is only the faction headset so the robot picks up its faction radio, the nav card gets the job access.
+# Faction robots don't keep the player's personal robot look, only their name. Custom robots are for the wastelander robot jobs.
+# Most factions force their own spawn point, so their robots do too.
+
+# Brotherhood of Steel
+
+- type: startingGear
+  id: BoSRobotGear
+  equipment:
+    ears: N14ClothingHeadsetBrotherhoodOfSteel
+
+- type: job
+  id: BoSRobot
+  name: job-name-bos-robot
+  description: job-description-bos-robot
+  playTimeTracker: BoSRobot
+  icon: JobIconBorg
+  supervisors: job-supervisors-bos-initiate
+  canBeAntag: false
+  setPreference: true
+  overrideConsoleVisibility: true
+  startingGear: BoSRobotGear
+  alwaysUseSpawner: true
+  spawnLoadout: false
+  applyTraits: false
+  accessGroups:
+  - BOSInitiate
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - PlayerRobot
+      - BrotherhoodOfSteel
+      - Wastelander
+
+- type: playTimeTracker
+  id: BoSRobot
+
+- type: robotSlot
+  id: BoSRobot
+  parent: RobotSlotStandard
+  job: BoSRobot
+  markState: bos
+  extraChoices:
+  - species: C27BoS
+
+# New California Republic
+
+- type: startingGear
+  id: NCRRobotGear
+  equipment:
+    ears: N14ClothingHeadsetNCR
+
+- type: job
+  id: NCRRobot
+  name: job-name-ncr-robot
+  description: job-description-ncr-robot
+  playTimeTracker: NCRRobot
+  icon: JobIconBorg
+  supervisors: job-supervisors-ncr
+  canBeAntag: false
+  setPreference: true
+  overrideConsoleVisibility: true
+  startingGear: NCRRobotGear
+  alwaysUseSpawner: true
+  spawnLoadout: false
+  applyTraits: false
+  access:
+  - NCR
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - PlayerRobot
+      - NCR
+      - Wastelander
+
+- type: playTimeTracker
+  id: NCRRobot
+
+- type: robotSlot
+  id: NCRRobot
+  parent: RobotSlotStandard
+  job: NCRRobot
+  markState: ncr
+  extraChoices:
+  - species: C27NCR
+
+# NCR Office of Science and Industry, no badge art for them yet
+
+- type: startingGear
+  id: OSIRobotGear
+  equipment:
+    ears: MisfitsClothingHeadsetOSI
+
+- type: job
+  id: OSIRobot
+  name: job-name-osi-robot
+  description: job-description-osi-robot
+  playTimeTracker: OSIRobot
+  icon: JobIconBorg
+  supervisors: job-supervisors-osi-assistant
+  canBeAntag: false
+  setPreference: true
+  overrideConsoleVisibility: true
+  startingGear: OSIRobotGear
+  alwaysUseSpawner: true
+  spawnLoadout: false
+  applyTraits: false
+  access:
+  - NCR
+  - OSI
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - PlayerRobot
+      - NCR
+      - Wastelander
+
+- type: playTimeTracker
+  id: OSIRobot
+
+- type: robotSlot
+  id: OSIRobot
+  parent: RobotSlotStandard
+  job: OSIRobot
+
+# Townsfolk, no badge art for them yet
+
+- type: startingGear
+  id: TownsfolkRobotGear
+  equipment:
+    ears: MisfitsClothingHeadsetTown
+
+- type: job
+  id: TownsfolkRobot
+  name: job-name-townsfolk-robot
+  description: job-description-townsfolk-robot
+  playTimeTracker: TownsfolkRobot
+  icon: JobIconBorg
+  supervisors: job-supervisors-townsfolk
+  canBeAntag: false
+  setPreference: true
+  overrideConsoleVisibility: true
+  startingGear: TownsfolkRobotGear
+  spawnLoadout: false
+  applyTraits: false
+  access:
+  - TownsPerson
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - PlayerRobot
+      - Townsfolk
+      - Wastelander
+
+- type: playTimeTracker
+  id: TownsfolkRobot
+
+- type: robotSlot
+  id: TownsfolkRobot
+  parent: RobotSlotStandard
+  job: TownsfolkRobot
+
+# The Eighties, no badge art for them yet
+
+- type: startingGear
+  id: EightiesRobotGear
+  equipment:
+    ears: MisfitsClothingHeadsetEighties
+
+- type: job
+  id: EightiesRobot
+  name: job-name-eighties-robot
+  description: job-description-eighties-robot
+  playTimeTracker: EightiesRobot
+  icon: JobIconBorg
+  supervisors: job-supervisors-eighties
+  canBeAntag: false
+  setPreference: true
+  overrideConsoleVisibility: true
+  startingGear: EightiesRobotGear
+  alwaysUseSpawner: true
+  spawnLoadout: false
+  applyTraits: false
+  access:
+  - 80s
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - PlayerRobot
+      - Eighties
+      - PlayerRaider
+      - Wastelander
+
+- type: playTimeTracker
+  id: EightiesRobot
+
+- type: robotSlot
+  id: EightiesRobot
+  parent: RobotSlotStandard
+  job: EightiesRobot
+
+# Great Khans, no badge art for them yet
+
+- type: startingGear
+  id: GreatKhansRobotGear
+  equipment:
+    ears: MisfitsClothingHeadsetWastelandScrap
+
+- type: job
+  id: GreatKhansRobot
+  name: job-name-great-khans-robot
+  description: job-description-great-khans-robot
+  playTimeTracker: GreatKhansRobot
+  icon: JobIconBorg
+  supervisors: job-supervisors-great-khan
+  canBeAntag: false
+  setPreference: true
+  overrideConsoleVisibility: true
+  startingGear: GreatKhansRobotGear
+  alwaysUseSpawner: true
+  spawnLoadout: false
+  applyTraits: false
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - PlayerRobot
+      - GreatKhans
+      - Wastelander
+
+- type: playTimeTracker
+  id: GreatKhansRobot
+
+- type: robotSlot
+  id: GreatKhansRobot
+  parent: RobotSlotStandard
+  job: GreatKhansRobot
+
+# Vault Dwellers, no badge art for them yet
+
+- type: startingGear
+  id: VaultRobotGear
+  equipment:
+    ears: N14ClothingHeadsetVaultDweller
+
+- type: job
+  id: VaultRobot
+  name: job-name-vault-robot
+  description: job-description-vault-robot
+  playTimeTracker: VaultRobot
+  icon: JobIconBorg
+  supervisors: job-supervisors-vault
+  canBeAntag: false
+  setPreference: true
+  overrideConsoleVisibility: true
+  startingGear: VaultRobotGear
+  alwaysUseSpawner: true
+  spawnLoadout: false
+  applyTraits: false
+  access:
+  - VaultDweller
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - PlayerRobot
+      - Vault
+      - Wastelander
+
+- type: playTimeTracker
+  id: VaultRobot
+
+- type: robotSlot
+  id: VaultRobot
+  parent: RobotSlotStandard
+  job: VaultRobot
+
+# Willowers, the tribe. Replaces the old Protectron Spirit-Tender, whose tribal Protectron is on their list.
+# Tribals carry no radio so the gear is the empty robot gear, it still sets up the nav card.
+
+- type: job
+  id: TribeRobot
+  name: job-name-tribe-robot
+  description: job-description-tribe-robot
+  playTimeTracker: TribeRobot
+  icon: JobIconBorg
+  supervisors: job-supervisors-tribal
+  canBeAntag: false
+  setPreference: true
+  overrideConsoleVisibility: true
+  startingGear: SyntheticGear
+  spawnLoadout: false
+  applyTraits: false
+  access:
+  - TribeMember
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - PlayerRobot
+      - Tribal
+      - Wastelander
+
+- type: playTimeTracker
+  id: TribeRobot
+
+- type: robotSlot
+  id: TribeRobot
+  parent: RobotSlotStandard
+  job: TribeRobot
+  extraChoices:
+  - species: RobotProtectronTribal
+    markOffset: 0, 0.09375
+
+# Followers of the Apocalypse. Replaces the old Follower Mr Handy and keeps its radio and clinic access.
+
+- type: job
+  id: FollowersRobot
+  name: job-name-followers-robot
+  description: job-description-followers-robot
+  playTimeTracker: FollowersRobot
+  icon: JobIconBorg
+  supervisors: job-supervisors-follower-doctor
+  canBeAntag: false
+  setPreference: true
+  overrideConsoleVisibility: true
+  startingGear: FollowerMrHandyGear
+  spawnLoadout: false
+  applyTraits: false
+  accessGroups:
+  - FollowersApocalypse
+  - FotADoctor
+  - FotA
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - PlayerRobot
+      - Followers
+      - Wastelander
+
+- type: playTimeTracker
+  id: FollowersRobot
+
+- type: robotSlot
+  id: FollowersRobot
+  parent: RobotSlotStandard
+  job: FollowersRobot

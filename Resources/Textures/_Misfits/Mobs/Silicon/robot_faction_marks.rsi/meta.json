@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Made by Cythisiax. NCR bear traced from ncrflag in flags.rsi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "ncr",
+      "directions": 4
+    },
+    {
+      "name": "bos",
+      "directions": 4
+    }
+  ]
+}

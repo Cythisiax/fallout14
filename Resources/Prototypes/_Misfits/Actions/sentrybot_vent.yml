@@ -1,0 +1,15 @@
+# #Cythisiax Added - Sentry Bot heat vent action
+# Granted by SentryBotHeatServerSystem when the chassis starts.
+- type: entity
+  id: ActionSentryBotVent
+  name: action-sentrybot-vent-name
+  description: action-sentrybot-vent-desc
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    useDelay: 20
+    itemIconStyle: BigAction
+    icon:
+      sprite: Interface/Alerts/temperature.rsi
+      state: hot3
+    event: !type:SentryBotVentEvent

@@ -11,7 +11,8 @@
   - FollowerDirector
   - FollowerHead
   - FollowerDoctor
-  - FollowerMrHandy
+  - FollowersRobot # #Cythisiax Added - Followers of the Apocalypse Robot, the faction robot slot that replaces the Follower Mr Handy
+  #- FollowerMrHandy # #Cythisiax Removed - faction robots all go through the robot picker now
   - FollowerGuard
   - FollowerVolunteer
   - SuperMutantFollowerDoctor
@@ -230,7 +231,7 @@
   supervisors: job-supervisors-follower-doctor
   overwatchCategory: OverwatchRobotics
   canBeAntag: false
-  setPreference: true
+  setPreference: false # #Cythisiax Edited - faction robots go through the robot picker slot now, this old job is kept only so saved data still loads
   overrideConsoleVisibility: true
   whitelisted: false
   hideWithoutWhitelist: false

@@ -1,0 +1,5 @@
+# #Cythisiax Added - flowing flamethrower jet
+- type: shader
+  id: FlameStream
+  kind: source
+  path: "/Textures/Shaders/flame_stream.swsl"

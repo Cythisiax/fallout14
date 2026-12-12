@@ -1,0 +1,5 @@
+# #Cythisiax Added - crisp shader drawn muzzle flash for ballistic guns
+- type: shader
+  id: MuzzleFlash
+  kind: source
+  path: "/Textures/Shaders/muzzle_flash.swsl"

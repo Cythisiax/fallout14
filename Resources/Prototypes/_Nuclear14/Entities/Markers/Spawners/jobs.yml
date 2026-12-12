@@ -71,6 +71,8 @@
   components:
   - type: SpawnPoint
     job_id: BoSMidSquire
+    extra_jobs: # #Cythisiax Added - the Brotherhood robot spawns here too for Mercer Island
+    - BoSRobot
   - type: Sprite
     layers:
       - state: green
@@ -382,6 +384,8 @@
   components:
   - type: SpawnPoint
     job_id: NCRRangerStandard # #Misfits Change - Field Ranger and patrol retired; ranger spawner now posts the main Ranger rung
+    extra_jobs: # #Cythisiax Added - NCR robots spawn here too on maps like Mercer Island that have no NCR citizen spawner
+    - NCRRobot
   - type: Sprite
     layers:
       - state: green
@@ -457,6 +461,8 @@
   components:
   - type: SpawnPoint
     job_id: TribalFarmer
+    extra_jobs: # #Cythisiax Added - the Willowers robot spawns here too
+    - TribeRobot
   - type: Sprite
     layers:
       - state: green
@@ -535,6 +541,8 @@
   components:
   - type: SpawnPoint
     job_id: VaultDweller
+    extra_jobs: # #Cythisiax Added - the Vault robot spawns here too
+    - VaultRobot
   - type: Sprite
     layers:
       - state: green
@@ -696,6 +704,8 @@
   components:
   - type: SpawnPoint
     job_id: TownMechanic
+    extra_jobs: # #Cythisiax Added - the town robot spawns here too so the map did not need touching
+    - TownsfolkRobot
   - type: Sprite
     layers:
       - state: green

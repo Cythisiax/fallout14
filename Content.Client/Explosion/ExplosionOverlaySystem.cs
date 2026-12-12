@@ -21,6 +21,8 @@ public sealed class ExplosionOverlaySystem : EntitySystem
     [Dependency] private readonly SharedPointLightSystem _lights = default!;
     [Dependency] private readonly SharedMapSystem _mapMan = default!;
 
+    private ExplosionOverlay? _overlay; // #Cythisiax Added - burn down hand off
+
     public override void Initialize()
     {
         base.Initialize();
@@ -28,7 +30,9 @@ public sealed class ExplosionOverlaySystem : EntitySystem
         SubscribeLocalEvent<ExplosionVisualsComponent, ComponentInit>(OnExplosionInit);
         SubscribeLocalEvent<ExplosionVisualsComponent, ComponentRemove>(OnCompRemove);
         SubscribeLocalEvent<ExplosionVisualsComponent, ComponentHandleState>(OnExplosionHandleState);
-        _overlayMan.AddOverlay(new ExplosionOverlay());
+        // #Cythisiax Edited - keep hold of the overlay so ending explosions can hand it their fire to burn down
+        _overlay = new ExplosionOverlay();
+        _overlayMan.AddOverlay(_overlay);
     }
 
     private void OnExplosionHandleState(EntityUid uid, ExplosionVisualsComponent component, ref ComponentHandleState args)
@@ -55,6 +59,10 @@ public sealed class ExplosionOverlaySystem : EntitySystem
     {
         if (TryComp(uid, out ExplosionVisualsTexturesComponent? textures) && !Deleted(textures.LightEntity))
             QueueDel(textures.LightEntity);
+
+        // #Cythisiax Added - the fire doesn't just blink out, it burns down over a few seconds
+        if (textures != null)
+            _overlay?.AddBurnDown(component, textures);
     }
 
     private void OnExplosionInit(EntityUid uid, ExplosionVisualsComponent component, ComponentInit args)

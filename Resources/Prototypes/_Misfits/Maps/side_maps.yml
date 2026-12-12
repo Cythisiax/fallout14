@@ -1,0 +1,14 @@
+# #Cythisiax Added - Side maps that load on their own next to a game map at round start.
+# They are not part of the station. The train and warps reach them, and they pause while nobody is there.
+
+- type: sideMap
+  id: GlowingSea
+  path: /Maps/Misfits/GlowingSea.yml
+  gameMaps:
+  - Wendover
+
+- type: sideMap
+  id: WarZone
+  path: /Maps/Misfits/WarZone.yml
+  gameMaps:
+  - Wendover

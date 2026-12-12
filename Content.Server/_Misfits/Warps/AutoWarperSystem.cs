@@ -22,6 +22,7 @@ public sealed class AutoWarperSystem : EntitySystem
     [Dependency] private readonly WarperSystem _warper = default!;
     [Dependency] private readonly EntityLookupSystem _lookup = default!;
     [Dependency] private readonly SharedMapSystem _maps = default!;
+    [Dependency] private readonly Content.Server._Misfits.Train.SideMapSystem _sideMaps = default!; // #Cythisiax Added - lets napping side maps count as warp destinations
     private readonly Dictionary<EntityUid, (EntityUid Destination, TimeSpan Due)> _pendingWarps = new();
 
     public override void Initialize()
@@ -148,7 +149,8 @@ public sealed class AutoWarperSystem : EntitySystem
 
             if (_maps.IsInitialized(xform.MapID))
             {
-                if (_maps.IsPaused(xform.MapID))
+                // #Cythisiax Edited - side maps nap while empty, they still count as a real destination
+                if (_maps.IsPaused(xform.MapID) && !_sideMaps.IsSideMap(xform.MapID))
                     continue;
 
                 return uid;
@@ -174,6 +176,7 @@ public sealed class AutoWarperSystem : EntitySystem
         if (!_maps.IsInitialized(mapId))
             _maps.InitializeMap(mapId);
 
+        _sideMaps.Wake(mapId); // #Cythisiax Added - wake a napping side map before the player lands there
         return !_maps.IsPaused(mapId);
     }
 

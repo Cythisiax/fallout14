@@ -57,6 +57,14 @@ namespace Content.Shared.Weather
         [DataField]
         public Color HazeColor = new(0.55f, 0.6f, 0.68f);
 
+        // #Cythisiax Added - drops glow a little and shimmer so you can tell the rain is hot, 0 is normal rain
+        [DataField]
+        public float Glow;
+
+        // #Cythisiax Added - colour of the lightning wash, the default is the usual near white
+        [DataField]
+        public Color FlashColor = new(0.92f, 0.95f, 1f);
+
         // average lightning strikes per minute, 0 is no lightning
         [DataField]
         public float Lightning;

@@ -30,7 +30,7 @@
         overflowJobs:
         - Townsperson # #Misfits Change - Townsperson is now the default starter overflow role
         availableJobs:
-          SuperMutantEnclave : [ 0, 0 ] # #Misfits Add - Enclave-aligned supermutant latejoin slot.
+          # SuperMutantEnclave : [ 0, 0 ] # #Misfits Add - Enclave-aligned supermutant latejoin slot. # #Cythisiax Removed - Enclave super mutant switched off
           SuperMutantFollowerDoctor: [ 1, 1 ] # #Misfits Add: FOTA-aligned supermutant.
           Wastelander: [ -1, -1 ]
           WasterTrader: [ 1, 1 ]
@@ -43,8 +43,9 @@
           SentientDeathclawRegular: [ 0, 0 ] # Two ordinary sentient Deathclaw slots; administrators open them manually when appropriate.
           SentientDeathclaw: [ 0, 0 ] # #Cythisiax Add - sentient deathclaw whitelist boss slot (admin-only; no map spawner placed yet).
           C27: [ 2, 2 ]    # #Misfits Add - C-27 Generic slot (whitelist gates actual access)/// Increased to 2 from 1.
-          C27NCR: [ 1, 1 ] # #Misfits Add - C-27 NCR variant.
-          C27BoS: [ 1, 1 ] # #Misfits Add - C-27 Brotherhood variant.
+          # #Cythisiax Removed - NCR and Brotherhood C-27s are picked inside the faction robot slots now
+          #C27NCR: [ 1, 1 ] # #Misfits Add - C-27 NCR variant.
+          #C27BoS: [ 1, 1 ] # #Misfits Add - C-27 Brotherhood variant.
           # WastelandScavenger: [ 3, 5 ]
           WastelandReporter: [ 1, 2 ]
           # WastelandMusician: [ 2, 3 ]
@@ -57,7 +58,8 @@
           TribalFarmer: [ 4, 4 ]
           TribalShaman: [ 3, 3 ] # #Misfits Change - renamed from TribalHealer
           TribalGreatShaman: [ 1, 1 ] # #Cythisiax Added - one Great Shaman a round
-          SyntheticProtectronTribal: [1, 1]
+          #SyntheticProtectronTribal: [1, 1] # #Cythisiax Removed - replaced by the Willowers robot slot
+          TribeRobot: [ 2, 2 ] # #Cythisiax Added - two slots for the Willowers robot
           Ambassador: [1, 1]
           TownMayor: [ 1, 1 ]
           TownSheriff: [ 1, 1 ]
@@ -68,6 +70,7 @@
           TownShopkeeperHelper: [ 1, 1 ] # Forge-Town
           Townsperson: [ -1, -1 ] # #Misfits Change - uncapped, now default starter role
           TownCourier: [ 0, 0 ] # #Cythisiax Added - closed by default, admins open courier slots
+          TownsfolkRobot: [ 2, 2 ] # #Cythisiax Added - two slots for the town robot job
           NCRLTCol: [ 1, 1 ] #whitelist-only faction rep roles
           NCRMajor: [ 1, 0 ] # whitelist-only command role; 0 active late-join slots
           NCRCommander: [ 1, 1 ]
@@ -102,11 +105,13 @@
           NCRMilitaryPoliceSergeant: [ 1, 1 ]
           NCRMilitaryPoliceRecruit: [ 2, 2 ]
           NCRMilitaryPoliceCaptain: [ 1, 1 ]
+          NCRRobot: [ 2, 2 ] # #Cythisiax Added - two slots for the NCR robot job
           # #Misfits Add - NCR Office of Science and Industry (OSI) slots. Agent is whitelist-gated by the job prototype.
           OSIChiefScientist: [ 1, 1 ]
           OSIAgent: [ 2, 2 ]
           OSIScientist: [ 2, 2 ]
           OSIAssistant: [ 3, 3 ]
+          OSIRobot: [ 2, 2 ] # #Cythisiax Added - two slots for the OSI robot job
           BoSWestElderCommander: [ 1, 0 ] # Misfits Change # #Misfits Tweak - 0 active slots (admin-notify role)
           BoSArchivist: [ 1, 1 ] # Misfits Add - new database management role
           BoSMidPaladinCommander: [ 1, 1 ]
@@ -123,6 +128,7 @@
           BoSMidSquire: [ 3, 3 ]
           BoSInitiate: [ 3, 3 ]  #Misfits Change /Add/
           BoSOffDuty: [4, 4] # Misfits Change - new off-duty BoS role for non-combatants and latejoiners
+          BoSRobot: [ 2, 2 ] # #Cythisiax Added - two slots for the Brotherhood robot job
           VaultManagement: [ 1, 1 ] #Misfits Add - whitelist-only Vault Management role
           Overseer: [ 1, 1 ]
           VaultDoctor: [ 3, 3 ]
@@ -132,6 +138,7 @@
           VaultCargoSpecialist: [ 1, 1 ]
           VaultCourier: [ 1, 1 ]
           VaultSalvageSpecialist: [ 2, 2 ]
+          VaultRobot: [ 2, 2 ] # #Cythisiax Added - two slots for the Vault robot
           CaesarLegionLegate: [ 1, 0 ] # Forge-Legion # #Misfits Tweak - 0 active slots (admin-notify role)
           CaesarLegionCenturion: [ 1, 1 ] # Forge-Legion
           CaesarLegionVeteranDecanus: [ 1, 1 ] # Forge-Legion
@@ -161,12 +168,15 @@
           EightiesPistons:   [ 4, 4 ] # NCO tier
           EightiesOilers:    [ 4, 4 ] # specialist tier
           EightiesRoadRash:  [ 4, 4 ] # recruit tier
+          EightiesRobot: [ 2, 2 ] # #Cythisiax Added - two slots for the Eighties robot job
           GreatKhan: [ 8, 8 ] # #Cythisiax Changed - 5 to 8 Great Khan slots
           ChiefKhan: [ 1, 1 ] # #Cythisiax Added - Khan leader
+          GreatKhansRobot: [ 2, 2 ] # #Cythisiax Added - two slots for the Great Khans robot job
           FollowerVolunteer: [ 2, 2 ] # #Misfits Change - Followers job replaced by ranked hierarchy
           FollowerGuard: [ 2, 2 ]      # #Misfits Add - FOTA compound guards
           FollowerDoctor: [ 2, 2 ]   # #Misfits Add - Doctor rank slot
-          FollowerMrHandy: [ 1, 1 ]  # #Misfits Add - Follower robotic doctor slot
+          #FollowerMrHandy: [ 1, 1 ]  # #Cythisiax Removed - replaced by the Followers robot slot
+          FollowersRobot: [ 2, 2 ] # #Cythisiax Added - two slots for the Followers robot
           FollowerHead: [ 1, 1 ]     # #Misfits Fix - allow Head to round-start as well as latejoin
           FollowerDirector: [ 1, 1 ] # #Misfits Add - Director rank slot
           SyntheticMrHandy: [ 4, 4 ] # #Cythisiax Edited - four round-start and late-join slots for the open non-faction Mr. Handy role.
@@ -187,3 +197,6 @@
           EnclaveHeadScientist: [ 1, 1 ]
           EnclaveScientist: [ 2, 2 ]
           EnclaveJuniorScientist: [ 2, 2 ]
+          # #Cythisiax Added - Enclave Robotics slots
+          EnclaveRobot: [ 3, 3 ] # #Cythisiax Edited - the Mr Gutsy and Eyebot slots folded into one Enclave robot picker slot
+          EnclaveRoboticsSentryBot: [ 0, 0 ] # opens one slot per Sentry Bot flatpack the Enclave builds
