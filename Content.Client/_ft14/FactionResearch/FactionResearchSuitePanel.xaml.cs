@@ -61,7 +61,7 @@ public sealed partial class FactionResearchSuitePanel : BoxContainer
         RecordHeading.FontColorOverride = Warm;
 
         Say(CalibrateHelp, Loc.GetString("faction-research-suite-calibrate-help"));
-        Say(AlloyHelp, Loc.GetString("faction-research-suite-alloy-help"));
+        Say(AlloyHelp, Loc.GetString("faction-research-suite-alloy-help-none")); // #Cythisiax Changed - real text gets set in UpdateState once the reagent is known
 
         CalibrateButton.Text = Loc.GetString("faction-research-suite-lock-button");
         CalibrateButton.ModulateSelfOverride = Gold;
@@ -128,6 +128,10 @@ public sealed partial class FactionResearchSuitePanel : BoxContainer
         RecordBox.Visible = state.Step == FactionResearchStep.Record;
 
         // alloy stats
+        // #Cythisiax Changed - names the real reagent this research needs instead of made up copper and flux
+        Say(AlloyHelp, state.AlloyReagent is { } reagent
+            ? Loc.GetString("faction-research-suite-alloy-help", ("amount", state.AlloyAmount), ("reagent", reagent))
+            : Loc.GetString("faction-research-suite-alloy-help-none"));
         OddsLabel.Text = Loc.GetString("faction-research-suite-odds", ("odds", state.Odds));
         StacksLabel.Text = Loc.GetString("faction-research-suite-stacks", ("stacks", state.FailStacks));
         RollLabel.Text = state.LastRoll ?? Loc.GetString("faction-research-suite-no-roll");

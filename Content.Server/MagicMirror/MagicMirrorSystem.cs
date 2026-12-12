@@ -318,6 +318,8 @@ public sealed class MagicMirrorSystem : SharedMagicMirrorSystem
                 return;
         }
 
+        FixHairPoints(humanoid, category); // #Cythisiax Fixed - stuck zero hair limit blocked adding hair back, issue 31
+
         var marking = _markings.MarkingsByCategoryAndSpecies(category, humanoid.Species).Keys.FirstOrDefault();
 
         if (string.IsNullOrEmpty(marking))

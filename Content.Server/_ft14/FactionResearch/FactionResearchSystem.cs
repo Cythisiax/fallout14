@@ -1,10 +1,12 @@
 // #Cythisiax Added - runs the faction research bench, holotape sessions, item checks, calibration and alloy rolls
 
 using System.Linq;
+using Content.Server.Chemistry.Containers.EntitySystems; // #Cythisiax Added - alloy reagent
 using Content.Server.Popups;
 using Content.Server.Power.Components;
 using Content.Shared._ft14.FactionResearch;
 using Content.Shared._Misfits.Holotape;
+using Content.Shared.Chemistry.Reagent; // #Cythisiax Added - alloy reagent
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Lathe;
 using Content.Shared.UserInterface;
@@ -28,6 +30,7 @@ public sealed class FactionResearchSystem : EntitySystem
     [Dependency] private readonly SharedContainerSystem _container = default!;
     [Dependency] private readonly UserInterfaceSystem _ui = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private readonly SolutionContainerSystem _solutions = default!; // #Cythisiax Added - alloy reagent
 
     private const int MaxLog = 20;
 
@@ -36,6 +39,9 @@ public sealed class FactionResearchSystem : EntitySystem
 
     // Stolen schematics a faction has banked, they help later research once that part gets built.
     private readonly Dictionary<string, HashSet<string>> _banked = new();
+
+    // #Cythisiax Added - faction, then node id, then the reagent its alloy step wants. Picked once and kept all round so restarting can't reroll it
+    private readonly Dictionary<string, Dictionary<string, string>> _alloyPicks = new();
 
     public override void Initialize()
     {
@@ -218,6 +224,10 @@ public sealed class FactionResearchSystem : EntitySystem
         ent.Comp.LastRollOk = null;
         SetNodeState(ent.Comp.Faction, node.ID, FactionResearchNodeState.InProgress);
         AddLog(ent, Loc.GetString("faction-research-log-placed", ("item", ItemName(node.Item)), ("node", NodeName(node.ID))));
+
+        // #Cythisiax Added - locking in picks the reagent the alloy step will need, so they know what to go get
+        if (GetAlloy(ent, node) is { } alloy)
+            AddLog(ent, Loc.GetString("faction-research-log-alloy-needs", ("amount", alloy.Amount), ("reagent", ReagentName(alloy.Reagent))));
         UpdatePower(ent);
         UpdateUi(ent);
     }
@@ -249,6 +259,18 @@ public sealed class FactionResearchSystem : EntitySystem
 
         if (!_proto.TryIndex<FactionResearchNodePrototype>(ent.Comp.SelectedNode!, out var node))
             return;
+
+        // #Cythisiax Added - no roll without the real reagent sitting by the bench. It gets used up whether the roll lands or not
+        if (GetAlloy(ent, node) is { } alloy)
+        {
+            if (!TryTakeReagent(ent, alloy.Reagent, alloy.Amount))
+            {
+                _popup.PopupEntity(Loc.GetString("faction-research-no-alloy", ("amount", alloy.Amount), ("reagent", ReagentName(alloy.Reagent))), ent, args.Actor);
+                return;
+            }
+
+            AddLog(ent, Loc.GetString("faction-research-log-alloy-used", ("amount", alloy.Amount), ("reagent", ReagentName(alloy.Reagent))));
+        }
 
         var odds = Odds(ent.Comp, node);
         if (_random.Prob(odds))
@@ -350,6 +372,58 @@ public sealed class FactionResearchSystem : EntitySystem
         }
 
         return null;
+    }
+
+    // #Cythisiax Added - picks or recalls the reagent a node's alloy step wants. Null if there's nothing valid to ask for
+    private (string Reagent, int Amount)? GetAlloy(Entity<FactionResearchBenchComponent> ent, FactionResearchNodePrototype node)
+    {
+        if (!_alloyPicks.TryGetValue(ent.Comp.Faction, out var picks))
+            _alloyPicks[ent.Comp.Faction] = picks = new();
+
+        if (!picks.TryGetValue(node.ID, out var reagent))
+        {
+            var pool = (node.AlloyReagents.Count > 0 ? node.AlloyReagents : ent.Comp.AlloyPool)
+                .Where(r => _proto.HasIndex(r))
+                .ToList();
+
+            if (pool.Count == 0)
+                return null;
+
+            reagent = _random.Pick(pool).Id;
+            picks[node.ID] = reagent;
+        }
+
+        var amount = node.AlloyAmount ?? ent.Comp.AlloyAmountPerTier * Math.Max(1, node.Tier);
+        return (reagent, amount);
+    }
+
+    /// <summary>
+    /// Looks for a pourable container lying loose near the bench with enough of the reagent in it and takes the amount out.
+    /// Only drainable stuff counts, like beakers, jugs and bottles, so a raw ingot on the floor won't do, it has to be ground down first.
+    /// </summary>
+    private bool TryTakeReagent(Entity<FactionResearchBenchComponent> ent, string reagent, int amount)
+    {
+        foreach (var near in _lookup.GetEntitiesInRange(ent.Owner, ent.Comp.PlacementRange))
+        {
+            if (_container.IsEntityInContainer(near))
+                continue;
+
+            if (!_solutions.TryGetDrainableSolution(near, out var soln, out var solution))
+                continue;
+
+            if (solution.GetTotalPrototypeQuantity(reagent) < amount)
+                continue;
+
+            _solutions.RemoveReagent(soln.Value, reagent, amount);
+            return true;
+        }
+
+        return false;
+    }
+
+    private string ReagentName(string id)
+    {
+        return _proto.TryIndex<ReagentPrototype>(id, out var proto) ? proto.LocalizedName : id;
     }
 
     /// <summary>
@@ -492,6 +566,13 @@ public sealed class FactionResearchSystem : EntitySystem
                 state.TargetFrequency = node.TargetFrequency;
                 state.TargetAmplitude = node.TargetAmplitude;
                 state.Odds = (int) MathF.Round(Odds(comp, node) * 100);
+
+                // #Cythisiax Added - only shows once it's locked in, that's when the reagent gets picked
+                if (comp.Step != FactionResearchStep.None && GetAlloy(ent, node) is { } alloy)
+                {
+                    state.AlloyReagent = ReagentName(alloy.Reagent);
+                    state.AlloyAmount = alloy.Amount;
+                }
             }
         }
 

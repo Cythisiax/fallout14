@@ -30,6 +30,7 @@ public sealed class RevivifyPowerSystem : EntitySystem
     [Dependency] private readonly RottingSystem _rotting = default!;
     [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
+    [Dependency] private readonly Content.Server._Misfits.Medical.ResuscitationSystem _resuscitation = default!; // #Cythisiax Added - revive only with the player's yes
     [Dependency] private readonly GlimmerSystem _glimmer = default!;
 
     public override void Initialize()
@@ -138,7 +139,7 @@ public sealed class RevivifyPowerSystem : EntitySystem
             || damageableComponent.TotalDamage > threshold)
             return;
 
-        _mobState.ChangeMobState(args.Target.Value, MobState.Critical, mob, uid);
+        _resuscitation.ReviveWithConsent(args.Target.Value, uid); // #Cythisiax Changed - asks the player instead of flipping the body alive
     }
 
     // This would be the same thing as OnDoAfter, except that here the target isn't nullable, so I have to reuse code with different arguments.
@@ -164,6 +165,6 @@ public sealed class RevivifyPowerSystem : EntitySystem
             || damageableComponent.TotalDamage > threshold)
             return;
 
-        _mobState.ChangeMobState(args.Target, MobState.Critical, mob, uid);
+        _resuscitation.ReviveWithConsent(args.Target, uid); // #Cythisiax Changed - asks the player instead of flipping the body alive
     }
 }

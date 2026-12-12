@@ -3,6 +3,7 @@ using Content.Server.EUI;
 using Content.Server.Ghost;
 using Content.Server.Mind;
 using Content.Server.Popups;
+using Content.Server._Misfits.Medical; // #Cythisiax Added - revive only with the player's yes
 using Content.Shared.Damage;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
@@ -21,6 +22,7 @@ public sealed class CultRuneReviveSystem : EntitySystem
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly MobThresholdSystem _threshold = default!;
     [Dependency] private readonly PopupSystem _popup = default!;
+    [Dependency] private readonly ResuscitationSystem _resuscitation = default!; // #Cythisiax Added
 
     public override void Initialize()
     {
@@ -90,7 +92,7 @@ public sealed class CultRuneReviveSystem : EntitySystem
         if (!TryComp<DamageableComponent>(target, out var damageable) || damageable.TotalDamage > deadThreshold)
             return;
 
-        _mobState.ChangeMobState(target, MobState.Critical, origin: user);
+        // #Cythisiax Changed - no longer flips the body alive before asking. It only comes back if the player says yes
         if (!_mind.TryGetMind(target, out _, out var mind))
         {
             // if the mind is not found in the body, try to find the original cultist mind
@@ -98,11 +100,7 @@ public sealed class CultRuneReviveSystem : EntitySystem
                 mind = cultist.OriginalMind.Value;
         }
 
-        if (mind?.Session is not { } playerSession || mind.CurrentEntity == target)
-            return;
-
-        // notify them they're being revived.
-        _eui.OpenEui(new ReturnToBodyEui(mind, _mind), playerSession);
+        _resuscitation.ReviveWithConsent(target, user, mind: mind); // #Cythisiax Changed
     }
 
     private ReviveRuneChargesProviderComponent? EnsureReviveRuneChargesProvider(EntityUid ent)

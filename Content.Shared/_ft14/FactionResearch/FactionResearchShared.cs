@@ -1,5 +1,6 @@
 // #Cythisiax Added - faction research bench, everything both sides need to talk to each other lives in this one file
 
+using Content.Shared.Chemistry.Reagent; // #Cythisiax Added - alloy step needs a real reagent
 using Content.Shared.Research.Prototypes;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -105,6 +106,15 @@ public sealed partial class FactionResearchNodePrototype : IPrototype
     /// <summary>How much each failed roll adds to the next one.</summary>
     [DataField]
     public float FailStackBonus = 0.08f;
+
+    // #Cythisiax Added - the alloy step burns a real reagent now instead of pretend copper and flux
+    /// <summary>Reagents this node can ask for. One gets picked at random the first time the node is locked in. Empty uses the bench's pool.</summary>
+    [DataField]
+    public List<ProtoId<ReagentPrototype>> AlloyReagents = new();
+
+    /// <summary>How many units it wants. Null means 10 for each tier.</summary>
+    [DataField]
+    public int? AlloyAmount;
 }
 
 /// <summary>
@@ -137,6 +147,14 @@ public sealed partial class FactionResearchBenchComponent : Component
     /// <summary>A failed roll wrecks the item on the bench too, not just the reagents.</summary>
     [DataField]
     public bool FailDestroysItem = true;
+
+    // #Cythisiax Added - what the alloy step can ask for when a node doesn't pick its own list. All of these come from grinding salvage ingots
+    [DataField]
+    public List<ProtoId<ReagentPrototype>> AlloyPool = new() { "Copper", "Iron", "Lead", "Zinc", "Silver", "Gold" };
+
+    /// <summary>Units the alloy step wants per node tier, when the node doesn't set its own amount.</summary>
+    [DataField]
+    public int AlloyAmountPerTier = 10;
 
     // Session state, the server fills these in. Not saved, a fresh round is a fresh bench.
     [ViewVariables]
@@ -234,6 +252,9 @@ public sealed class FactionResearchBenchState : BoundUserInterfaceState
     public int FailStacks;
     /// <summary>Odds for the next alloy roll, 0 to 100.</summary>
     public int Odds;
+    // #Cythisiax Added - the reagent this node's alloy step wants, filled in once it's locked in
+    public string? AlloyReagent;
+    public int AlloyAmount;
     public string? LastRoll;
     public bool? LastRollOk;
     /// <summary>Newest first.</summary>

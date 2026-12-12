@@ -45,6 +45,30 @@
   products:
     Eggnog: 10
 
+# #Cythisiax Added - issue 23 cream had no reaction at all so it could never be made, shaking milk now gives cream
+- type: reaction
+  id: MisfitsCreamFromMilk
+  priority: -1 # #Cythisiax Added - runs after eggnog so shaking eggnog doesnt turn the milk into cream first
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    Milk:
+      amount: 2
+  products:
+    Cream: 1
+
+# #Cythisiax Added - issue 23 same as above but for brahmin milk
+- type: reaction
+  id: MisfitsCreamFromBrahminMilk
+  priority: -1 # #Cythisiax Added - runs after eggnog so shaking eggnog doesnt turn the milk into cream first
+  requiredMixerCategories:
+  - Shake
+  reactants:
+    N14MilkBrahmin:
+      amount: 2
+  products:
+    Cream: 1
+
 - type: reaction
   id: Mayojito
   reactants:

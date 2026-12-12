@@ -186,9 +186,15 @@
   requirements:
   - !type:CharacterItemGroupRequirement
     group: N14SpeechAccents
-  - !type:CharacterDepartmentRequirement
-    departments:
-    - Robots
+  # #Cythisiax Fixed - Followers Mr Handy is not in the Robots department so it could never pick this accent, issue 9
+  - !type:CharacterLogicOrRequirement
+    requirements:
+    - !type:CharacterDepartmentRequirement
+      departments:
+      - Robots
+    - !type:CharacterJobRequirement
+      jobs:
+      - FollowerMrHandy
   functions:
   - !type:TraitAddComponent
     components:
