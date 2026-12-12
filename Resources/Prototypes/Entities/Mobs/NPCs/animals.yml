@@ -1050,9 +1050,7 @@
   - type: HTN
     rootTask:
       task: RuminantHostileCompound
-    blackboard:
-      NavSmash: !type:Bool
-        true
+    # #Cythisiax Fixed - issue 34, goats were smashing glass and fences on the way to food and water so NavSmash is gone
   - type: SurgeryTarget
   - type: UserInterface
     interfaces:

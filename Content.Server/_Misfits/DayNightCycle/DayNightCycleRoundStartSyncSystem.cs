@@ -25,9 +25,11 @@ public sealed class DayNightCycleRoundStartSyncSystem : EntitySystem
     {
         var timestamp = (float) _timing.CurTime.TotalSeconds;
         var query = EntityQueryEnumerator<DayNightCycleComponent>();
-        while (query.MoveNext(out _, out var dayNight))
+        while (query.MoveNext(out var uid, out var dayNight))
         {
             dayNight.RoundStartTimeSeconds = timestamp;
+            // #Cythisiax Fixed - issue 24 the new start time was never sent so people already connected kept the old time and only fresh joiners got the right day or night
+            Dirty(uid, dayNight);
         }
     }
 }

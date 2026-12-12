@@ -1,3 +1,7 @@
+# #Cythisiax Fixed - shared tag for both dough slices so the burrito works with either one, issue 44
+- type: Tag
+  id: MisfitsDoughSlice
+
 #- Waster Burrito (Crafting Menu): 1 Cooked Meat (any), 1 dough slice
 - type: constructionGraph
   id: WasterBurritoGraph
@@ -14,7 +18,8 @@
         icon:
           sprite: Objects/Consumable/Food/meat.rsi
           state: plain-cooked
-      - entity: N14FoodDoughSlice
+      # #Cythisiax Fixed - was locked to the fallout dough slice only so normal made dough failed, issue 44
+      - tag: MisfitsDoughSlice
         name: Dough Slice
         icon: {sprite: Objects/Consumable/Food/ingredients.rsi, state: dough-slice}
   - node: WasterBurrito
@@ -36,7 +41,8 @@
         icon:
           sprite: Objects/Consumable/Food/meat.rsi
           state: plain-cooked
-      - entity: N14FoodDoughSlice
+      # #Cythisiax Fixed - same dough slice fix as the plain burrito, issue 44
+      - tag: MisfitsDoughSlice
         name: Dough Slice
         icon: { sprite: Objects/Consumable/Food/ingredients.rsi, state: dough-slice }
       - entity: N14FloraProduceWildCabbage

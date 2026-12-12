@@ -165,7 +165,9 @@ public sealed class SharedLoadoutSystem : EntitySystem
                         if (!clothingComp.Slots.HasFlag(curSlot.SlotFlags) || deleted)
                             continue;
 
-                        slot = curSlot.Name;
+                        // #Cythisiax Fixed - only the first matching slot counts. It used to keep the last one, so a bag with nothing in the back slot got forced into the hidden power armor slot and vanished, issue 28
+                        if (string.IsNullOrEmpty(slot))
+                            slot = curSlot.Name;
 
                         // If the loadout is exclusive delete the equipped item
                         if (loadoutProto.Exclusive)
@@ -179,6 +181,7 @@ public sealed class SharedLoadoutSystem : EntitySystem
                                 continue;
 
                             EntityManager.DeleteEntity(slotItem.Value);
+                            slot = curSlot.Name; // #Cythisiax Fixed - the slot we cleared is the one the new item goes in, issue 28
                             deleted = true;
                         }
                     }
