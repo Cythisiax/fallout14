@@ -12,6 +12,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Rejuvenate;
 using Robust.Shared.Player;
+using Robust.Shared.Timing; // #Cythisiax Added - decline cooldown
 
 namespace Content.Server._Misfits.Medical;
 
@@ -24,6 +25,14 @@ public sealed class ResuscitationSystem : EntitySystem
     [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
     [Dependency] private readonly SharedMindSystem _mind = default!;
     [Dependency] private readonly ChatSystem _chat = default!;
+    [Dependency] private readonly IGameTiming _timing = default!; // #Cythisiax Added
+
+    // #Cythisiax Added - bodies whose player is being asked right now, so repeat CPR or zaps don't spam the question
+    private readonly HashSet<EntityUid> _awaitingAnswer = new();
+
+    // #Cythisiax Added - bodies whose player just said no, so they aren't asked again every few seconds
+    private readonly Dictionary<EntityUid, TimeSpan> _declinedUntil = new();
+    private static readonly TimeSpan DeclineCooldown = TimeSpan.FromSeconds(60);
 
     public void SendAttemptEmote(EntityUid target, EntityUid item)
     {
@@ -114,6 +123,90 @@ public sealed class ResuscitationSystem : EntitySystem
         }), session);
 
         return new ResuscitationResult(false, false, true, true);
+    }
+
+    // #Cythisiax Added - the one place a dead body that's already been healed enough comes back to life.
+    // Used by CPR, the cult revive rune and psychic healing, which all used to flip the body alive without asking.
+    // If the player is still in the body it happens right away. If they ghosted they get asked and only a yes brings it back.
+    // If nobody can answer, like they disconnected or already joined in another body, the body stays dead.
+    public ResuscitationResult ReviveWithConsent(EntityUid target, EntityUid? user, string? reviveDoKey = null, MindComponent? mind = null)
+    {
+        if (!TryComp<MobStateComponent>(target, out var mobState) || !_mobState.IsDead(target, mobState))
+            return default;
+
+        if (_rotting.IsRotten(target))
+            return new ResuscitationResult(false, true, false, false);
+
+        if (mind == null)
+        {
+            if (!_mind.TryGetMind(target, out _, out var found))
+                return new ResuscitationResult(false, false, false, false);
+            mind = found;
+        }
+
+        // Their soul has to still belong to this body and they have to be online to say yes
+        if (mind.OwnedEntity != target || mind.Session is not { } session)
+            return new ResuscitationResult(false, false, false, false);
+
+        // Not healed enough yet, so there's nothing to ask about
+        if (!HealedEnough(target))
+            return new ResuscitationResult(false, false, true, false);
+
+        if (mind.CurrentEntity == target)
+            return new ResuscitationResult(BringBack(target, user, reviveDoKey, mobState), false, true, false);
+
+        if (_awaitingAnswer.Contains(target)
+            || _declinedUntil.TryGetValue(target, out var until) && _timing.CurTime < until)
+            return new ResuscitationResult(false, false, true, true);
+
+        _awaitingAnswer.Add(target);
+        var targetCopy = target;
+        _euiManager.OpenEui(new ReturnToBodyEui(mind, _mind,
+            () =>
+            {
+                // check again, things may have changed while they were deciding
+                if (Deleted(targetCopy)
+                    || _rotting.IsRotten(targetCopy)
+                    || !TryComp<MobStateComponent>(targetCopy, out var current)
+                    || !_mobState.IsDead(targetCopy, current)
+                    || !HealedEnough(targetCopy))
+                    return;
+
+                BringBack(targetCopy, user, reviveDoKey, current);
+            },
+            accepted =>
+            {
+                _awaitingAnswer.Remove(targetCopy);
+                if (!accepted)
+                    _declinedUntil[targetCopy] = _timing.CurTime + DeclineCooldown;
+            }), session);
+
+        return new ResuscitationResult(false, false, true, true);
+    }
+
+    // #Cythisiax Added - true when the body's damage is under the death line
+    private bool HealedEnough(EntityUid target)
+    {
+        return _mobThreshold.TryGetThresholdForState(target, MobState.Dead, out var threshold)
+               && TryComp<DamageableComponent>(target, out var damageable)
+               && damageable.TotalDamage < threshold;
+    }
+
+    // #Cythisiax Added - flips the body to critical and posts the revive line
+    private bool BringBack(EntityUid target, EntityUid? user, string? reviveDoKey, MobStateComponent mobState)
+    {
+        _mobState.ChangeMobState(target, MobState.Critical, mobState, user);
+
+        if (!string.IsNullOrWhiteSpace(reviveDoKey))
+        {
+            _chat.TrySendInGameDoMessage(target,
+                Loc.GetString(reviveDoKey, ("target", target)),
+                ChatTransmitRange.Normal,
+                hideLog: true,
+                ignoreActionBlocker: true);
+        }
+
+        return true;
     }
 
     /// <summary>

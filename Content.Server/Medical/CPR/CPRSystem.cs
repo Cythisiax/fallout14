@@ -34,6 +34,7 @@ public sealed class CPRSystem : EntitySystem
     [Dependency] private readonly FoodSystem _foodSystem = default!;
     [Dependency] private readonly DamageableSystem _damageable = default!;
     [Dependency] private readonly MobThresholdSystem _mobThreshold = default!;
+    [Dependency] private readonly Content.Server._Misfits.Medical.ResuscitationSystem _resuscitation = default!; // #Cythisiax Added - revive only with the player's yes
     [Dependency] private readonly IRobustRandom _robustRandom = default!;
     [Dependency] private readonly RottingSystem _rottingSystem = default!;
     [Dependency] private readonly InventorySystem _inventory = default!;
@@ -134,7 +135,7 @@ public sealed class CPRSystem : EntitySystem
             && TryComp<DamageableComponent>(args.Target, out var damageableComponent)
             && TryComp<MobStateComponent>(args.Target, out var state)
             && damageableComponent.TotalDamage < threshold)
-            _mobStateSystem.ChangeMobState(args.Target.Value, MobState.Critical, state, performer);
+            _resuscitation.ReviveWithConsent(args.Target.Value, performer); // #Cythisiax Changed - asks the player instead of flipping the body alive
 
         var isAlive = _mobStateSystem.IsAlive(args.Target.Value);
         args.Repeat = !isAlive;

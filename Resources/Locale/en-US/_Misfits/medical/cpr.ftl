@@ -20,4 +20,7 @@ cpr-start-performer-dead = You desperately begin performing emergency CPR on { $
 cpr-start-target-dead = { $user } desperately performs emergency CPR on you!
 cpr-revive-performer = You successfully revive { $target }! They're back in critical condition!
 cpr-revive-target = { $user } revives you! Your heart pounds back to life!
+# #Cythisiax Added - revives wait for the player's yes
+cpr-revive-waiting = { $target }'s pulse flickers. Their spirit is deciding whether to come back.
+cpr-revive-no-soul = { $target } is healed enough, but there's nobody left in there to come back.
 cpr-failed-revive-performer = Your CPR couldn't revive { $target } — they're too far gone.
